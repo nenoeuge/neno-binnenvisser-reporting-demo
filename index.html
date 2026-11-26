@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binnenvisser Reporting</title>
+<style>
+@font-face{font-family:'Inter';src:url('ds/neno-ui-design-system-c1430e69-ffd6-4fe3-ac83-7f853042c56b/fonts/InterVariable.woff2') format('woff2-variations');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Uncut Sans';src:url('ds/neno-ui-design-system-c1430e69-ffd6-4fe3-ac83-7f853042c56b/fonts/UncutSans-Variable.woff2') format('woff2-variations');font-weight:300 700;font-display:swap}
+:root{--bg:#fff;--side:#fff;--line:#e8e8ec;--ink:#030a22;--ink2:#4d515c;--ink3:#6c707c;--icon:#62646f;--accent:#4c5fcb}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#fff;--side:#fff;--line:#e8e8ec;--ink:#030a22;--ink2:#4d515c;--ink3:#6c707c;--icon:#62646f;--accent:#4c5fcb}}
+:root[data-theme="dark"]{--bg:#fff;--side:#fff;--line:#e8e8ec;--ink:#030a22;--ink2:#4d515c;--ink3:#6c707c;--icon:#62646f;--accent:#4c5fcb}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:13.5px/1.45 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.app{display:flex;height:100%;overflow:hidden}
+svg.i{width:15px;height:15px;flex:0 0 auto;vertical-align:-3px}
+.sb{width:224px;flex:0 0 auto;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:12px 10px;position:relative;transition:width .2s cubic-bezier(.16,1,.3,1)}
+.ws{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:10px;border:0;background:none;width:100%;text-align:left;cursor:default}
+.av{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:600;flex:0 0 auto}
+.wsst{display:flex;flex-direction:column;min-width:0;flex:1 1 0%;text-align:left}
+.wsst b{font-weight:600;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wsst small{font-size:11.5px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ws .cv{color:var(--ink3)}
+.nav{margin-top:14px;display:flex;flex-direction:column;gap:2px;flex:1 1 0%;overflow:auto}
+.nav a{display:flex;align-items:center;gap:11px;height:34px;padding:0 10px;border-radius:9px;color:var(--ink);text-decoration:none;font-weight:500;font-size:13.5px;cursor:default;white-space:nowrap}
+.nav a svg{color:var(--icon)}
+.nav a.on{background:var(--accent);color:#fff}
+.nav a.on svg{color:#fff}
+.nav a .n{margin-left:auto;font-weight:600;font-size:11px;line-height:1;background:#e3e4ea;border-radius:999px;padding:3px 7px;color:#2f3341}
+.nav hr{border:0;border-top:1px solid var(--line);margin:7px 6px}
+.sbfoot{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 12px 10px;color:var(--ink3);font-size:12px}
+.n-mark{font-family:'Uncut Sans',Inter,-apple-system,sans-serif;font-weight:700;font-size:16px;letter-spacing:-.03em;line-height:1;color:#b4b7c6;user-select:none}
+.n-fold{width:28px;height:28px;border:0;border-radius:999px;background:transparent;display:grid;place-items:center;cursor:pointer;color:#8f8e91;padding:0}
+.n-fold:hover{background:#eff0f5}
+.n-fold svg{width:16px;height:16px}
+.n-fold:focus-visible{outline:2px solid #0588f0;outline-offset:2px}
+.app.rail .sb{width:64px;align-items:center;padding:12px 0}
+.app.rail .ws{justify-content:center;padding:7px 0}
+.app.rail .wsst,.app.rail .ws .cv{display:none}
+.app.rail .nav{width:100%;align-items:center}
+.app.rail .nav a{margin:0 auto;width:40px;height:36px;padding:0;justify-content:center;gap:0;font-size:0}
+.app.rail .nav a .n{display:none}
+.app.rail .nav a svg{width:18px;height:18px;margin:0}
+.app.rail .nav hr{width:28px;margin:7px auto}
+.app.rail .sbfoot{width:100%;flex-direction:column;gap:8px;padding:8px 0 12px}
+.app.rail .sbfoot .n-mark{font-size:12px}
+.app.rail .sbfoot .n-fold{order:-1}
+.main{flex:1 1 auto;min-width:0;height:100%}
+.main iframe{border:0;width:100%;height:100%;display:block}
+@media (max-width:720px){.sb{display:none}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<aside class="sb" aria-label="Client workspace">
+  <div class="ws" aria-label="Workspace: Club Binnenvisser"><span class="av" style="background:#0f766e">CB</span><span class="wsst"><b>Club Binnenvisser</b><small>Binnenvisser Group</small></span><span class="cv"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg></span></div>
+  <nav class="nav">
+    <a aria-disabled="true" title="Home"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Home</a>
+    <a aria-disabled="true" title="Tasks"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Tasks<span class="n">4</span></a>
+    <hr>
+    <a aria-disabled="true" title="Transactions"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path><path d="M3 21v-5h5"></path></svg>Transactions<span class="n">12</span></a>
+    <a aria-disabled="true" title="Bills"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path></svg>Bills</a>
+    <a aria-disabled="true" title="Invoices"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M8 9h8M8 13h6"></path></svg>Invoices</a>
+    <a aria-disabled="true" title="Payroll"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"></circle><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"></path></svg>Payroll</a>
+    <a aria-disabled="true" title="Asset register"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path></svg>Asset register</a>
+    <hr>
+    <a aria-disabled="true" title="Agents"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"></path></svg>Agents</a>
+    <a aria-disabled="true" title="Journal import"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.4 3.6a2 2 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>Journal import</a>
+    <a aria-disabled="true" title="Manual journal"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>Manual journal</a>
+    <a class="on" aria-current="page" title="Reporting"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 16V9M12 16V5M17 16v-4"></path></svg>Reporting</a>
+  </nav>
+  <div class="sbfoot"><span class="n-mark" aria-hidden="true">neno</span><button class="n-fold" id="fold" type="button" aria-label="Collapse sidebar" title="Collapse sidebar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17-5-5 5-5"></path><path d="m18 17-5-5 5-5"></path></svg></button></div>
+</aside>
+<main class="main"><iframe src="reporting.dc.html" title="Reporting"></iframe></main>
+</div>
+<script>
+(function(){
+  var app=document.getElementById('app'), b=document.getElementById('fold');
+  function set(r){app.classList.toggle('rail',r);var l=r?'Expand sidebar':'Collapse sidebar';b.setAttribute('aria-label',l);b.title=l;
+    b.querySelector('svg').innerHTML=r?'<path d="m13 17 5-5-5-5"></path><path d="m6 17 5-5-5-5"></path>':'<path d="m11 17-5-5 5-5"></path><path d="m18 17-5-5 5-5"></path>';}
+  var r=false; try{r=localStorage.getItem('bv-rail')==='1'}catch(e){} set(r);
+  b.addEventListener('click',function(){r=!r;set(r);try{localStorage.setItem('bv-rail',r?'1':'0')}catch(e){}});
+})();
+</script>
+</body>
+</html>

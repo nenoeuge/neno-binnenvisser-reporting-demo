@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="ds/neno-ui-design-system-c1430e69-ffd6-4fe3-ac83-7f853042c56b/colors_and_type.css">
+<link rel="stylesheet" href="ds/neno-ui-design-system-c1430e69-ffd6-4fe3-ac83-7f853042c56b/styles.css">
+<script src="ds/neno-ui-design-system-c1430e69-ffd6-4fe3-ac83-7f853042c56b/_ds_bundle.js"></script>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg-2);color:var(--fg-1);font-family:var(--font-text);font-variant-numeric:tabular-nums}
+  a{color:var(--indigo-11);text-decoration:none}
+  a:hover{color:var(--indigo-12);text-decoration:underline}
+  button{font-family:var(--font-text)}
+  input{font-family:var(--font-text)}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+  table{border-collapse:collapse}
+  [data-je-in]{height:38px;width:100%;box-sizing:border-box;border:1px solid var(--gray-6);border-radius:10px;background-color:#fff;padding:0 11px;font-size:13.5px;color:var(--fg-1);font-family:var(--font-text)}
+  [data-je-in]::placeholder{color:var(--gray-8)}
+  [data-je-in]:disabled{background-color:var(--gray-4);border-color:var(--gray-5);color:var(--gray-8)}
+  [data-je-in]:focus{outline:none;border-color:var(--indigo-9);box-shadow:0 0 0 3px var(--indigo-3)}
+  [data-je-num]{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+  [data-je-fld]{height:40px;border-radius:12px;font-size:14px}
+  select[data-je-in]{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%235e637b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E");background-size:12px 12px;background-repeat:no-repeat;background-position:right 10px center}
+  select[data-je-in]:disabled{cursor:default;background-image:none}
+  [data-je-th]{font-size:11px;font-weight:600;color:var(--fg-2);text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:0 5px 8px}
+  [data-je-td]{padding:4px 5px;vertical-align:middle}
+  [data-je-lbl]{font-size:12px;font-weight:500;color:var(--fg-2);letter-spacing:.01em;margin-bottom:6px;display:block}
+  [data-tip]{position:relative}
+  [data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);right:50%;transform:translateX(50%);background:#030a22;color:#fff;font-size:12px;font-weight:500;padding:5px 9px;border-radius:7px;white-space:nowrap;z-index:90;pointer-events:none}
+  [data-pn] [data-tip]:hover::after{bottom:auto;top:calc(100% + 8px)}
+  @keyframes pnIn{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+  @keyframes skel{0%{background-position:-200px 0}100%{background-position:calc(200px + 100%) 0}}
+  [data-skel]{background:linear-gradient(90deg,#eef0f4 0,#f7f8fb 40px,#eef0f4 80px) #eef0f4;background-size:200px 100%;animation:skel 1.1s linear infinite}
+  @media (prefers-reduced-motion: reduce){[data-pn],[data-skel]{animation:none !important;transition:none !important}}
+  @keyframes jeFullIn{from{opacity:0}to{opacity:1}}
+  @keyframes jePanelIn{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+  @keyframes jeIn{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+  @keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+  @media (prefers-reduced-motion: reduce){[data-je-panel],[data-toast]{animation:none !important}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:var(--bg-2);font-size:14px;line-height:1.5">
+
+
+
+
+
+  <div data-bg-canvas="1" style="background-color:#fff;background-image:url(&quot;assets/report-bg.png&quot;);background-repeat:no-repeat;background-position:top center;background-size:100% auto;min-height:100vh">
+  <main style="padding:34px 26px 70px;max-width:1360px;margin:0 auto">
+  <sc-if value="{{ pageMj }}" hint-placeholder-val="{{ false }}">
+    <div>
+      <x-import component-from-global-scope="NenoUIDesignSystem_c1430e.NHeading" level="{{ 1 }}" variant="h1" hint-size="auto,36px">Journals</x-import>
+      <div style="margin-top:4px;color:var(--fg-2);font-size:15px">Every journal entry, typed by hand or booked by Neno, with its totals and where it stands.</div>
+      <nav role="tablist" aria-label="Journal status" style="display:flex;align-items:center;gap:30px;margin-top:22px;border-bottom:1px solid var(--gray-6)">
+        <sc-for list="{{ mjChips }}" as="it" hint-placeholder-count="4">
+          <button type="button" role="tab" aria-selected="{{ it.cur }}" style="{{ it.style }}" sc-camel-on-click="{{ it.onClick }}">{{ it.l }}<span style="{{ it.nStyle }}">{{ it.nTxt }}</span></button>
+        </sc-for>
+      </nav>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px">
+        <input type="search" placeholder="Memo, booking or author" value="{{ mjQ }}" sc-camel-on-change="{{ onMjQ }}" style="min-width:240px;background:#fff;border:none;box-shadow:inset 0 0 0 1px rgb(0 6 46 / 0.16), var(--shadow-tile);border-radius:8px;padding:8px 11px;font-size:13px;color:var(--fg-1)">
+        <span style="flex:1"></span>
+        <span sc-camel-on-click="{{ onMjNew }}" style="display:inline-block">
+          <x-import component-from-global-scope="NenoUIDesignSystem_c1430e.NButton" label="New journal" variant="primary" size="md" left-icon="{{ plusIcon }}" hint-size="150px,40px"></x-import>
+        </span>
+      </div>
+      <section style="background:#fff;border:1px solid var(--gray-6);border-radius:14px;box-shadow:var(--shadow-tile);margin-top:16px;overflow-x:auto">
+        <sc-raw-table style="width:100%;font-size:14px;border-collapse:collapse">
+          <sc-raw-thead><sc-raw-tr>
+            <sc-raw-th style="text-align:left;font-weight:400;color:var(--fg-2);font-size:13px;padding:14px 16px 12px 22px;border-bottom:1px solid var(--gray-5);white-space:nowrap">Posting date</sc-raw-th>
+            <sc-raw-th style="text-align:left;font-weight:400;color:var(--fg-2);font-size:13px;padding:14px 16px 12px;border-bottom:1px solid var(--gray-5);white-space:nowrap">Booking</sc-raw-th>
+            <sc-raw-th style="text-align:left;font-weight:400;color:var(--fg-2);font-size:13px;padding:14px 16px 12px;border-bottom:1px solid var(--gray-5)">Memo</sc-raw-th>
+            <sc-raw-th style="text-align:left;font-weight:400;color:var(--fg-2);font-size:13px;padding:14px 16px 12px;border-bottom:1px solid var(--gray-5);white-space:nowrap">Purpose</sc-raw-th>
+            <sc-raw-th style="text-align:left;font-weight:400;color:var(--fg-2);font-size:13px;padding:14px 16px 12px;border-bottom:1px solid var(--gray-5);white-space:nowrap">Author</sc-raw-th>
+            <sc-raw-th style="text-align:left;font-weight:400;color:var(--fg-2);font-size:13px;padding:14px 16px 12px;border-bottom:1px solid var(--gray-5);white-space:nowrap">Status</sc-raw-th>
+            <sc-raw-th style="text-align:right;font-weight:400;color:var(--fg-2);font-size:13px;padding:14px 16px 12px;border-bottom:1px solid var(--gray-5);white-space:nowrap">Total debit <span style="color:var(--fg-3)">€</span></sc-raw-th>
+            <sc-raw-th style="text-align:right;font-weight:400;color:var(--fg-2);font-size:13px;padding:14px 22px 12px 16px;border-bottom:1px solid var(--gray-5);white-space:nowrap">Total credit <span style="color:var(--fg-3)">€</span></sc-raw-th>
+          </sc-raw-tr></sc-raw-thead>
+          <sc-raw-tbody>
+            <sc-for list="{{ mjRows }}" as="m" hint-placeholder-count="6">
+              <sc-raw-tr style="{{ m.rowStyle }}" style-hover="background:#f9f9fc" sc-camel-on-click="{{ m.onClick }}">
+                <sc-raw-td style="padding:13px 16px 13px 22px;border-bottom:1px solid var(--gray-4);white-space:nowrap">{{ m.date }}</sc-raw-td>
+                <sc-raw-td style="padding:13px 16px;border-bottom:1px solid var(--gray-4);white-space:nowrap;color:var(--fg-2)">{{ m.no }}</sc-raw-td>
+                <sc-raw-td style="padding:13px 16px;border-bottom:1px solid var(--gray-4)">{{ m.memo }}<sc-if value="{{ m.sub }}" hint-placeholder-val="{{ false }}"><span style="display:block;color:var(--fg-3);font-size:12.5px">{{ m.sub }}</span></sc-if></sc-raw-td>
+                <sc-raw-td style="padding:13px 16px;border-bottom:1px solid var(--gray-4);white-space:nowrap;color:var(--fg-2)">{{ m.purpose }}</sc-raw-td>
+                <sc-raw-td style="padding:13px 16px;border-bottom:1px solid var(--gray-4);white-space:nowrap">{{ m.author }}</sc-raw-td>
+                <sc-raw-td style="padding:13px 16px;border-bottom:1px solid var(--gray-4);white-space:nowrap"><span style="{{ m.badge }}">{{ m.status }}</span></sc-raw-td>
+                <sc-raw-td style="padding:13px 16px;border-bottom:1px solid var(--gray-4);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums">{{ m.dr }}</sc-raw-td>
+                <sc-raw-td style="padding:13px 22px 13px 16px;border-bottom:1px solid var(--gray-4);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums">{{ m.cr }}</sc-raw-td>
+              </sc-raw-tr>
+            </sc-for>
+          </sc-raw-tbody>
+        </sc-raw-table>
+        <sc-if value="{{ mjEmpty }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:40px;text-align:center;color:var(--fg-2)">{{ mjEmpty }}</div>
+        </sc-if>
+      </section>
+    </div>
+  </sc-if>
+  <sc-if value="{{ pageRep }}" hint-placeholder-val="{{ true }}">
+  <div>
+
+    <sc-if value="{{ crumb }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:14px;color:var(--fg-2);font-size:14px;flex-wrap:wrap">
+        <button type="button" sc-camel-on-click="{{ onCrumbHome }}" style="border:none;background:none;font-size:14px;color:var(--indigo-11);cursor:pointer;padding:0" style-hover="text-decoration:underline">Trial balance</button>
+        <span>›</span><span>{{ crumb }}</span>
+      </div>
+    </sc-if>
+
+    <x-import component-from-global-scope="NenoUIDesignSystem_c1430e.NHeading" level="{{ 1 }}" variant="h1" hint-size="auto,36px">Reporting</x-import>
+    <div style="margin-top:4px;color:var(--fg-2);font-size:15px">{{ subtitle }}</div>
+
+    <nav style="display:flex;align-items:center;gap:34px;margin-top:22px;border-bottom:1px solid var(--gray-6)">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+        <button type="button" sc-camel-on-click="{{ t.onClick }}" style="{{ t.style }}">{{ t.l }}</button>
+      </sc-for>
+    </nav>
+
+    <sc-if value="{{ gridBar }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <label style="display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--fg-2)">Period
+          <select value="{{ gridPeriod }}" sc-camel-on-change="{{ onGridPeriod }}" data-je-in="1" data-je-fld="1" style="width:auto;min-width:170px;height:40px;border-radius:12px;font-size:14px;padding-right:38px;background-position:right 14px center">
+            <sc-for list="{{ gridPeriods }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
+          </select>
+        </label>
+        <sc-if value="{{ gridColModes }}" hint-placeholder-val="{{ true }}">
+          <div role="radiogroup" aria-label="Columns" style="display:inline-flex;align-items:center;height:40px;box-sizing:border-box;background:rgb(255 255 255 / 0.55);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);box-shadow:inset 0 0 0 1px rgb(255 255 255 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(0 6 46 / 0.06), 0 4px 14px rgb(0 6 46 / 0.06);border:1px solid rgb(0 6 46 / 0.08);border-radius:12px;padding:3px;gap:2px">
+            <sc-for list="{{ gridColModes }}" as="it" hint-placeholder-count="3">
+              <button type="button" role="radio" aria-checked="{{ it.cur }}" sc-camel-on-click="{{ it.onClick }}" style="{{ it.style }}">{{ it.l }}</button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ gridCompare }}" hint-placeholder-val="{{ false }}">
+          <label style="display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--fg-2)">Compare to
+            <select value="{{ gridCompareVal }}" sc-camel-on-change="{{ onGridCompare }}" data-je-in="1" data-je-fld="1" style="width:auto;min-width:170px;height:40px;border-radius:12px;font-size:14px;padding-right:38px;background-position:right 14px center">
+              <sc-for list="{{ gridCompare }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
+            </select>
+          </label>
+        </sc-if>
+        <span style="flex:1"></span>
+        <button type="button" aria-label="{{ foldTip }}" data-tip="{{ foldTip }}" sc-camel-on-click="{{ onFoldAll }}" style="width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--gray-6);background:#fff;border-radius:50%;cursor:pointer;color:var(--fg-1);padding:0">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ foldIcon }}"></path></svg></button>
+        <div style="position:relative">
+          <button type="button" aria-label="Download report" data-tip="Download report" sc-camel-on-click="{{ onDlToggle }}" style="width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--gray-6);background:#fff;border-radius:50%;cursor:pointer;color:var(--fg-1);padding:0">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1.5v7.5M3.8 6 7 9.2 10.2 6M2 12.5h10"></path></svg></button>
+          <sc-if value="{{ dlOpen }}" hint-placeholder-val="{{ false }}">
+            <div sc-camel-on-click="{{ stop }}" role="menu" style="position:absolute;right:0;top:calc(100% + 8px);z-index:30;background:#fff;width:280px;border:1px solid var(--gray-6);border-radius:12px;padding:6px;box-shadow:var(--shadow-modal);text-align:left">
+              <button type="button" role="menuitem" sc-camel-on-click="{{ onDlXlsx }}" style="display:block;width:100%;border:none;background:none;padding:9px 11px;border-radius:8px;cursor:pointer;text-align:left;color:var(--fg-1);font-family:var(--font-text)" style-hover="background:var(--gray-3)"><b style="display:block;font-size:14px;font-weight:600">Excel</b><span style="display:block;font-size:12px;color:var(--fg-2)">.xlsx · formatted, ready to work in</span></button>
+              <button type="button" role="menuitem" sc-camel-on-click="{{ onDlPdf }}" style="display:block;width:100%;border:none;background:none;padding:9px 11px;border-radius:8px;cursor:pointer;text-align:left;color:var(--fg-1);font-family:var(--font-text)" style-hover="background:var(--gray-3)"><b style="display:block;font-size:14px;font-weight:600">PDF</b><span style="display:block;font-size:12px;color:var(--fg-2)">presentable · goes to a client or a bank</span></button>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ notGridBar }}" hint-placeholder-val="{{ true }}">
+    <div style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px">
+      <sc-for list="{{ controls }}" as="row" hint-placeholder-count="2">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <sc-if value="{{ row.label }}" hint-placeholder-val="{{ true }}"><span style="flex:none;color:var(--fg-2);font-size:15px">{{ row.label }}</span></sc-if>
+
+          <sc-if value="{{ row.isSel }}" hint-placeholder-val="{{ true }}">
+            <sc-raw-select data-je-in="1" data-je-fld="1" aria-label="{{ row.label }}" value="{{ row.selVal }}" sc-camel-on-change="{{ row.onSel }}" style="width:auto;min-width:190px;padding-right:38px;background-position:right 14px center">
+              <sc-for list="{{ row.selOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
+            </sc-raw-select>
+          </sc-if>
+          <sc-if value="{{ row.isOnePills }}" hint-placeholder-val="{{ false }}">
+            <div role="radiogroup" style="display:inline-flex;flex-wrap:wrap;background:#fff;box-shadow:inset 0 0 0 1px rgb(0 6 46 / 0.16), var(--shadow-tile);border-radius:22px;padding:2px">
+              <sc-for list="{{ row.items }}" as="it" hint-placeholder-count="6">
+                <button type="button" style="{{ it.style }}" sc-camel-on-click="{{ it.onClick }}" disabled="{{ it.off }}">{{ it.l }}<sc-if value="{{ it.nTxt }}"><span style="{{ it.nStyle }}">{{ it.nTxt }}</span></sc-if></button>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ row.isAnyPills }}" hint-placeholder-val="{{ false }}">
+            <div style="display:inline-flex;gap:8px;flex-wrap:wrap">
+              <sc-for list="{{ row.items }}" as="it" hint-placeholder-count="4">
+                <button type="button" style="{{ it.style }}" sc-camel-on-click="{{ it.onClick }}" disabled="{{ it.off }}">{{ it.l }}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ row.isDates }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <sc-for list="{{ row.fields }}" as="f" hint-placeholder-count="2">
+                <label style="color:var(--fg-2);font-size:13px;display:inline-flex;align-items:center;gap:8px">{{ f.label }}
+                  <input type="date" min="2025-01-01" max="2026-12-31" value="{{ f.value }}" sc-camel-on-change="{{ f.onChange }}" style="background:#fff;box-shadow:inset 0 0 0 1px rgb(0 6 46 / 0.16), var(--shadow-tile);border:none;border-radius:8px;padding:7px 11px;font-size:13px;color:var(--fg-1)">
+                </label>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ row.isAccount }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <div style="position:relative">
+                <button type="button" sc-camel-on-click="{{ onPickToggle }}" style="display:inline-flex;align-items:center;gap:10px;height:40px;box-sizing:border-box;min-width:190px;background:#fff;border:1px solid var(--gray-6);border-radius:12px;padding:0 14px 0 12px;font-size:14px;color:var(--fg-1);cursor:pointer;font-family:var(--font-text)">
+                  <span>{{ accountLabel }}</span><svg width="12" height="12" fill="none" stroke="var(--fg-2)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;flex:none"><path d="M3 4.5l3 3 3-3"></path></svg>
+                </button>
+                <sc-if value="{{ pickOpenFrom }}" hint-placeholder-val="{{ false }}">
+                  <div sc-camel-on-click="{{ stop }}" style="position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:340px;background:#fff;border:1px solid var(--gray-6);border-radius:12px;box-shadow:var(--shadow-modal);padding:8px;max-height:360px;overflow:auto">
+                    <input type="search" placeholder="Search by number or name" value="{{ pickQuery }}" sc-camel-on-change="{{ onPickQuery }}" style="width:100%;border:1px solid var(--gray-6);border-radius:8px;padding:7px 10px;font-size:13px;margin-bottom:6px">
+                    <sc-for list="{{ pickHits }}" as="h" hint-placeholder-count="8">
+                      <div>
+                        <sc-if value="{{ h.head }}" hint-placeholder-val="{{ false }}">
+                          <div style="padding:9px 10px 4px;color:var(--fg-2);font-size:11px;letter-spacing:.06em">{{ h.t }}</div>
+                        </sc-if>
+                        <sc-if value="{{ h.item }}" hint-placeholder-val="{{ true }}">
+                          <button type="button" sc-camel-on-click="{{ h.onClick }}" style="{{ h.style }}"><span style="color:var(--fg-2);width:44px;flex:none">{{ h.nr }}</span><span>{{ h.name }}</span></button>
+                        </sc-if>
+                      </div>
+                    </sc-for>
+                    <sc-if value="{{ pickEmpty }}" hint-placeholder-val="{{ false }}">
+                      <div style="padding:14px 10px;color:var(--fg-2);font-size:13px">No account matches that.</div>
+                    </sc-if>
+                    <div style="position:sticky;bottom:-8px;background:#fff;border-top:1px solid var(--gray-4);margin:6px -8px -8px;padding:6px 8px">
+                      <button type="button" sc-camel-on-click="{{ onRangeToggle }}" style="display:block;width:100%;text-align:left;border:none;background:none;color:var(--indigo-11);font-size:13px;font-weight:500;cursor:pointer;padding:8px 10px;border-radius:8px;font-family:var(--font-text)" style-hover="background:var(--indigo-3)">{{ rangeToggleLabel }}</button>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+              <sc-if value="{{ glRange }}" hint-placeholder-val="{{ false }}">
+                <span style="color:var(--fg-2);font-size:13px">to</span>
+              </sc-if>
+              <sc-if value="{{ glRange }}" hint-placeholder-val="{{ false }}">
+              <div style="position:relative">
+                <button type="button" sc-camel-on-click="{{ onPickToggleTo }}" style="display:inline-flex;align-items:center;gap:10px;height:40px;box-sizing:border-box;min-width:190px;background:#fff;border:1px solid var(--gray-6);border-radius:12px;padding:0 14px 0 12px;font-size:14px;color:var(--fg-1);cursor:pointer;font-family:var(--font-text)">
+                  <span>{{ accountToLabel }}</span><svg width="12" height="12" fill="none" stroke="var(--fg-2)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;flex:none"><path d="M3 4.5l3 3 3-3"></path></svg>
+                </button>
+                <sc-if value="{{ pickOpenTo }}" hint-placeholder-val="{{ false }}">
+                  <div sc-camel-on-click="{{ stop }}" style="position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:340px;background:#fff;border:1px solid var(--gray-6);border-radius:12px;box-shadow:var(--shadow-modal);padding:8px;max-height:360px;overflow:auto">
+                    <input type="search" placeholder="Search by number or name" value="{{ pickQuery }}" sc-camel-on-change="{{ onPickQuery }}" style="width:100%;border:1px solid var(--gray-6);border-radius:8px;padding:7px 10px;font-size:13px;margin-bottom:6px">
+                    <sc-for list="{{ pickHits }}" as="h" hint-placeholder-count="8">
+                      <div>
+                        <sc-if value="{{ h.head }}" hint-placeholder-val="{{ false }}">
+                          <div style="padding:9px 10px 4px;color:var(--fg-2);font-size:11px;letter-spacing:.06em">{{ h.t }}</div>
+                        </sc-if>
+                        <sc-if value="{{ h.item }}" hint-placeholder-val="{{ true }}">
+                          <button type="button" sc-camel-on-click="{{ h.onClick }}" style="{{ h.style }}"><span style="color:var(--fg-2);width:44px;flex:none">{{ h.nr }}</span><span>{{ h.name }}</span></button>
+                        </sc-if>
+                      </div>
+                    </sc-for>
+                    <sc-if value="{{ pickEmpty }}" hint-placeholder-val="{{ false }}">
+                      <div style="padding:14px 10px;color:var(--fg-2);font-size:13px">No account matches that.</div>
+                    </sc-if>
+                  </div>
+                </sc-if>
+              </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ row.isSearch }}" hint-placeholder-val="{{ false }}">
+            <input type="search" placeholder="{{ searchPh }}" value="{{ glQuery }}" sc-camel-on-change="{{ onGlQuery }}" style="min-width:260px;background:#fff;border:none;box-shadow:inset 0 0 0 1px rgb(0 6 46 / 0.16), var(--shadow-tile);border-radius:8px;padding:7px 11px;font-size:13px;color:var(--fg-1)">
+          </sc-if>
+
+          <sc-if value="{{ row.hint }}" hint-placeholder-val="{{ false }}">
+            <span style="color:var(--fg-2);font-size:13px">{{ row.hint }}</span>
+          </sc-if>
+        </div>
+      </sc-for>
+      <sc-if value="{{ glTools }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span style="flex:none;color:var(--fg-2);font-size:15px">Documents</span>
+          <sc-raw-select data-je-in="1" data-je-fld="1" aria-label="Documents" value="{{ glDocVal }}" sc-camel-on-change="{{ onGlDocSel }}" style="width:auto;min-width:190px;padding-right:38px;background-position:right 14px center">
+            <sc-for list="{{ glDocOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
+          </sc-raw-select>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-left:auto">
+          <div style="position:relative">
+            <svg width="14" height="14" fill="none" stroke="var(--fg-2)" stroke-width="1.8" stroke-linecap="round" style="position:absolute;left:13px;top:13px;pointer-events:none"><circle cx="6" cy="6" r="4.3"></circle><path d="M9.3 9.3 12.5 12.5"></path></svg>
+            <input type="search" aria-label="Search entries" placeholder="Search entries" value="{{ glQuery }}" sc-camel-on-change="{{ onGlQuery }}" style="width:240px;height:40px;box-sizing:border-box;background:#fff;border:1px solid var(--gray-6);border-radius:12px;padding:0 12px 0 34px;font-size:14px;color:var(--fg-1);font-family:var(--font-text)">
+          </div>
+              <div style="position:relative">
+                <button type="button" aria-label="Columns" data-tip="Columns" sc-camel-on-click="{{ onColsToggle }}" aria-expanded="{{ colsExp }}" style="width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--gray-6);background:#fff;border-radius:50%;cursor:pointer;color:var(--fg-1);padding:0">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="1.5" y="2" width="11" height="10" rx="1.5"></rect><path d="M5.2 2v10M8.8 2v10"></path></svg></button>
+                <sc-if value="{{ colsOpen }}" hint-placeholder-val="{{ false }}">
+                  <div sc-camel-on-click="{{ stop }}" style="position:absolute;right:0;top:calc(100% + 6px);z-index:30;background:#fff;width:270px;border:1px solid var(--gray-6);border-radius:12px;padding:6px;box-shadow:var(--shadow-modal)">
+                    <div style="padding:6px 10px 4px;color:var(--fg-2);font-size:11px;letter-spacing:.06em">SHOW COLUMNS</div>
+                    <sc-for list="{{ colOpts }}" as="c" hint-placeholder-count="8">
+                      <label style="display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:13px" style-hover="background:var(--gray-3)">
+                        <input type="checkbox" checked="{{ c.on }}" sc-camel-on-change="{{ c.onChange }}" style="accent-color:var(--brand-accent,#4c5fcb)">{{ c.l }}</label>
+                    </sc-for>
+                    <div style="padding:6px 10px 4px;color:var(--fg-3);font-size:12px">Date, description, debit, credit and balance always show.</div>
+                  </div>
+                </sc-if>
+              </div>
+              <div style="position:relative">
+                <button type="button" aria-label="Download report" data-tip="Download report" sc-camel-on-click="{{ onDlToggle }}" style="width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--gray-6);background:#fff;border-radius:50%;cursor:pointer;color:var(--fg-1);padding:0">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1.5v7.5M3.8 6 7 9.2 10.2 6M2 12.5h10"></path></svg></button>
+                <sc-if value="{{ dlOpen }}" hint-placeholder-val="{{ false }}">
+                  <div sc-camel-on-click="{{ stop }}" role="menu" style="position:absolute;right:0;top:calc(100% + 8px);z-index:30;background:#fff;width:280px;border:1px solid var(--gray-6);border-radius:12px;padding:6px;box-shadow:var(--shadow-modal);text-align:left">
+                    <button type="button" role="menuitem" sc-camel-on-click="{{ onDlXlsx }}" style="display:block;width:100%;border:none;background:none;padding:9px 11px;border-radius:8px;cursor:pointer;text-align:left;color:var(--fg-1);font-family:var(--font-text)" style-hover="background:var(--gray-3)"><b style="display:block;font-size:14px;font-weight:600">Excel</b><span style="display:block;font-size:12px;color:var(--fg-2)">.xlsx · formatted, ready to work in</span></button>
+                    <button type="button" role="menuitem" sc-camel-on-click="{{ onDlPdf }}" style="display:block;width:100%;border:none;background:none;padding:9px 11px;border-radius:8px;cursor:pointer;text-align:left;color:var(--fg-1);font-family:var(--font-text)" style-hover="background:var(--gray-3)"><b style="display:block;font-size:14px;font-weight:600">PDF</b><span style="display:block;font-size:12px;color:var(--fg-2)">presentable · goes to a client or a bank</span></button>
+                  </div>
+                </sc-if>
+              </div>
+        </div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+
+    <section style="{{ sectionStyle }}">
+      <div style="{{ repHeadStyle }}">
+        <sc-if value="{{ notTree }}" hint-placeholder-val="{{ true }}">
+          <div style="font-family:var(--font-heading);font-size:21px;font-weight:600;letter-spacing:-.015em">{{ company }}</div>
+        </sc-if>
+        <div>
+          <div style="{{ repNameStyle }}">{{ reportName }}</div>
+          <div style="{{ repAsAtStyle }}">{{ reportAsAt }}<sc-if value="{{ isTree }}" hint-placeholder-val="{{ false }}"> · {{ company }}</sc-if></div>
+        </div>
+        <div style="{{ cardActsStyle }}">
+          <sc-if value="{{ isTree }}" hint-placeholder-val="{{ false }}">
+            <button type="button" sc-camel-on-click="{{ onFoldAll }}" style="{{ foldStyle }}">{{ foldLabel }}</button>
+          </sc-if>
+          <sc-if value="{{ glAdd }}" hint-placeholder-val="{{ false }}">
+            <span sc-camel-on-click="{{ onGlAdd }}" style="display:inline-block">
+              <x-import component-from-global-scope="NenoUIDesignSystem_c1430e.NButton" label="{{ glAddLabel }}" variant="primary" size="md" left-icon="{{ plusIcon }}" hint-size="170px,40px"></x-import>
+            </span>
+          </sc-if>
+          <div style="position:relative">
+            <span sc-camel-on-click="{{ onDlToggle }}" style="display:inline-block">
+              <x-import component-from-global-scope="NenoUIDesignSystem_c1430e.NButton" label="Download" variant="secondary" size="md" right-icon="{{ dlIcon }}" hint-size="140px,40px"></x-import>
+            </span>
+            <sc-if value="{{ dlOpen }}" hint-placeholder-val="{{ false }}">
+              <div sc-camel-on-click="{{ stop }}" role="menu" style="position:absolute;right:0;top:calc(100% + 7px);z-index:30;background:#fff;width:290px;border:1px solid var(--gray-6);border-radius:12px;padding:6px;box-shadow:var(--shadow-modal);text-align:left">
+                <button type="button" role="menuitem" sc-camel-on-click="{{ onDlXlsx }}" style="display:block;width:100%;border:none;background:none;padding:9px 11px;border-radius:8px;cursor:pointer;text-align:left;color:var(--fg-1)" style-hover="background:var(--gray-3)">
+                  <b style="display:block;font-size:14px;font-weight:600">Excel</b><span style="display:block;font-size:12px;color:var(--fg-2);margin-top:1px">.xlsx · formatted, ready to work in</span></button>
+                <button type="button" role="menuitem" sc-camel-on-click="{{ onDlPdf }}" style="display:block;width:100%;border:none;background:none;padding:9px 11px;border-radius:8px;cursor:pointer;text-align:left;color:var(--fg-1)" style-hover="background:var(--gray-3)">
+                  <b style="display:block;font-size:14px;font-weight:600">PDF</b><span style="display:block;font-size:12px;color:var(--fg-2);margin-top:1px">presentable · goes to a client or a bank</span></button>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+
+      <sc-if value="{{ rollup }}" hint-placeholder-val="{{ false }}">
+        <div style="margin:0 26px 16px;background:var(--gray-3);border-radius:11px;padding:11px 16px;color:var(--fg-2);font-size:14px">Rolls up into <b style="color:var(--fg-1)">{{ rollup.target }}</b> {{ rollup.where }} · movement in the period {{ rollup.mv }}</div>
+      </sc-if>
+
+      <sc-if value="{{ hasFoldRow }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;justify-content:flex-end;padding:0 44px 12px 26px">
+          <button type="button" sc-camel-on-click="{{ onFoldAll }}" style="{{ foldStyle }}">{{ foldLabel }}</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ back }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:10px;padding:0 26px 14px;font-size:14px;color:var(--fg-2)">
+          <button type="button" sc-camel-on-click="{{ back.onClick }}" style="border:none;background:none;color:var(--indigo-11);font-size:14px;cursor:pointer;padding:0;font-family:var(--font-text)" style-hover="text-decoration:underline">‹ {{ back.l }}</button>
+          <span>›</span><span style="color:var(--fg-1);font-weight:500">{{ back.t }}</span>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ glSum }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 26px 16px">
+          <sc-for list="{{ glSum }}" as="g" hint-placeholder-count="4">
+            <div style="{{ g.style }}">
+              <div style="font-size:12px;color:var(--fg-2)">{{ g.k }} <span style="color:var(--fg-3)">· {{ g.u }}</span></div>
+              <div style="font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px">€ {{ g.v }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ hasChips }}" hint-placeholder-val="{{ false }}">
+        <div style="{{ chipRowStyle }}">
+          <sc-if value="{{ hasJchips }}" hint-placeholder-val="{{ true }}">
+          <div role="radiogroup" style="display:inline-flex;flex-wrap:wrap;background:#fff;box-shadow:inset 0 0 0 1px rgb(0 6 46 / 0.16), var(--shadow-tile);border-radius:22px;padding:2px">
+            <sc-for list="{{ jchips }}" as="it" hint-placeholder-count="6">
+              <button type="button" style="{{ it.style }}" sc-camel-on-click="{{ it.onClick }}" disabled="{{ it.off }}">{{ it.l }}<sc-if value="{{ it.nTxt }}"><span style="{{ it.nStyle }}">{{ it.nTxt }}</span></sc-if></button>
+            </sc-for>
+          </div>
+          </sc-if>
+          <sc-if value="{{ hasSep }}" hint-placeholder-val="{{ true }}"><span style="width:1px;height:20px;background:var(--gray-6)"></span></sc-if>
+          <div style="display:inline-flex;gap:8px;flex-wrap:wrap">
+            <sc-for list="{{ flags }}" as="it" hint-placeholder-count="2">
+              <button type="button" style="{{ it.style }}" sc-camel-on-click="{{ it.onClick }}">{{ it.l }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ chart }}" hint-placeholder-val="{{ false }}">
+        <div style="margin:0 0 14px">
+          <div style="display:flex;gap:14px;font-size:12px;color:var(--fg-2);margin-bottom:6px">
+            <sc-for list="{{ chart.legend }}" as="l" hint-placeholder-count="3"><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:{{ l.1 }}"></span>{{ l.0 }}</span></sc-for>
+          </div>
+          <div style="{{ chart.box }}">
+            <svg width="100%" height="100%" sc-camel-view-box="0 0 1000 100" sc-camel-preserve-aspect-ratio="none" style="display:block">
+              <defs>
+                <linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7d2fe"></stop><stop offset="1" stop-color="#eef2ff"></stop></linearGradient>
+                <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbcfe0"></stop><stop offset="1" stop-color="#fdf0f5"></stop></linearGradient>
+                <linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4d7e2"></stop><stop offset="1" stop-color="#eceef4"></stop></linearGradient>
+              </defs>
+              <line x1="0" x2="1000" y1="{{ chart.base }}" y2="{{ chart.base }}" stroke="#d7d9e2" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+              <sc-for list="{{ chart.bars }}" as="b" hint-placeholder-count="18">
+                <rect x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" fill="{{ b.fill }}"></rect>
+                <rect x="{{ b.x }}" y="{{ b.ty }}" width="{{ b.w }}" height="{{ b.th }}" fill="{{ b.top }}"></rect>
+              </sc-for>
+            </svg>
+          </div>
+          <div style="{{ chart.lblS }}"><sc-for list="{{ chart.labels }}" as="x" hint-placeholder-count="9"><span>{{ x }}</span></sc-for></div>
+        </div>
+      </sc-if>
+
+      <div style="{{ tableWrapStyle }}" sc-camel-on-scroll="{{ onGridScroll }}">
+        <sc-if value="{{ tblHead }}" hint-placeholder-val="{{ false }}">
+          <div style="position:sticky;left:0;box-sizing:border-box;width:100%;text-align:center;padding:18px 16px 14px;font-size:13.5px;color:var(--fg-2)">
+            <div style="font-family:var(--font-heading);font-size:17px;font-weight:600;color:var(--fg-1)">{{ company }}</div>
+            <div style="margin-top:2px">{{ reportName }} · {{ reportAsAt }}</div>
+          </div>
+        </sc-if>
+        <sc-raw-table style="width:100%;font-size:14px">
+          <sc-raw-thead>
+            <sc-for list="{{ headRows }}" as="hr" hint-placeholder-count="2">
+              <sc-raw-tr>
+                <sc-for list="{{ hr }}" as="c" hint-placeholder-count="6">
+                  <sc-raw-th style="{{ c.s }}" colspan="{{ c.span }}" sc-camel-on-click="{{ c.onLink }}">{{ c.t }}<sc-if value="{{ c.cur }}"><span style="{{ c.curS }}"> {{ c.cur }}</span></sc-if><sc-if value="{{ c.u }}"><span style="{{ c.uS }}">{{ c.u }}</span></sc-if></sc-raw-th>
+                </sc-for>
+              </sc-raw-tr>
+            </sc-for>
+          </sc-raw-thead>
+          <sc-raw-tbody>
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="14">
+              <sc-raw-tr style="{{ r.style }}" style-hover="{{ r.hover }}" sc-camel-on-click="{{ r.onClick }}">
+                <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="6">
+                  <sc-raw-td style="{{ c.s }}" style-hover="{{ c.hover }}" colspan="{{ c.span }}" sc-camel-on-click="{{ c.onLink }}">
+                    <sc-if value="{{ c.g }}" hint-placeholder-val="{{ false }}">
+                      <button type="button" aria-label="{{ c.gLabel }}" aria-expanded="{{ c.gExp }}" sc-camel-on-click="{{ c.onCaret }}" style="display:inline-grid;place-items:center;width:20px;height:20px;margin:0 6px 0 -4px;vertical-align:middle;border:none;background:none;color:var(--fg-2);cursor:pointer;padding:0;border-radius:6px" style-hover="background:var(--gray-3)"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="{{ c.gS }}"><path d="M3 4.5l3 3 3-3"></path></svg></button>
+                    </sc-if><sc-if value="{{ c.tag }}" hint-placeholder-val="{{ false }}"><span style="{{ c.tagS }}">{{ c.tag }}</span></sc-if><sc-if value="{{ c.spark }}" hint-placeholder-val="{{ false }}"><svg sc-camel-view-box="0 0 72 20" width="72" height="20" style="display:block"><polyline points="{{ c.spark }}" fill="none" stroke="var(--indigo-5)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"></polyline></svg></sc-if>{{ c.t }}<sc-if value="{{ c.en }}"><span style="{{ c.enS }}"> {{ c.en }}</span></sc-if><sc-if value="{{ c.cur }}"><span style="{{ c.curS }}"> {{ c.cur }}</span></sc-if>
+                  </sc-raw-td>
+                </sc-for>
+              </sc-raw-tr>
+            </sc-for>
+          </sc-raw-tbody>
+          <sc-raw-tfoot>
+            <sc-for list="{{ footRows }}" as="fr" hint-placeholder-count="1">
+              <sc-raw-tr>
+                <sc-for list="{{ fr }}" as="c" hint-placeholder-count="4">
+                  <sc-raw-td style="{{ c.s }}" colspan="{{ c.span }}">{{ c.t }}</sc-raw-td>
+                </sc-for>
+              </sc-raw-tr>
+            </sc-for>
+          </sc-raw-tfoot>
+        </sc-raw-table>
+      </div>
+
+      <sc-if value="{{ check }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:14px 26px 4px;font-size:14px">
+          <span style="{{ checkStyle }}">{{ checkText }}</span>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ note }}" hint-placeholder-val="{{ false }}">
+        <p style="padding:16px 26px 22px;color:var(--fg-2);font-size:13px;max-width:1100px;text-wrap:pretty">{{ note }}</p>
+      </sc-if>
+
+      <sc-if value="{{ showFooter }}" hint-placeholder-val="{{ false }}">
+        <div style="border-top:1px solid var(--gray-6);margin:0 26px;padding:14px 0 20px;color:var(--fg-2);font-size:12px;display:flex;gap:18px;flex-wrap:wrap">
+          <sc-for list="{{ footerMeta }}" as="m" hint-placeholder-count="6">
+            <span>{{ m.k }} <b style="font-weight:600;color:var(--fg-1)">{{ m.v }}</b></span>
+          </sc-for>
+        </div>
+      </sc-if>
+    </section>
+  </div>
+  </sc-if>
+  </main>
+  </div>
+
+  <sc-if value="{{ tx }}" hint-placeholder-val="{{ false }}">
+    <div>
+      <div sc-camel-on-click="{{ onTxClose }}" style="position:fixed;inset:0;background:rgb(0 6 46 / 0.28);z-index:80"></div>
+      <section role="dialog" aria-modal="true" style="position:fixed;inset:0;z-index:81;background:#fff;display:flex;flex-direction:column">
+        <div style="display:flex;align-items:center;gap:16px;padding:13px 22px;border-bottom:1px solid var(--gray-6);flex:none">
+          <button type="button" sc-camel-on-click="{{ onTxClose }}" style="display:inline-flex;align-items:center;gap:7px;border:none;background:none;font-size:15px;color:var(--fg-2);cursor:pointer;padding:4px 2px" style-hover="color:var(--fg-1)">‹&nbsp; Back</button>
+          <span style="width:1px;height:20px;background:var(--gray-6)"></span>
+          <span style="font-size:16px;font-weight:600">{{ tx.party }}</span>
+          <span style="font-size:16px;font-weight:700">{{ tx.amount }}</span>
+          <span style="display:inline-flex;align-items:center;gap:7px;background:var(--positive-3);color:var(--positive-11);border-radius:16px;padding:4px 13px;font-size:14px;font-weight:600">
+            <span style="width:7px;height:7px;border-radius:50%;background:var(--positive-9)"></span>{{ tx.status }}</span>
+          <span style="margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--fg-2);font-size:14px">
+            <span>{{ tx.count }}</span>
+            <button type="button" sc-camel-on-click="{{ onTxPrev }}" aria-label="Previous transaction" style="{{ txPrevStyle }}">▲</button>
+            <button type="button" sc-camel-on-click="{{ onTxNext }}" aria-label="Next transaction" style="{{ txNextStyle }}">▼</button>
+          </span>
+        </div>
+        <div style="{{ txGridStyle }}">
+          <div style="{{ docPaneStyle }}">
+            <div style="display:flex;align-items:center;gap:22px;padding:11px 20px;background:#fff;border-bottom:1px solid var(--gray-6);color:var(--fg-2);font-size:14px;flex:none">
+              <span style="display:inline-flex;align-items:center;gap:12px"><span style="color:var(--gray-8)">‹</span><span>Page 1 of 1</span><span style="color:var(--gray-8)">›</span></span>
+              <span style="display:inline-flex;align-items:center;gap:12px">
+                <button type="button" sc-camel-on-click="{{ onZoomOut }}" style="border:none;background:none;color:var(--fg-2);cursor:pointer;width:26px;height:26px;border-radius:50%" style-hover="background:var(--gray-3)">−</button>
+                <span>{{ tx.zoomLabel }}</span>
+                <button type="button" sc-camel-on-click="{{ onZoomIn }}" style="border:none;background:none;color:var(--fg-2);cursor:pointer;width:26px;height:26px;border-radius:50%" style-hover="background:var(--gray-3)">+</button>
+              </span>
+              <span style="margin-left:auto;display:inline-flex;align-items:center;gap:9px;color:var(--fg-2);font-size:14px">⇩ Download</span>
+            </div>
+            <div style="flex:1;overflow:auto;padding:28px;display:flex;justify-content:center;align-items:flex-start">
+              <div style="{{ tx.zoomStyle }}">
+                <sc-if value="{{ tx.isInvoice }}" hint-placeholder-val="{{ true }}">
+                  <div style="background:#fff;width:520px;min-height:700px;padding:44px 40px;box-shadow:var(--shadow-modal);font-size:13px;color:var(--fg-1)">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:34px">
+                      <div>
+                        <div style="font-family:var(--font-heading);font-size:19px;font-weight:700">{{ tx.paper.supplier }}</div>
+                        <div style="color:var(--fg-2);margin-top:5px">
+                          <sc-for list="{{ tx.paper.addrLines }}" as="ln" hint-placeholder-count="3"><div>{{ ln }}</div></sc-for>
+                        </div>
+                      </div>
+                      <div style="text-align:right">
+                        <div style="font-size:15px;font-weight:700">Factuur</div>
+                        <div style="color:var(--fg-2);margin-top:5px">
+                          <div>{{ tx.paper.docNo }}</div><div>{{ tx.paper.date }}</div>
+                          <sc-if value="{{ tx.paper.due }}"><div>Vervalt {{ tx.paper.due }}</div></sc-if>
+                        </div>
+                      </div>
+                    </div>
+                    <div style="color:var(--fg-2);font-size:11px;letter-spacing:.05em;margin-bottom:5px">AAN</div>
+                    <div style="font-weight:600">{{ tx.paper.company }}</div>
+                    <sc-raw-table style="width:100%;font-size:13px;margin-top:8px">
+                      <sc-raw-thead><sc-raw-tr>
+                        <sc-raw-th style="text-align:left;font-weight:600;color:var(--fg-2);border-bottom:1px solid var(--gray-6);padding:0 0 7px;font-size:11px;letter-spacing:.05em">Omschrijving</sc-raw-th>
+                        <sc-raw-th style="text-align:right;font-weight:600;color:var(--fg-2);border-bottom:1px solid var(--gray-6);padding:0 0 7px;font-size:11px;letter-spacing:.05em">Aantal</sc-raw-th>
+                        <sc-raw-th style="text-align:right;font-weight:600;color:var(--fg-2);border-bottom:1px solid var(--gray-6);padding:0 0 7px;font-size:11px;letter-spacing:.05em">Bedrag</sc-raw-th>
+                      </sc-raw-tr></sc-raw-thead>
+                      <sc-raw-tbody>
+                        <sc-for list="{{ tx.paper.items }}" as="i" hint-placeholder-count="3">
+                          <sc-raw-tr>
+                            <sc-raw-td style="padding:9px 0;border-bottom:1px solid var(--gray-4)">{{ i.d }}</sc-raw-td>
+                            <sc-raw-td style="padding:9px 0;border-bottom:1px solid var(--gray-4);text-align:right">{{ i.q }}</sc-raw-td>
+                            <sc-raw-td style="padding:9px 0;border-bottom:1px solid var(--gray-4);text-align:right">{{ i.amt }}</sc-raw-td>
+                          </sc-raw-tr>
+                        </sc-for>
+                      </sc-raw-tbody>
+                      <sc-raw-tfoot>
+                        <sc-for list="{{ tx.paper.totals }}" as="f" hint-placeholder-count="2">
+                          <sc-raw-tr>
+                            <sc-raw-td colspan="2" style="{{ f.s }}">{{ f.l }}</sc-raw-td>
+                            <sc-raw-td style="{{ f.s }}">{{ f.a }}</sc-raw-td>
+                          </sc-raw-tr>
+                        </sc-for>
+                      </sc-raw-tfoot>
+                    </sc-raw-table>
+                    <sc-if value="{{ tx.paper.desc }}"><div style="margin-top:34px;color:var(--fg-2);font-size:12px">{{ tx.paper.desc }}</div></sc-if>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ tx.isReceipt }}" hint-placeholder-val="{{ false }}">
+                  <div style="background:#fff;width:360px;padding:44px 34px;box-shadow:var(--shadow-modal);font-family:var(--font-mono);font-size:12px;line-height:1.75;color:var(--fg-1)">
+                    <div style="text-align:center">
+                      <div>{{ tx.paper.supplierUp }}</div>
+                      <sc-for list="{{ tx.paper.addrLines }}" as="ln" hint-placeholder-count="2"><div>{{ ln }}</div></sc-for>
+                    </div>
+                    <hr style="border:none;border-top:1px dashed var(--gray-8);margin:10px 0">
+                    <div style="display:flex;justify-content:space-between;gap:16px"><span>AANTAL OMSCHRIJVING</span><span>BEDRAG</span></div>
+                    <hr style="border:none;border-top:1px dashed var(--gray-8);margin:10px 0">
+                    <sc-for list="{{ tx.paper.items }}" as="i" hint-placeholder-count="2">
+                      <div style="display:flex;justify-content:space-between;gap:16px"><span>{{ i.qd }}</span><span>{{ i.amtT }}</span></div>
+                    </sc-for>
+                    <hr style="border:none;border-top:1px dashed var(--gray-8);margin:10px 0">
+                    <sc-for list="{{ tx.paper.totals }}" as="f" hint-placeholder-count="2">
+                      <div style="{{ f.rs }}"><span>{{ f.lU }}</span><span>{{ f.a }}</span></div>
+                    </sc-for>
+                    <hr style="border:none;border-top:1px dashed var(--gray-8);margin:10px 0">
+                    <sc-if value="{{ tx.paper.paid }}"><div style="display:flex;justify-content:space-between;gap:16px"><span>BETAALD MET: {{ tx.paper.paid.m }}</span><span>{{ tx.paper.paid.a }}</span></div></sc-if>
+                    <hr style="border:none;border-top:1px dashed var(--gray-8);margin:10px 0">
+                    <div style="text-align:center"><div>{{ tx.paper.date }}</div><div>{{ tx.paper.docNo }}</div></div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ tx.noDoc }}" hint-placeholder-val="{{ false }}">
+                  <div style="background:#fff;border:1px dashed var(--gray-6);border-radius:14px;padding:40px 30px;max-width:420px;text-align:center;color:var(--fg-2);font-size:14px;margin-top:40px">
+                    <b style="display:block;color:var(--fg-1);margin-bottom:6px">No document</b>{{ tx.paper.why }}
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+          </div>
+
+          <div style="overflow:auto;padding:22px 24px 40px;min-width:0">
+            <div style="border:1px solid var(--positive-6);background:var(--positive-2);border-radius:14px;padding:16px">
+              <span style="display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--positive-6);border-radius:20px;padding:5px 14px;color:var(--positive-11);font-size:14px;font-weight:600">✓ {{ tx.bookedBy }}</span>
+              <p style="margin:14px 2px 0;color:var(--fg-2);font-size:15px">{{ tx.story }}</p>
+              <div style="margin-top:14px;border:1px solid var(--positive-6);background:#fff;border-radius:11px;overflow:hidden">
+                <div style="background:var(--positive-3);color:var(--positive-11);font-size:11px;letter-spacing:.09em;padding:10px 16px;font-weight:600">BOOKING</div>
+                <sc-for list="{{ tx.book }}" as="b" hint-placeholder-count="4">
+                  <div style="display:flex;justify-content:space-between;gap:16px;padding:13px 16px;border-top:1px solid var(--gray-4);font-size:15px">
+                    <span style="color:var(--fg-2)">{{ b.k }}</span><b style="font-weight:600;text-align:right">{{ b.v }}</b>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="border-top:1px solid var(--gray-6);margin-top:22px;padding-top:18px">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div style="color:var(--fg-3);font-size:11px;letter-spacing:.09em;font-weight:600;margin-right:auto">JOURNAL ENTRY</div>
+                <button type="button" sc-camel-on-click="{{ onTxCorrect }}" style="border:none;background:#fff;box-shadow:inset 0 0 0 1px rgb(0 6 46 / 0.2);border-radius:9px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--fg-1);cursor:pointer;font-family:var(--font-text)" style-hover="background:var(--gray-2)">Correct</button>
+                <button type="button" sc-camel-on-click="{{ onTxReverse }}" style="border:none;background:#fff;box-shadow:inset 0 0 0 1px rgb(0 6 46 / 0.2);border-radius:9px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--fg-1);cursor:pointer;font-family:var(--font-text)" style-hover="background:var(--gray-2)">Reverse</button>
+              </div>
+              <div style="margin-top:12px;font-size:15px;font-weight:600">{{ tx.entryLead }}</div>
+              <sc-raw-table style="width:100%;font-size:14px;margin-top:10px;table-layout:fixed">
+                <sc-raw-thead><sc-raw-tr>
+                  <sc-raw-th style="text-align:left;font-weight:400;color:var(--fg-3);font-size:11px;letter-spacing:.06em;padding:0 0 4px">ACCOUNT</sc-raw-th>
+                  <sc-raw-th style="text-align:right;font-weight:400;color:var(--fg-3);font-size:11px;letter-spacing:.06em;padding:0 0 4px;width:21%">DEBIT</sc-raw-th>
+                  <sc-raw-th style="text-align:right;font-weight:400;color:var(--fg-3);font-size:11px;letter-spacing:.06em;padding:0 0 4px;width:21%">CREDIT</sc-raw-th>
+                </sc-raw-tr></sc-raw-thead>
+                <sc-raw-tbody>
+                  <sc-for list="{{ tx.entryLines }}" as="l" hint-placeholder-count="3">
+                    <sc-raw-tr>
+                      <sc-raw-td style="{{ l.ks }}">{{ l.k }}</sc-raw-td>
+                      <sc-raw-td style="{{ l.vs }}">{{ l.d }}</sc-raw-td>
+                      <sc-raw-td style="{{ l.vs }}">{{ l.c }}</sc-raw-td>
+                    </sc-raw-tr>
+                  </sc-for>
+                </sc-raw-tbody>
+                <sc-raw-tfoot><sc-raw-tr>
+                  <sc-raw-td style="padding:11px 0;border-top:1px solid var(--fg-1);font-weight:600;color:var(--fg-2)">Total</sc-raw-td>
+                  <sc-raw-td style="padding:11px 0;border-top:1px solid var(--fg-1);font-weight:600;text-align:right">{{ tx.entryTotalD }}</sc-raw-td>
+                  <sc-raw-td style="padding:11px 0;border-top:1px solid var(--fg-1);font-weight:600;text-align:right">{{ tx.entryTotalC }}</sc-raw-td>
+                </sc-raw-tr></sc-raw-tfoot>
+              </sc-raw-table>
+            </div>
+
+            <div style="border-top:1px solid var(--gray-6);margin-top:22px;padding-top:18px">
+              <button type="button" sc-camel-on-click="{{ onTogglePay }}" style="display:flex;align-items:center;width:100%;border:none;background:none;color:var(--fg-3);font-size:11px;letter-spacing:.09em;font-weight:600;cursor:pointer;padding:0">PAYMENT AND DETAILS<span style="margin-left:auto;font-size:14px;color:var(--gray-8)">{{ tx.payCaret }}</span></button>
+              <sc-if value="{{ tx.payOpen }}" hint-placeholder-val="{{ true }}">
+                <div style="margin-top:12px">
+                  <div style="font-size:15px;font-weight:600">{{ tx.payLead }}</div>
+                  <sc-raw-table style="width:100%;font-size:14px;margin-top:10px;table-layout:fixed">
+                    <sc-raw-tbody>
+                      <sc-for list="{{ tx.payRows }}" as="p" hint-placeholder-count="5">
+                        <sc-raw-tr>
+                          <sc-raw-td style="padding:11px 0;border-top:1px solid var(--gray-4);color:var(--fg-2);width:44%;vertical-align:top">{{ p.k }}</sc-raw-td>
+                          <sc-raw-td style="padding:11px 0;border-top:1px solid var(--gray-4);text-align:right;overflow-wrap:anywhere;white-space:normal;vertical-align:top">
+                            <sc-if value="{{ p.href }}" hint-placeholder-val="{{ false }}"><a href="{{ p.href }}" target="_blank" rel="noopener">{{ p.v }}</a></sc-if>
+                            <sc-if value="{{ p.plain }}" hint-placeholder-val="{{ true }}">{{ p.v }}</sc-if>
+                          </sc-raw-td>
+                        </sc-raw-tr>
+                      </sc-for>
+                    </sc-raw-tbody>
+                  </sc-raw-table>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ pn }}" hint-placeholder-val="{{ false }}">
+    <aside role="dialog" aria-modal="false" aria-label="{{ pn.kindLabel }}" data-pn="1" style="{{ pn.wrap }}">
+      <div style="{{ pn.bar }}">
+        <button type="button" aria-label="Previous" data-tip="Previous" sc-camel-on-click="{{ pn.onPrev }}" style="{{ pn.navPrev }}"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9l3.5-3.5 3.5 3.5"></path></svg></button>
+        <button type="button" aria-label="Next" data-tip="Next" sc-camel-on-click="{{ pn.onNext }}" style="{{ pn.navNext }}"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5l3.5 3.5 3.5-3.5"></path></svg></button>
+        <sc-if value="{{ pn.isTx }}" hint-placeholder-val="{{ false }}">
+          <span style="width:1px;height:20px;background:var(--gray-6);margin:0 4px"></span>
+          <button type="button" aria-label="Correct" data-tip="Correct" sc-camel-on-click="{{ pn.onCorrect }}" style="{{ pn.icon }}"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5l2 2-7 7H2.5v-2z"></path></svg></button>
+          <button type="button" aria-label="Reverse" data-tip="Reverse" sc-camel-on-click="{{ pn.onReverse }}" style="{{ pn.icon }}"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5h7a2.5 2.5 0 0 1 0 5h-3M5 3 2.5 5.5 5 8"></path></svg></button>
+          <sc-if value="{{ pn.hasDoc }}" hint-placeholder-val="{{ false }}">
+            <button type="button" aria-label="Open the document" data-tip="Open the document" sc-camel-on-click="{{ pn.onDoc }}" style="{{ pn.icon }}"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5H4a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 4 12.5h6a1.5 1.5 0 0 0 1.5-1.5V5z"></path><path d="M8 1.5V5h3.5"></path></svg></button>
+          </sc-if>
+        </sc-if>
+        <span style="flex:1"></span>
+        <button type="button" aria-label="{{ pn.sizeLabel }}" data-tip="{{ pn.sizeLabel }}" sc-camel-on-click="{{ pn.onSize }}" style="{{ pn.icon }}"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ pn.sizeIcon }}"></path></svg></button>
+        <button type="button" aria-label="Close" data-tip="Close" sc-camel-on-click="{{ pn.onClose }}" style="{{ pn.icon }}"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7"></path></svg></button>
+      </div>
+      <div style="{{ pn.scroll }}">
+        <div style="{{ pn.split }}">
+              <sc-if value="{{ pn.showPaper }}" hint-placeholder-val="{{ false }}">
+                <div style="{{ pn.paperCol }}">
+                <sc-if value="{{ pn.doc.isInvoice }}" hint-placeholder-val="{{ true }}">
+                  <div style="background:#fff;width:520px;min-height:700px;padding:44px 40px;box-shadow:var(--shadow-modal);font-size:13px;color:var(--fg-1)">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:34px">
+                      <div>
+                        <div style="font-family:var(--font-heading);font-size:19px;font-weight:700">{{ pn.doc.paper.supplier }}</div>
+                        <div style="color:var(--fg-2);margin-top:5px">
+                          <sc-for list="{{ pn.doc.paper.addrLines }}" as="ln" hint-placeholder-count="3"><div>{{ ln }}</div></sc-for>
+                        </div>
+                      </div>
+                      <div style="text-align:right">
+                        <div style="font-size:15px;font-weight:700">Factuur</div>
+                        <div style="color:var(--fg-2);margin-top:5px">
+                          <div>{{ pn.doc.paper.docNo }}</div><div>{{ pn.doc.paper.date }}</div>
+                          <sc-if value="{{ pn.doc.paper.due }}"><div>Vervalt {{ pn.doc.paper.due }}</div></sc-if>
+                        </div>
+                      </div>
+                    </div>
+                    <div style="color:var(--fg-2);font-size:11px;letter-spacing:.05em;margin-bottom:5px">AAN</div>
+                    <div style="font-weight:600">{{ pn.doc.paper.company }}</div>
+                    <sc-raw-table style="width:100%;font-size:13px;margin-top:8px">
+                      <sc-raw-thead><sc-raw-tr>
+                        <sc-raw-th style="text-align:left;font-weight:600;color:var(--fg-2);border-bottom:1px solid var(--gray-6);padding:0 0 7px;font-size:11px;letter-spacing:.05em">Omschrijving</sc-raw-th>
+                        <sc-raw-th style="text-align:right;font-weight:600;color:var(--fg-2);border-bottom:1px solid var(--gray-6);padding:0 0 7px;font-size:11px;letter-spacing:.05em">Aantal</sc-raw-th>
+                        <sc-raw-th style="text-align:right;font-weight:600;color:var(--fg-2);border-bottom:1px solid var(--gray-6);padding:0 0 7px;font-size:11px;letter-spacing:.05em">Bedrag</sc-raw-th>
+                      </sc-raw-tr></sc-raw-thead>
+                      <sc-raw-tbody>
+                        <sc-for list="{{ pn.doc.paper.items }}" as="i" hint-placeholder-count="3">
+                          <sc-raw-tr>
+                            <sc-raw-td style="padding:9px 0;border-bottom:1px solid var(--gray-4)">{{ i.d }}</sc-raw-td>
+                            <sc-raw-td style="padding:9px 0;border-bottom:1px solid var(--gray-4);text-align:right">{{ i.q }}</sc-raw-td>
+                            <sc-raw-td style="padding:9px 0;border-bottom:1px solid var(--gray-4);text-align:right">{{ i.amt }}</sc-raw-td>
+                          </sc-raw-tr>
+                        </sc-for>
+                      </sc-raw-tbody>
+                      <sc-raw-tfoot>
+                        <sc-for list="{{ pn.doc.paper.totals }}" as="f" hint-placeholder-count="2">
+                          <sc-raw-tr>
+                            <sc-raw-td colspan="2" style="{{ f.s }}">{{ f.l }}</sc-raw-td>
+                            <sc-raw-td style="{{ f.s }}">{{ f.a }}</sc-raw-td>
+                          </sc-raw-tr>
+                        </sc-for>
+                      </sc-raw-tfoot>
+                    </sc-raw-table>
+                    <sc-if value="{{ pn.doc.paper.desc }}"><div style="margin-top:34px;color:var(--fg-2);font-size:12px">{{ pn.doc.paper.desc }}</div></sc-if>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ pn.doc.isReceipt }}" hint-placeholder-val="{{ false }}">
+                  <div style="background:#fff;width:360px;padding:44px 34px;box-shadow:var(--shadow-modal);font-family:var(--font-mono);font-size:12px;line-height:1.75;color:var(--fg-1)">
+                    <div style="text-align:center">
+                      <div>{{ pn.doc.paper.supplierUp }}</div>
+                      <sc-for list="{{ pn.doc.paper.addrLines }}" as="ln" hint-placeholder-count="2"><div>{{ ln }}</div></sc-for>
+                    </div>
+                    <hr style="border:none;border-top:1px dashed var(--gray-8);margin:10px 0">
+                    <div style="display:flex;justify-content:space-between;gap:16px"><span>AANTAL OMSCHRIJVING</span><span>BEDRAG</span></div>
+                    <hr style="border:none;border-top:1px dashed var(--gray-8);margin:10px 0">
+                    <sc-for list="{{ pn.doc.paper.items }}" as="i" hint-placeholder-count="2">
+                      <div style="display:flex;justify-content:space-between;gap:16px"><span>{{ i.qd }}</span><span>{{ i.amtT }}</span></div>
+                    </sc-for>
+                    <hr style="border:none;border-top:1px dashed var(--gray-8);margin:10px 0">
+                    <sc-for list="{{ pn.doc.paper.totals }}" as="f" hint-placeholder-count="2">
+                      <div style="{{ f.rs }}"><span>{{ f.lU }}</span><span>{{ f.a }}</span></div>
+                    </sc-for>
+                    <hr style="border:none;border-top:1px dashed var(--gray-8);margin:10px 0">
+                    <sc-if value="{{ pn.doc.paper.paid }}"><div style="display:flex;justify-content:space-between;gap:16px"><span>BETAALD MET: {{ pn.doc.paper.paid.m }}</span><span>{{ pn.doc.paper.paid.a }}</span></div></sc-if>
+                    <hr style="border:none;border-top:1px dashed var(--gray-8);margin:10px 0">
+                    <div style="text-align:center"><div>{{ pn.doc.paper.date }}</div><div>{{ pn.doc.paper.docNo }}</div></div>
+                  </div>
+                </sc-if>
+                  <sc-if value="{{ pn.doc.noDoc }}" hint-placeholder-val="{{ false }}">
+                    <div style="background:#fff;border:1px dashed var(--gray-6);border-radius:14px;padding:36px 28px;max-width:420px;text-align:center;color:var(--fg-2);font-size:14px"><b style="display:block;color:var(--fg-1);margin-bottom:6px">No document</b>{{ pn.doc.paper.why }}</div>
+                  </sc-if>
+                </div>
+              </sc-if>
+        <div style="{{ pn.card }}">
+          <div style="display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--fg-2)">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="2.5" width="11" height="9" rx="1.5"></rect><path d="M1.5 5.5h11M5.5 5.5v6"></path></svg>{{ pn.kindLabel }}
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:16px;margin-top:10px">
+            <div style="flex:1;min-width:0">
+              <div style="font-family:var(--font-heading);font-size:20px;font-weight:500;letter-spacing:-.01em">{{ pn.title }}</div>
+              <div style="color:var(--fg-2);font-size:13.5px;margin-top:2px">{{ pn.sub }}</div>
+            </div>
+            <div style="text-align:right;flex:none">
+              <div style="font-size:22px;font-weight:600;font-variant-numeric:tabular-nums">{{ pn.amt }}<span style="font-size:13px;vertical-align:super">{{ pn.cents }}</span></div>
+              <sc-if value="{{ pn.badge }}" hint-placeholder-val="{{ false }}"><span style="{{ pn.badgeS }}">{{ pn.badge }}</span></sc-if>
+            </div>
+          </div>
+          <div role="tablist" style="display:flex;gap:22px;margin-top:16px;border-bottom:1px solid var(--gray-6)">
+            <sc-for list="{{ pn.tabs }}" as="t" hint-placeholder-count="3">
+              <button type="button" role="tab" aria-selected="{{ t.cur }}" sc-camel-on-click="{{ t.onClick }}" style="{{ t.style }}">{{ t.l }}<sc-if value="{{ t.n }}"><span style="color:var(--fg-3);margin-left:5px">{{ t.n }}</span></sc-if></button>
+            </sc-for>
+          </div>
+
+          <sc-if value="{{ pn.loading }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
+              <sc-for list="{{ pn.skel }}" as="k" hint-placeholder-count="8"><div data-skel="1" style="{{ k }}"></div></sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ pn.isDrill }}" hint-placeholder-val="{{ true }}">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 12px">
+                <sc-for list="{{ pn.chips }}" as="c" hint-placeholder-count="2">
+                  <span style="display:inline-flex;align-items:center;gap:8px;background:var(--indigo-3);color:var(--indigo-11);border-radius:9px;padding:5px 10px;font-size:13px">{{ c.l }}<button type="button" aria-label="{{ c.aria }}" sc-camel-on-click="{{ c.onClick }}" style="border:none;background:none;color:var(--indigo-11);cursor:pointer;padding:0;font-size:14px;line-height:1">×</button></span>
+                </sc-for>
+                <span style="flex:1"></span>
+                <button type="button" aria-label="Open in GL detail" data-tip="Open in GL detail" sc-camel-on-click="{{ pn.onOpenGl }}" style="{{ pn.icon }}"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5h3.5V6M11.5 2.5 6.5 7.5M10 8.5v3H2.5V4h3"></path></svg></button>
+                <button type="button" aria-label="Download these entries" data-tip="Download" sc-camel-on-click="{{ pn.onDl }}" style="{{ pn.icon }}"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2v7M4 6.5 7 9.5l3-3M2.5 12h9"></path></svg></button>
+              </div>
+              <div style="border:1px solid var(--gray-6);border-radius:10px;overflow:auto">
+                <sc-raw-table style="width:100%;border-collapse:collapse;font-size:13px">
+                  <sc-raw-thead><sc-raw-tr>
+                    <sc-for list="{{ pn.cols }}" as="h" hint-placeholder-count="6"><sc-raw-th style="{{ h.s }}">{{ h.l }}</sc-raw-th></sc-for>
+                  </sc-raw-tr></sc-raw-thead>
+                  <sc-raw-tbody>
+                    <sc-for list="{{ pn.lines }}" as="r" hint-placeholder-count="8">
+                      <sc-raw-tr style="{{ r.style }}" style-hover="background:#f7f8fb" sc-camel-on-click="{{ r.onClick }}">
+                        <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="6"><sc-raw-td style="{{ c.s }}">{{ c.t }}</sc-raw-td></sc-for>
+                      </sc-raw-tr>
+                    </sc-for>
+                  </sc-raw-tbody>
+                </sc-raw-table>
+                <sc-if value="{{ pn.empty }}" hint-placeholder-val="{{ false }}"><div style="padding:28px;text-align:center;color:var(--fg-2);font-size:13.5px">{{ pn.empty }}</div></sc-if>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ pn.isTxBody }}" hint-placeholder-val="{{ false }}">
+            <div>
+              <sc-if value="{{ pn.tabMain }}" hint-placeholder-val="{{ true }}">
+                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin-top:18px">
+                  <sc-for list="{{ pn.fields }}" as="f" hint-placeholder-count="6">
+                    <div><div style="font-size:12.5px;color:var(--fg-2)">{{ f.k }}</div><div style="font-size:14px;margin-top:3px;overflow-wrap:anywhere">{{ f.v }}</div></div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ pn.tabLines }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top:16px">
+                  <div style="font-size:14px;font-weight:600;margin-bottom:8px">{{ pn.entryLead }}</div>
+                  <div style="border:1px solid var(--gray-6);border-radius:10px;overflow:hidden">
+                    <sc-raw-table style="width:100%;border-collapse:collapse;font-size:13.5px">
+                      <sc-raw-thead><sc-raw-tr>
+                        <sc-raw-th style="text-align:left;font-weight:500;color:var(--fg-2);padding:10px 12px;background:#f7f8fb;border-bottom:1px solid var(--gray-6)">Ledger account</sc-raw-th>
+                        <sc-raw-th style="text-align:right;font-weight:500;color:var(--fg-2);padding:10px 12px;background:#f7f8fb;border-bottom:1px solid var(--gray-6)">Debit</sc-raw-th>
+                        <sc-raw-th style="text-align:right;font-weight:500;color:var(--fg-2);padding:10px 12px;background:#f7f8fb;border-bottom:1px solid var(--gray-6)">Credit</sc-raw-th>
+                      </sc-raw-tr></sc-raw-thead>
+                      <sc-raw-tbody>
+                        <sc-for list="{{ pn.entryLines }}" as="l" hint-placeholder-count="3">
+                          <sc-raw-tr><sc-raw-td style="{{ l.ks }}">{{ l.k }}</sc-raw-td><sc-raw-td style="{{ l.vs }}">{{ l.d }}</sc-raw-td><sc-raw-td style="{{ l.vs }}">{{ l.c }}</sc-raw-td></sc-raw-tr>
+                        </sc-for>
+                        <sc-raw-tr>
+                          <sc-raw-td style="padding:10px 12px;font-weight:600;color:var(--fg-2)">Total</sc-raw-td>
+                          <sc-raw-td style="padding:10px 12px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums">{{ pn.totD }}</sc-raw-td>
+                          <sc-raw-td style="padding:10px 12px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums">{{ pn.totC }}</sc-raw-td>
+                        </sc-raw-tr>
+                      </sc-raw-tbody>
+                    </sc-raw-table>
+                  </div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ pn.tabPay }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top:16px;border:1px solid var(--gray-6);border-radius:10px">
+                  <sc-for list="{{ pn.payRows }}" as="p" hint-placeholder-count="5">
+                    <div style="display:flex;gap:16px;padding:11px 14px;border-bottom:1px solid var(--gray-4);font-size:13.5px"><span style="color:var(--fg-2);width:44%;flex:none">{{ p.k }}</span><span style="overflow-wrap:anywhere">{{ p.v }}</span></div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ pn.notDoc }}" hint-placeholder-val="{{ true }}">
+              <div style="{{ pn.docBox }}">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M9 1.5H4.5A1.5 1.5 0 0 0 3 3v10a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 13 13V5.5z"></path><path d="M9 1.5v4h4"></path></svg>
+                <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:13.5px">{{ pn.docTitle }}</div><div style="font-size:13px;color:var(--fg-2);margin-top:2px">{{ pn.docSub }}</div></div>
+                <sc-if value="{{ pn.hasDoc }}" hint-placeholder-val="{{ false }}"><button type="button" sc-camel-on-click="{{ pn.onDoc }}" style="border:1px solid var(--gray-6);background:#fff;border-radius:9px;padding:6px 11px;font-size:13px;cursor:pointer;font-family:var(--font-text);flex:none">Open</button></sc-if>
+              </div>
+              </sc-if>
+            </div>
+          </sc-if>
+        </div>
+        </div>
+      </div>
+    </aside>
+  </sc-if>
+
+  <sc-if value="{{ je }}" hint-placeholder-val="{{ false }}">
+    <div>
+      <sc-if value="{{ je.modal }}" hint-placeholder-val="{{ true }}">
+        <div sc-camel-on-click="{{ je.onBackdrop }}" style="position:fixed;inset:0;background:rgb(0 6 46 / 0.32);z-index:60"></div>
+      </sc-if>
+      <div style="{{ je.wrapStyle }}">
+        <div data-je-drag="1" style="{{ je.dragStyle }}">
+        <section role="dialog" aria-modal="{{ je.ariaModal }}" aria-labelledby="je-title" data-je-panel="1" sc-camel-on-click="{{ je.onPanel }}" style="{{ je.panelStyle }}">
+
+          <div title="{{ je.headTitle }}" style="{{ je.headStyle }}">
+            <svg sc-camel-view-box="0 0 24 24" width="14" height="14" fill="var(--gray-8)" aria-hidden="true" style="{{ je.gripStyle }}"><circle cx="9" cy="6" r="1.6"></circle><circle cx="15" cy="6" r="1.6"></circle><circle cx="9" cy="12" r="1.6"></circle><circle cx="15" cy="12" r="1.6"></circle><circle cx="9" cy="18" r="1.6"></circle><circle cx="15" cy="18" r="1.6"></circle></svg>
+            <div id="je-title" style="font-family:var(--font-heading);font-size:18px;font-weight:500;white-space:nowrap">{{ je.title }}</div>
+            <sc-if value="{{ je.ctx }}" hint-placeholder-val="{{ false }}">
+              <span style="display:inline-flex;align-items:center;gap:6px;background:var(--gray-3);color:var(--fg-2);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:500;white-space:nowrap">{{ je.ctx }}</span>
+            </sc-if>
+            <span style="flex:1"></span>
+            <button type="button" aria-label="{{ je.layoutLabel }}" data-tip="{{ je.layoutLabel }}" sc-camel-on-click="{{ je.onLayout }}" style="width:32px;height:32px;border:1px solid var(--gray-6);background:#fff;border-radius:50%;cursor:pointer;color:var(--fg-1);display:grid;place-items:center;flex:none;padding:0">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ je.layoutIcon }}"></path></svg>
+            </button>
+            <span sc-camel-on-click="{{ je.onCancel }}" style="display:inline-block">
+              <x-import component-from-global-scope="NenoUIDesignSystem_c1430e.NButton" label="Cancel" variant="secondary" size="md" hint-size="80px,40px"></x-import>
+            </span>
+            <span sc-camel-on-click="{{ je.onDraft }}" style="display:inline-block">
+              <x-import component-from-global-scope="NenoUIDesignSystem_c1430e.NButton" label="Save draft" variant="secondary" size="md" disabled="{{ je.draftOff }}" hint-size="110px,40px"></x-import>
+            </span>
+            <span sc-camel-on-click="{{ je.onPost }}" style="display:inline-block">
+              <x-import component-from-global-scope="NenoUIDesignSystem_c1430e.NButton" label="Post" variant="primary" size="md" disabled="{{ je.postOff }}" hint-size="70px,40px"></x-import>
+            </span>
+          </div>
+
+          <div sc-camel-on-scroll="{{ je.onBodyScroll }}" style="{{ je.bodyStyle }}">
+            <div style="margin:18px 20px 0;padding:18px 18px 16px;border:1px solid var(--gray-6);border-radius:14px;display:flex;flex-direction:column;gap:16px">
+              <div style="display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--fg-2)">
+                <svg sc-camel-view-box="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>JOURNAL ENTRY
+                <span style="flex:1"></span><span style="font-weight:400;letter-spacing:0;font-size:12.5px">{{ company }} · posting as <b style="color:var(--fg-1);font-weight:500">Andries Jansen van Vuuren</b></span>
+              </div>
+              <div style="{{ je.fieldsGrid }}">
+                <label>
+                  <span data-je-lbl="1">Journal</span>
+                  <sc-raw-select data-je-in="1" data-je-fld="1" value="{{ je.journal }}" sc-camel-on-change="{{ je.onJournal }}">
+                    <sc-for list="{{ je.journals }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
+                  </sc-raw-select>
+                </label>
+                <label>
+                  <span data-je-lbl="1">Posting date</span>
+                  <input type="date" data-je-in="1" data-je-fld="1" min="2026-01-01" max="2026-12-31" value="{{ je.date }}" sc-camel-on-change="{{ je.onDate }}">
+                </label>
+                <div>
+                  <span data-je-lbl="1">Period <span style="font-weight:400;color:var(--fg-3)">· derived from the date</span></span>
+                  <div style="height:40px;box-sizing:border-box;border:1px dashed var(--gray-7);border-radius:12px;background:var(--gray-2);display:flex;align-items:center;padding:0 12px;font-size:14px;color:var(--fg-2)">{{ je.period }}</div>
+                </div>
+              </div>
+              <sc-if value="{{ je.reported }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;align-items:center;gap:9px;background:var(--warning-2);border:1px solid var(--warning-6);color:var(--warning-11);border-radius:12px;padding:10px 14px;font-size:13.5px">
+                  <svg sc-camel-view-box="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>{{ je.reported }}
+                </div>
+              </sc-if>
+
+              <div style="{{ je.memoGrid }}">
+                <label>
+                  <span data-je-lbl="1">Memo</span>
+                  <input type="text" data-je-in="1" data-je-fld="1" placeholder="What this entry records, e.g. Stripe settlement · August 2026" value="{{ je.memo }}" sc-camel-on-change="{{ je.onMemo }}">
+                </label>
+                <label>
+                  <span data-je-lbl="1">Purpose <span style="font-weight:400;color:var(--fg-3)">· tells us what to automate next</span></span>
+                  <sc-raw-select data-je-in="1" data-je-fld="1" value="{{ je.purpose }}" sc-camel-on-change="{{ je.onPurpose }}" style="{{ je.purposeStyle }}">
+                    <sc-for list="{{ je.purposes }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
+                  </sc-raw-select>
+                </label>
+              </div>
+
+              <sc-if value="{{ je.noDoc }}" hint-placeholder-val="{{ true }}">
+                <label style="display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px dashed var(--gray-7);border-radius:12px;background:var(--gray-2);cursor:pointer;font-size:13.5px;color:var(--fg-2)" style-hover="border-color:var(--indigo-7);background:var(--indigo-2)">
+                  <svg sc-camel-view-box="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"></path></svg>
+                  <span><b style="color:var(--indigo-11);font-weight:500">Attach a supporting document</b> · schedule, export or statement. Recommended for audit.</span>
+                  <input type="file" sc-camel-on-change="{{ je.onDoc }}" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
+                </label>
+              </sc-if>
+              <sc-if value="{{ je.doc }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid var(--gray-6);border-radius:12px;background:#fff;font-size:13.5px">
+                  <svg sc-camel-view-box="0 0 24 24" width="16" height="16" fill="none" stroke="var(--fg-2)" stroke-width="2" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg>
+                  <span style="color:var(--fg-2)">Supporting document ·</span><b style="font-weight:500">{{ je.doc.name }}</b><span style="color:var(--fg-3);font-size:12.5px">{{ je.doc.size }}</span>
+                  <span style="flex:1"></span>
+                  <button type="button" sc-camel-on-click="{{ je.onDocRemove }}" style="border:none;background:none;color:var(--fg-2);font-size:13px;cursor:pointer;padding:4px 6px;border-radius:6px;font-family:var(--font-text)" style-hover="background:var(--gray-3)">Remove</button>
+                </div>
+              </sc-if>
+            </div>
+
+            <div style="padding:18px 10px 8px">
+              <div style="display:flex;align-items:baseline;gap:10px;padding:0 14px 10px">
+                <div style="font-size:13px;font-weight:600">Line items</div>
+                <div style="font-size:12.5px;color:var(--fg-3)">VAT lines are generated from the code, never typed</div>
+              </div>
+              <div style="{{ je.tableWrap }}">
+                <sc-raw-table style="{{ je.tableStyle }}">
+                  <sc-raw-thead><sc-raw-tr>
+                    <sc-raw-th data-je-th="1" style="width:28px"></sc-raw-th><sc-raw-th data-je-th="1" style="width:26%">GL account</sc-raw-th><sc-raw-th data-je-th="1" style="width:21%">Description</sc-raw-th><sc-raw-th data-je-th="1" style="width:15%">Counterparty</sc-raw-th><sc-raw-th data-je-th="1" style="width:14%">VAT code</sc-raw-th>
+                    <sc-raw-th data-je-th="1" style="width:11%;text-align:right">Debit</sc-raw-th><sc-raw-th data-je-th="1" style="width:11%;text-align:right">Credit</sc-raw-th><sc-raw-th data-je-th="1" style="width:40px"></sc-raw-th>
+                  </sc-raw-tr></sc-raw-thead>
+                  <sc-raw-tbody>
+                    <sc-for list="{{ je.rows }}" as="r" hint-placeholder-count="3">
+                      <sc-if value="{{ r.edit }}" hint-placeholder-val="{{ true }}">
+                        <sc-raw-tr>
+                          <sc-raw-td data-je-td="1" style="color:var(--fg-3);font-size:12px;text-align:right;padding-right:2px">{{ r.n }}</sc-raw-td>
+                          <sc-raw-td data-je-td="1">
+                            <div style="position:relative">
+                              <input type="text" data-je-in="1" role="combobox" aria-autocomplete="list" aria-expanded="{{ r.accExp }}" aria-label="GL account" placeholder="Search account" value="{{ r.accVal }}" sc-camel-on-focus="{{ r.onAccFocus }}" sc-camel-on-click="{{ stop }}" sc-camel-on-change="{{ r.onAccQ }}" sc-camel-on-key-down="{{ je.onPickKey }}" sc-camel-on-blur="{{ je.onPickBlur }}" style="{{ r.accStyle }}">
+                              <sc-if value="{{ r.pickOpen }}" hint-placeholder-val="{{ false }}">
+                                <div role="listbox" sc-camel-on-mouse-down="{{ je.keepFocus }}" sc-camel-on-click="{{ stop }}" style="{{ je.pickStyle }}">
+                                  <div style="max-height:300px;overflow:auto">
+                                    <sc-for list="{{ je.pickHits }}" as="h" hint-placeholder-count="6">
+                                      <button type="button" role="option" tabindex="-1" sc-camel-on-click="{{ h.onClick }}" style="{{ h.style }}"><b style="font-weight:600;color:var(--indigo-9);width:40px;flex:none">{{ h.nr }}</b><span style="flex:1;min-width:0">{{ h.name }}</span><span style="color:var(--fg-3);font-size:12px;white-space:nowrap">{{ h.cls }}</span></button>
+                                    </sc-for>
+                                  </div>
+                                  <sc-if value="{{ je.pickEmpty }}" hint-placeholder-val="{{ false }}">
+                                    <div style="padding:14px 10px;color:var(--fg-2);font-size:13px">No account matches that.</div>
+                                  </sc-if>
+                                </div>
+                              </sc-if>
+                            </div>
+                          </sc-raw-td>
+                          <sc-raw-td data-je-td="1"><input type="text" data-je-in="1" placeholder="{{ je.memoPh }}" value="{{ r.desc }}" sc-camel-on-change="{{ r.onDesc }}"></sc-raw-td>
+                          <sc-raw-td data-je-td="1">
+                            <div style="position:relative">
+                              <input type="text" data-je-in="1" role="combobox" aria-autocomplete="list" aria-expanded="{{ r.cpExp }}" aria-label="Counterparty" placeholder="Supplier or customer" value="{{ r.cpVal }}" sc-camel-on-focus="{{ r.onCpFocus }}" sc-camel-on-click="{{ stop }}" sc-camel-on-change="{{ r.onCpQ }}" sc-camel-on-key-down="{{ je.onCpKey }}" sc-camel-on-blur="{{ je.onCpBlur }}" style="{{ r.cpStyle }}">
+                              <sc-if value="{{ r.cpOpen }}" hint-placeholder-val="{{ false }}">
+                                <div role="listbox" sc-camel-on-mouse-down="{{ je.keepFocus }}" sc-camel-on-click="{{ stop }}" style="{{ je.pickStyle }}">
+                                  <div style="max-height:300px;overflow:auto">
+                                    <sc-if value="{{ r.cpc }}" hint-placeholder-val="{{ false }}">
+                                      <button type="button" tabindex="-1" sc-camel-on-click="{{ je.onCpClear }}" style="display:flex;width:100%;border:none;background:none;font-size:13px;padding:7px 10px;border-radius:8px;cursor:pointer;text-align:left;color:var(--fg-2);font-family:var(--font-text)" style-hover="background:var(--gray-3)">No counterparty</button>
+                                    </sc-if>
+                                    <div style="padding:8px 10px 4px;color:var(--fg-2);font-size:11px;letter-spacing:.06em">RELATIONS · {{ je.cpCount }}</div>
+                                    <sc-for list="{{ je.cpHits }}" as="h" hint-placeholder-count="6">
+                                      <button type="button" role="option" tabindex="-1" sc-camel-on-click="{{ h.onClick }}" style="{{ h.style }}"><b style="font-weight:600;color:var(--indigo-9);width:44px;flex:none">{{ h.code }}</b><span style="flex:1;min-width:0">{{ h.name }}</span><span style="color:var(--fg-3);font-size:12px;white-space:nowrap">{{ h.n }}</span></button>
+                                    </sc-for>
+                                  </div>
+                                  <sc-if value="{{ je.cpEmpty }}" hint-placeholder-val="{{ false }}">
+                                    <div style="padding:14px 10px;color:var(--fg-2);font-size:13px">No relation matches that.</div>
+                                  </sc-if>
+                                </div>
+                              </sc-if>
+                            </div>
+                          </sc-raw-td>
+                          <sc-raw-td data-je-td="1">
+                            <sc-raw-select data-je-in="1" value="{{ r.vat }}" disabled="{{ r.vatOff }}" sc-camel-on-change="{{ r.onVat }}">
+                              <sc-for list="{{ je.vatOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
+                            </sc-raw-select>
+                          </sc-raw-td>
+                          <sc-raw-td data-je-td="1"><input type="text" data-je-in="1" data-je-num="1" sc-camel-input-mode="decimal" placeholder="0,00" value="{{ r.d }}" sc-camel-on-change="{{ r.onD }}" sc-camel-on-blur="{{ r.onBlurD }}" aria-label="Debit"></sc-raw-td>
+                          <sc-raw-td data-je-td="1"><input type="text" data-je-in="1" data-je-num="1" sc-camel-input-mode="decimal" placeholder="0,00" value="{{ r.c }}" sc-camel-on-change="{{ r.onC }}" sc-camel-on-blur="{{ r.onBlurC }}" aria-label="Credit"></sc-raw-td>
+                          <sc-raw-td data-je-td="1" style="text-align:center">
+                            <sc-if value="{{ r.canRemove }}" hint-placeholder-val="{{ true }}">
+                              <button type="button" aria-label="Remove line" sc-camel-on-click="{{ r.onRemove }}" style="width:30px;height:30px;border:none;background:none;border-radius:8px;color:var(--fg-3);cursor:pointer;display:grid;place-items:center" style-hover="background:var(--negative-3);color:var(--negative-11)">
+                                <svg sc-camel-view-box="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+                              </button>
+                            </sc-if>
+                          </sc-raw-td>
+                        </sc-raw-tr>
+                      </sc-if>
+                      <sc-if value="{{ r.locked }}" hint-placeholder-val="{{ false }}">
+                        <sc-raw-tr>
+                          <sc-raw-td data-je-td="1" style="color:var(--fg-3);font-size:12px;text-align:right;padding-right:2px">{{ r.n }}</sc-raw-td>
+                          <sc-raw-td data-je-td="1"><div style="{{ r.lockedStyle }}" title="Locked · mirrors the original entry"><svg sc-camel-view-box="0 0 24 24" width="12" height="12" fill="none" stroke="var(--gray-9)" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><b style="font-weight:600;font-size:13px">{{ r.accNr }}</b><span style="overflow:hidden;text-overflow:ellipsis">{{ r.lockAcc }}</span></div></sc-raw-td>
+                          <sc-raw-td data-je-td="1"><div style="{{ r.lockedStyle }}"><span style="overflow:hidden;text-overflow:ellipsis">{{ r.lockDesc }}</span></div></sc-raw-td>
+                          <sc-raw-td data-je-td="1"><div style="{{ r.lockedStyle }}"><span style="overflow:hidden;text-overflow:ellipsis">{{ r.cp }}</span></div></sc-raw-td>
+                          <sc-raw-td data-je-td="1"><div style="{{ r.lockedStyle }}">No VAT</div></sc-raw-td>
+                          <sc-raw-td data-je-td="1"><div style="{{ r.lockedNum }}">{{ r.lockD }}</div></sc-raw-td>
+                          <sc-raw-td data-je-td="1"><div style="{{ r.lockedNum }}">{{ r.lockC }}</div></sc-raw-td>
+                          <sc-raw-td data-je-td="1"></sc-raw-td>
+                        </sc-raw-tr>
+                      </sc-if>
+                      <sc-if value="{{ r.gen }}" hint-placeholder-val="{{ false }}">
+                        <sc-raw-tr>
+                          <sc-raw-td data-je-td="1"></sc-raw-td>
+                          <sc-raw-td data-je-td="1"><div style="height:38px;box-sizing:border-box;border:1px dashed var(--gray-7);border-radius:10px;background:var(--gray-2);display:flex;align-items:center;gap:7px;padding:0 11px;font-size:13.5px;color:var(--fg-2);white-space:nowrap;overflow:hidden"><svg sc-camel-view-box="0 0 24 24" width="13" height="13" fill="none" stroke="var(--gray-9)" stroke-width="2" stroke-linecap="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.9 2.9M16.2 16.2l2.9 2.9M2 12h4M18 12h4M4.9 19.1l2.9-2.9M16.2 7.8l2.9-2.9"></path></svg><b style="font-weight:600;font-size:13px;color:var(--gray-9)">{{ r.accNr }}</b><span style="overflow:hidden;text-overflow:ellipsis">{{ r.accName }}</span></div></sc-raw-td>
+                          <sc-raw-td data-je-td="1" colspan="2"><div style="height:38px;box-sizing:border-box;border:1px dashed var(--gray-7);border-radius:10px;background:var(--gray-2);display:flex;align-items:center;padding:0 11px;font-size:13.5px;color:var(--fg-2);white-space:nowrap;overflow:hidden">{{ r.from }}</div></sc-raw-td>
+                          <sc-raw-td data-je-td="1"><div style="height:38px;box-sizing:border-box;border:1px dashed var(--gray-7);border-radius:10px;background:var(--gray-2);display:flex;align-items:center;padding:0 11px;font-size:13px;font-weight:600;color:var(--gray-9)">{{ r.code }}</div></sc-raw-td>
+                          <sc-raw-td data-je-td="1"><div style="height:38px;box-sizing:border-box;border:1px dashed var(--gray-7);border-radius:10px;background:var(--gray-2);display:flex;align-items:center;justify-content:flex-end;padding:0 11px;font-size:13.5px;font-variant-numeric:tabular-nums;color:var(--fg-2)">{{ r.genD }}</div></sc-raw-td>
+                          <sc-raw-td data-je-td="1"><div style="height:38px;box-sizing:border-box;border:1px dashed var(--gray-7);border-radius:10px;background:var(--gray-2);display:flex;align-items:center;justify-content:flex-end;padding:0 11px;font-size:13.5px;font-variant-numeric:tabular-nums;color:var(--fg-2)">{{ r.genC }}</div></sc-raw-td>
+                          <sc-raw-td data-je-td="1"></sc-raw-td>
+                        </sc-raw-tr>
+                      </sc-if>
+                    </sc-for>
+                    <sc-raw-tr>
+                      <sc-raw-td data-je-td="1"></sc-raw-td>
+                      <sc-raw-td data-je-td="1">
+                        <button type="button" sc-camel-on-click="{{ je.onAddLine }}" style="height:38px;width:100%;box-sizing:border-box;display:flex;align-items:center;gap:7px;padding:0 11px;border:1px dashed var(--gray-7);border-radius:10px;background:#fff;color:var(--indigo-9);font-size:13.5px;font-weight:500;cursor:pointer;font-family:var(--font-text)" style-hover="background:var(--indigo-2);border-color:var(--indigo-7)">
+                          <svg sc-camel-view-box="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Add line</button>
+                      </sc-raw-td>
+                      <sc-raw-td data-je-td="1" colspan="6"></sc-raw-td>
+                    </sc-raw-tr>
+                  </sc-raw-tbody>
+                </sc-raw-table>
+              </div>
+            </div>
+          </div>
+
+          <div style="{{ je.footStyle }}">
+            <div>
+              <div style="font-size:11px;font-weight:600;color:var(--fg-2);text-transform:uppercase;letter-spacing:.06em">Total debit</div>
+              <div style="font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:3px">{{ je.totD }}</div>
+            </div>
+            <div>
+              <div style="font-size:11px;font-weight:600;color:var(--fg-2);text-transform:uppercase;letter-spacing:.06em">Total credit</div>
+              <div style="font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:3px">{{ je.totC }}</div>
+            </div>
+            <div>
+              <div style="{{ je.diffLblStyle }}">Difference</div>
+              <div style="display:flex;align-items:center;gap:7px;margin-top:3px">
+                <sc-if value="{{ je.diffOk }}" hint-placeholder-val="{{ false }}"><svg sc-camel-view-box="0 0 24 24" width="16" height="16" fill="none" stroke="var(--positive-10)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+                <span style="{{ je.diffStyle }}">{{ je.diff }}</span>
+              </div>
+            </div>
+            <span style="flex:1"></span>
+            <sc-if value="{{ je.noConfirm }}" hint-placeholder-val="{{ true }}">
+              <sc-if value="{{ je.reason }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size:13px;color:var(--fg-2);text-align:right">{{ je.reason }}</span></sc-if>
+            </sc-if>
+            <sc-if value="{{ je.confirm }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end">
+                <span style="font-size:14px;font-weight:500">Discard this entry? Nothing has been posted.</span>
+                <span sc-camel-on-click="{{ je.onKeep }}" style="display:inline-block">
+                  <x-import component-from-global-scope="NenoUIDesignSystem_c1430e.NButton" label="Keep editing" variant="secondary" size="md" hint-size="120px,40px"></x-import>
+                </span>
+                <span sc-camel-on-click="{{ je.onDiscard }}" style="display:inline-block">
+                  <x-import component-from-global-scope="NenoUIDesignSystem_c1430e.NButton" label="Discard" variant="primary" size="md" hint-size="100px,40px"></x-import>
+                </span>
+              </div>
+            </sc-if>
+          </div>
+        </section>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div role="status" data-toast="1" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:14px;background:var(--bg-dark);color:#fff;border-radius:14px;padding:12px 12px 12px 16px;box-shadow:var(--shadow-modal);font-size:14px;max-width:calc(100vw - 32px);animation:toastIn .18s ease-out">
+      <span style="width:22px;height:22px;border-radius:50%;background:var(--positive-9);display:grid;place-items:center;flex:none"><svg sc-camel-view-box="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+      <span><b style="font-weight:600">{{ toast.t }}</b><span style="display:block;color:rgb(255 255 255 / .68);font-size:12.5px">{{ toast.sub }}</span></span>
+      <sc-if value="{{ toast.act }}" hint-placeholder-val="{{ false }}">
+        <button type="button" sc-camel-on-click="{{ onToastAct }}" style="border:none;background:rgb(255 255 255 / .12);color:#fff;font-weight:600;font-size:13px;padding:7px 12px;border-radius:9px;cursor:pointer;font-family:var(--font-text)" style-hover="background:rgb(255 255 255 / .2)">{{ toast.act.l }}</button>
+      </sc-if>
+      <button type="button" aria-label="Dismiss" sc-camel-on-click="{{ onToastClose }}" style="width:28px;height:28px;border:none;background:none;color:rgb(255 255 255 / .7);border-radius:8px;cursor:pointer;display:grid;place-items:center"><svg sc-camel-view-box="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+    </div>
+  </sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;defaultView&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;tb&quot;,&quot;bs&quot;,&quot;pl&quot;,&quot;gl&quot;],&quot;default&quot;:&quot;tb&quot;,&quot;tsType&quot;:&quot;'tb'|'bs'|'pl'|'gl'&quot;,&quot;section&quot;:&quot;Report&quot;},&quot;showTraceability&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Report&quot;},&quot;showNotes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Report&quot;},&quot;brandColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#4c5fcb&quot;,&quot;options&quot;:[&quot;#4c5fcb&quot;,&quot;#312c85&quot;,&quot;#1c2024&quot;,&quot;#179877&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brand&quot;}}">
+const JE_PANEL_W = 820;
+const JE_USER = 'Andries Jansen van Vuuren';
+const JE_VAT = {
+  '': { l: 'No VAT' },
+  V21: { l: 'V21 \u00b7 21% sales', r: 0.21, gl: '1500', code: '2' },
+  V9: { l: 'V9 \u00b7 9% sales', r: 0.09, gl: '1510', code: '1' },
+  I21: { l: 'I21 \u00b7 21% input', r: 0.21, gl: '1520', code: '4' },
+  I9: { l: 'I9 \u00b7 9% input', r: 0.09, gl: '1520', code: '3' }
+};
+const JE_PURPOSES = ['Month-end accrual', 'Correction', 'Reversal', 'Depreciation', 'Payroll', 'Stripe monthly settlement', 'Interest', 'Intercompany', 'Other'];
+
+class Component extends DCLogic {
+  state = { tick: 0, ready: false, err: null };
+
+  S = {
+    view: 'tb', page: 'rep', mjF: 'all', mjQ: '', jeLayout: 'panel',
+    period: { tb: 'ytd', bs: 'ytd', pl: 'ytd', gl: 'cq', jr: 'cq' },
+    compare: { tb: [], bs: [], pl: [] },
+    cols: { pl: 'months', bs: 'months' }, dense: false,
+    collapsed: {},
+    jrSel: null, jrQ: '',
+    glAcct: '1600', glTo: null, glJrn: 'all', glNoDoc: false, glDoc: false, glCols: null, glColsOpen: false, glOpen: false, glQuery: '', glQ: '', glSort: null,
+    dl: false,
+    custom: {
+      tb: { from: '2026-01-01', to: '2026-08-31' }, bs: { from: '2026-01-01', to: '2026-08-31' },
+      pl: { from: '2026-01-01', to: '2026-08-31' }, gl: { from: '2026-01-01', to: '2026-08-31' }, jr: { from: '2026-01-01', to: '2026-08-31' },
+      cmp: { from: '2025-01-01', to: '2025-08-31' }
+    }
+  };
+  TX = null;
+  PANEL = null;
+  JE = null;
+  TOAST = null;
+  DRAFTS = [];
+
+  async componentDidMount() {
+    document.documentElement.style.setProperty('--brand-accent', this.props.brandColor || '#4c5fcb');
+    if (this.props.defaultView) this.S.view = this.props.defaultView;
+    try {
+      const R = window.__resources || {};
+      const mod = await import(R.ledgerJs || './ledger.js');
+      const res = await fetch(R.reportData || 'report-data.json');
+      if (R.bgImg) { const bg = document.querySelector('[data-bg-canvas]'); if (bg) bg.style.backgroundImage = 'url(' + R.bgImg + ')'; }
+      this.mod = mod;
+      this.DATA = await res.json();
+      this.jeSeed();
+      this.M = mod.buildModel(this.DATA);
+      this.setState({ ready: true });
+    } catch (e) { this.setState({ err: String(e && e.message || e) }); }
+    this._key = e => {
+      if (this.JE) {
+        if (e.key === 'Escape') { e.preventDefault(); if (this.JE.pick || this.JE.cpPick) { this.JE.pick = null; this.JE.cpPick = null; this.up(); } else this.jeClose(); }
+        return;
+      }
+      if (!this.TX && this.PANEL) {
+        if (e.key === 'Escape') { e.preventDefault(); this.pnClose(); }
+        if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && !/INPUT|SELECT|TEXTAREA/.test((e.target && e.target.tagName) || '')) { e.preventDefault(); this.pnStep(e.key === 'ArrowUp' ? -1 : 1); }
+        return;
+      }
+      if (!this.TX) return;
+      if (e.key === 'Escape') { this.TX = null; this.up(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); this.step(-1); }
+      if (e.key === 'ArrowDown') { e.preventDefault(); this.step(1); }
+    };
+    this._doc = () => {
+      let ch = false;
+      if (this.S.glOpen) { this.S.glOpen = false; ch = true; }
+      if (this.S.dl) { this.S.dl = false; ch = true; }
+      if (this.JE && (this.JE.pick || this.JE.cpPick)) { this.JE.pick = null; this.JE.cpPick = null; ch = true; }
+      if (this.S.glColsOpen) { this.S.glColsOpen = false; ch = true; }
+      if (ch) this.up();
+    };
+    this._rs = () => {
+      if (this.PANEL) this.pnApply();
+      if ((window.innerWidth < 1100) !== (this._narrow === true)) { this._narrow = window.innerWidth < 1100; this.up(); }
+      else if (this.JE) this.up();
+    };
+    this._narrow = window.innerWidth < 1100;
+    document.addEventListener('keydown', this._key);
+    document.addEventListener('click', this._doc);
+    window.addEventListener('resize', this._rs);
+  }
+  componentDidUpdate(prev) {
+    if (prev.brandColor !== this.props.brandColor)
+      document.documentElement.style.setProperty('--brand-accent', this.props.brandColor || '#4c5fcb');
+  }
+  componentWillUnmount() {
+    clearTimeout(this._toastT);
+    document.removeEventListener('keydown', this._key);
+    document.removeEventListener('click', this._doc);
+  }
+  up() { this.setState(s => ({ tick: s.tick + 1 })); }
+  step(d) {
+    if (!this.TX) return;
+    const j = this.TX.i + d;
+    if (j < 0 || j >= this.TX.rows.length) return;
+    this.TX = { ...this.TX, i: j };
+    this.up();
+  }
+
+  pill(on, off, round) {
+    const base = {
+      border: 'none', background: 'none', fontSize: '13px', padding: '7px 15px',
+      borderRadius: round || '20px', cursor: off ? 'default' : 'pointer', whiteSpace: 'nowrap',
+      color: off ? '#b9b9c0' : '#5e637b', display: 'inline-flex', alignItems: 'center', gap: '7px',
+      fontFamily: 'var(--font-text)', transition: 'background-color .12s ease, color .12s ease'
+    };
+    if (on) return { ...base, background: 'var(--brand-accent,#4c5fcb)', color: '#fff', fontWeight: 600, boxShadow: '0 1px 2px rgb(0 6 46 / 0.28)' };
+    return base;
+  }
+  togStyle(on) {
+    const s = this.pill(on, false);
+    return on ? s : { ...s, boxShadow: 'inset 0 0 0 1px rgb(0 6 46 / 0.16), 0 1px 3px rgb(0 0 0 / 0.06)', background: '#fff' };
+  }
+  /* React drops the top padding when one cell's style moves between a padding shorthand and a paddingTop longhand
+     across renders (switching reports reuses the same cells). Every cell style is expanded to longhands first. */
+  normPad(s) {
+    if (!s || s.padding == null) return s;
+    const m = this._padCache || (this._padCache = new WeakMap());
+    if (m.has(s)) return m.get(s);
+    const [t, r = t, b = t, l = r] = String(s.padding).trim().split(/\s+/);
+    const { padding, ...rest } = s;
+    const out = { paddingTop: t, paddingRight: r, paddingBottom: b, paddingLeft: l, ...rest };
+    m.set(s, out);
+    return out;
+  }
+  wireCell(c) {
+    if (!c.onCaret && !c.onLink) return c.s && c.s.padding != null ? { ...c, s: this.normPad(c.s) } : c;
+    const out = { ...c, s: this.normPad(c.s) };
+    if (c.onCaret) out.onCaret = e => { e.stopPropagation(); c.onCaret(); this.up(); };
+    if (c.onLink) out.onLink = e => { e.stopPropagation(); c.onLink(); this.up(); };
+    return out;
+  }
+  mapItems(items, mode) {
+    return items.map(it => ({
+      ...it,
+      style: mode === 'any' ? this.togStyle(it.on) : this.pill(it.on, it.off),
+      nTxt: it.n === undefined ? undefined : String(it.n),
+      nStyle: { marginLeft: '2px', fontSize: '12px', color: it.on ? 'rgba(255,255,255,.78)' : (it.off ? '#c6c6cf' : '#8f8e91') },
+      onClick: e => { e.stopPropagation(); it.onClick(); this.up(); }
+    }));
+  }
+
+  /* ---------- manual journal entry ---------- */
+  jeFmt(v) { return new Intl.NumberFormat('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v); }
+  jeParse(str) {
+    let s = String(str || '').replace(/[€\s]/g, '');
+    if (!s) return 0;
+    if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+    else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+    if (!/^-?\d*\.?\d*$/.test(s)) return NaN;
+    const n = parseFloat(s);
+    return isNaN(n) ? NaN : Math.round(n * 100) / 100;
+  }
+  jeSeed() {
+    /* sample manual journals: an accrual that was reversed (nets to nil, so the Exact figures stay as they are) and two drafts */
+    const nx = (() => { let m = this.DATA.lines.filter(l => l.j === '90' && l.fy === 2026).reduce((x, l) => Math.max(x, l.en), 26900000); return () => ++m; })();
+    const e2 = nx(), e3 = nx(), no = en => 'MEM 2026-' + String(en).slice(-4);
+    const L = (e, en, d, gl, amt, extra) => ({ id: e + '-' + gl + '-' + amt, off: null, e, en, j: '90', fy: 2026, fp: Number(d.slice(5, 7)), d, gl, amt,
+      vat: '', vp: null, vb: null, rc: '', rn: '', ty: 90, st: 20, cr: JE_USER, cd: d, dn: null, yr: null, pr: null, due: null, src: 'neno', ...extra });
+    const a = { memo: 'Energy August 2026 \u00b7 final bill not received yet', desc: 'Energy August 2026 \u00b7 accrued', purpose: 'Month-end accrual' };
+    const r = { memo: 'Reversal of ' + no(e2) + ' \u00b7 Vattenfall invoice booked in INK', desc: 'Reversal of ' + no(e2), purpose: 'Reversal', revOf: 'seed-mj-2' };
+    this.DATA.lines.push(
+      L('seed-mj-2', e2, '2026-08-31', '4150', 3250, a), L('seed-mj-2', e2, '2026-08-31', '1810', -3250, a),
+      L('seed-mj-3', e3, '2026-08-31', '1810', 3250, r), L('seed-mj-3', e3, '2026-08-31', '4150', -3250, r));
+    this.DRAFTS = [
+      { id: 'd1', date: '2026-09-30', memo: 'Formitable covers September 2026 \u00b7 invoice not received yet', purpose: 'Month-end accrual', journal: '90', saved: '29 September 2026',
+        lines: [{ gl: '4540', d: '412,00' }, { gl: '1810', c: '412,00' }] },
+      { id: 'd2', date: '2026-09-30', memo: 'Interest current account holding Q3 2026', purpose: 'Interest', journal: '90', saved: '29 September 2026',
+        lines: [{ gl: '9110', d: '187,50' }, {}] }
+    ];
+  }
+  jeDraftTotals(lines) {
+    let D = 0, C = 0;
+    lines.forEach(l => { const d = this.jeParse(l.d), c = this.jeParse(l.c); if (!isNaN(d)) D += d; if (!isNaN(c)) C += c; });
+    return [Math.round(D * 100) / 100, Math.round(C * 100) / 100];
+  }
+  jeSaveDraft() {
+    const JE = this.JE; if (!JE) return;
+    const snap = { date: JE.date, memo: JE.memo, purpose: JE.purpose, journal: JE.journal, doc: JE.doc, saved: 'just now',
+      lines: JE.lines.filter(l => !l.locked).map(l => ({ gl: l.gl, desc: l.desc, cp: l.cp, cpc: l.cpc, vat: l.vat, d: l.d, c: l.c })) };
+    const i = this.DRAFTS.findIndex(d => d.id === JE.draftId);
+    if (i >= 0) this.DRAFTS[i] = { ...this.DRAFTS[i], ...snap };
+    else this.DRAFTS.unshift({ id: 'd' + Date.now().toString(36), ...snap });
+    this.TOAST = { t: 'Draft saved', sub: (JE.memo || 'Untitled journal') + ' \u00b7 nothing posted', act: null };
+    clearTimeout(this._toastT); this._toastT = setTimeout(() => { this.TOAST = null; this.up(); }, 5000);
+    this.jeClose(true);
+  }
+  jeOpenDraft(d) {
+    this.jeOpen({ origin: 'draft', draftId: d.id, date: d.date, memo: d.memo, purpose: d.purpose, journal: d.journal, doc: d.doc,
+      ctx: 'Draft \u00b7 saved ' + d.saved, lines: (d.lines.length ? d.lines : [{}, {}]).map(l => this.jeLine(l)) });
+  }
+  jeApplyLayout() {
+    /* full width: lock the page behind the backdrop. side panel: the page stays scrollable beside it */
+    const b = document.body.style, panel = this.S.jeLayout === 'panel' && this.JE && window.innerWidth >= 1100;
+    b.transition = 'padding-right .3s cubic-bezier(.2,.8,.2,1)';
+    b.overflow = this.JE && !panel ? 'hidden' : '';
+    b.paddingRight = panel ? JE_PANEL_W + 'px' : (this.PANEL && !this.S.panelFull && window.innerWidth >= 1100 ? this.pnWidth() + 'px' : '');
+    b.transition = 'padding-right .18s ease-out';
+  }
+  jePopPos(el) {
+    /* the popover is position:fixed, but a transformed ancestor (the draggable wrapper) becomes its containing block */
+    const b = el.getBoundingClientRect(), up = window.innerHeight - b.bottom < 340;
+    const host = el.closest('[data-je-drag]'), t = host && getComputedStyle(host).transform;
+    const o = host && t && t !== 'none' ? host.getBoundingClientRect() : { left: 0, top: 0, bottom: window.innerHeight };
+    const left = Math.max(16, Math.min(b.left, window.innerWidth - 416));
+    return { left: left - o.left, top: up ? null : b.bottom + 4 - o.top, bottom: up ? o.bottom - b.top + 4 : null };
+  }
+  jeOptStyle(active, chosen) {
+    return { display: 'flex', width: '100%', gap: '10px', alignItems: 'baseline', border: 'none', fontSize: '13px', padding: '7px 10px', borderRadius: '8px', cursor: 'pointer', textAlign: 'left',
+      background: active ? 'var(--gray-3)' : (chosen ? 'var(--indigo-3)' : 'none'), color: 'var(--fg-1)', fontFamily: 'var(--font-text)' };
+  }
+  jeComboKey(e, hits, idxKey, pick, close) {
+    const JE = this.JE, i = JE[idxKey] || 0;
+    if (e.key === 'ArrowDown') { e.preventDefault(); JE[idxKey] = Math.min(hits.length - 1, i + 1); this.up(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); JE[idxKey] = Math.max(0, i - 1); this.up(); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (hits[i]) pick(hits[i]); }
+    else if (e.key === 'Tab') { if (e.target.value && hits[i]) pick(hits[i]); else { close(); this.up(); } }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); this.up(); e.target.blur(); }
+  }
+  jeSuppliers() {
+    if (this._sup) return this._sup;
+    const m = {};
+    this.DATA.lines.forEach(l => { if (l.rc && l.rn) { const r = (m[l.rc] ||= { code: l.rc, name: l.rn, n: 0, cus: false }); r.n++; if (l.gl === '1300' || l.j === '70') r.cus = true; } });
+    return this._sup = Object.values(m).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+  }
+  jeVatOk(a) { return !!a && !/^15/.test(a.nr) && a.cls !== 'Cash and cash equivalents' && a.nr !== '1300' && a.nr !== '1600'; }
+  jeLine(o) {
+    o = o || {};
+    this._jeSeq = (this._jeSeq || 0) + 1;
+    return { id: this._jeSeq, gl: o.gl || '', desc: o.desc || '', cp: o.cp || '', cpc: o.cpc || '', vat: o.vat || '', d: o.d || '', c: o.c || '', locked: !!o.locked, copy: !!o.copy };
+  }
+  jeDefaultDate() {
+    const S = this.S, v = S.view;
+    const ps = this.M.periods(S, v === 'gl' ? 'pl' : v);
+    const p = ps.find(x => x.id === S.period[v]) || ps[0];
+    const mi = Math.max(12, Math.min(23, p.to));
+    const y = 2025 + Math.floor(mi / 12), m = mi % 12 + 1;
+    return y + '-' + String(m).padStart(2, '0') + '-' + String(new Date(y, m, 0).getDate()).padStart(2, '0');
+  }
+  jeOpen(o) {
+    o = o || {};
+    if (this.PANEL) { this.PANEL = null; this.S.sel = null; this.S.selEntry = null; this.S.panelFull = false; }
+    const lines = o.lines || [this.jeLine({ gl: o.acct }), this.jeLine()];
+    this.JE = {
+      origin: o.origin || 'header', ctx: o.ctx || '', acct: o.acct || null, ref: o.ref || null,
+      journal: o.journal || '90', date: o.date || this.jeDefaultDate(), memo: o.memo || '', purpose: o.purpose || '',
+      doc: o.doc || null, draftId: o.draftId || null, lines, pick: null, pickQ: '', confirm: false, dirty: false
+    };
+    this.TX = null; this.S.dl = false; this.S.glOpen = false;
+    this.jeApplyLayout();
+    this.up();
+  }
+  jeClose(force) {
+    if (!this.JE) return;
+    if (!force && this.JE.dirty && !this.JE.confirm) { this.JE.confirm = true; this.up(); return; }
+    this.JE = null;
+    this.jeApplyLayout();
+    this.up();
+  }
+  jeTouch() { if (this.JE) { this.JE.dirty = true; this.JE.confirm = false; } }
+  jeCalc() {
+    const JE = this.JE, ACC = this.M.ACC, VAT = JE_VAT;
+    const out = []; let D = 0, C = 0, reason = null, errLine = null;
+    const filled = [];
+    JE.lines.forEach((l, i) => {
+      const d = this.jeParse(l.d), c = this.jeParse(l.c);
+      const bad = isNaN(d) || isNaN(c);
+      const amt = bad ? 0 : Math.round((d - c) * 100) / 100;
+      const blank = !l.gl && !l.d && !l.c;
+      const x = { l, n: i + 1, amt, bad, blank, gen: null };
+      if (!blank) filled.push(x);
+      if (!reason && !blank && !l.gl) { reason = 'Line ' + (i + 1) + ' needs a GL account'; errLine = l.id; }
+      if (!reason && bad) { reason = 'Line ' + (i + 1) + ' · amount not recognised'; errLine = l.id; }
+      if (!reason && l.gl && !blank && amt === 0) { reason = 'Line ' + (i + 1) + ' needs a debit or a credit'; errLine = l.id; }
+      if (amt > 0) D += amt; else C -= amt;
+      const v = VAT[l.vat];
+      if (v && v.r && amt && this.jeVatOk(ACC[l.gl])) {
+        const g = Math.round(amt * v.r * 100) / 100;
+        x.gen = { gl: v.gl, amt: g, code: l.vat };
+        if (g > 0) D += g; else C -= g;
+      }
+      out.push(x);
+    });
+    D = Math.round(D * 100) / 100; C = Math.round(C * 100) / 100;
+    const diff = Math.round((D - C) * 100) / 100;
+    if (D === 0 && C === 0 && !out.some(x => x.bad)) { reason = 'Fill in the lines \u00b7 Post unlocks when debit equals credit'; errLine = null; }
+    if (!reason && filled.length < 2) reason = 'An entry needs at least two lines';
+    if (!reason && diff !== 0) reason = 'Difference ' + this.jeFmt(Math.abs(diff)) + ' · Post unlocks at 0,00';
+    if (!reason && JE.origin === 'correct' && JE.lines.filter(l => l.copy).every(l => l.pristine === l.gl + '|' + l.d + '|' + l.c + '|' + l.vat))
+      reason = 'Change at least one line of the corrected copy';
+    if (!reason && !JE.memo.trim()) reason = 'Add a memo';
+    if (!reason && !JE.purpose) reason = 'Pick a purpose';
+    return { rows: out, D, C, diff, reason, errLine, filled };
+  }
+  jePost() {
+    const JE = this.JE; if (!JE) return;
+    const k = this.jeCalc(); if (k.reason) return;
+    const DATA = this.DATA;
+    const [y, m] = JE.date.split('-').map(Number);
+    const en = DATA.lines.filter(l => l.j === JE.journal).reduce((mx, l) => Math.max(mx, l.en), Number('26' + JE.journal + '0000')) + 1;
+    const e = 'neno-' + Date.now().toString(36);
+    const jk = JE.journal === '95' ? 'ACT' : 'MEM';
+    const entryNo = jk + ' ' + y + '-' + String(en).slice(-4);
+    const base = {
+      off: null, e, en, j: JE.journal, fy: y, fp: m, d: JE.date, rc: '', ty: 90, st: 20,
+      cr: JE_USER, cd: '2026-09-24', dn: null, yr: null, pr: null, due: null,
+      src: 'neno', purpose: JE.purpose, memo: JE.memo.trim(), doc: JE.doc ? JE.doc.name : null,
+      revOf: (JE.origin === 'reverse' || JE.origin === 'correct') && JE.ref ? JE.ref.entry : undefined
+    };
+    const add = [];
+    k.rows.forEach(x => {
+      if (x.blank) return;
+      const v = JE_VAT[x.l.vat];
+      add.push({ ...base, id: e + '-' + add.length, gl: x.l.gl, amt: x.amt, vat: x.gen ? v.code : '', vp: x.gen ? v.r : null, vb: null,
+        desc: x.l.desc.trim() || JE.memo.trim(), rn: x.l.cp.trim(), rc: x.l.cpc || '' });
+      if (x.gen) add.push({ ...base, id: e + '-' + add.length, gl: x.gen.gl, amt: x.gen.amt, vat: v.code, vp: v.r, vb: Math.abs(x.amt),
+        desc: (x.l.desc.trim() || JE.memo.trim()) + ' · VAT', rn: '' });
+    });
+    DATA.lines.push(...add);
+    if (JE.draftId) this.DRAFTS = this.DRAFTS.filter(d => d.id !== JE.draftId);
+    this.M = this.mod.buildModel(DATA);
+    const accts = [...new Set(add.map(l => l.gl))];
+    this.S.hl = { entry: e, accts };
+    const focus = JE.acct || (JE.origin === 'reverse' || JE.origin === 'correct' ? JE.ref.acct : null);
+    if ((JE.origin === 'reverse' || JE.origin === 'correct') && focus && this.S.view === 'gl' && !this.S.glTo) { this.S.view = 'gl'; this.S.glAcct = focus; this.S.glJrn = 'all'; }
+    const jump = accts.includes(focus) ? focus : accts[0];
+    this.TOAST = {
+      t: entryNo + ' posted · ' + add.length + ' lines · €' + this.jeFmt(k.D),
+      sub: 'Period ' + m + ' · syncing to Exact',
+      act: this.S.page === 'mj' ? { l: 'View in GL', acct: jump } : this.S.view === 'jr' ? null : this.S.view === 'gl' && (this.S.glTo ? jump >= this.S.glAcct && jump <= this.S.glTo : this.S.glAcct === jump) ? null : { l: 'View in GL', acct: jump }
+    };
+    clearTimeout(this._toastT);
+    this._toastT = setTimeout(() => { this.TOAST = null; this.up(); }, 7000);
+    this.jeClose(true);
+  }
+  jeFromTx(mode) {
+    const t = this.M.tx(this.TX); if (!t) return;
+    const r = t.raw, acct = this.TX.acct ? this.TX.acct.nr : this.TX.rows[this.TX.i].l.gl;
+    const inv = r.lines.map(x => this.jeLine({
+      gl: x.gl, locked: true, cp: x.rn || '', cpc: x.rc || '', desc: 'Reversal of ' + r.entryNo,
+      d: x.amt < 0 ? this.jeFmt(-x.amt) : '', c: x.amt > 0 ? this.jeFmt(x.amt) : ''
+    }));
+    let lines = inv;
+    if (mode === 'correct') {
+      const copy = r.lines.map(x => {
+        const l = this.jeLine({ gl: x.gl, copy: true, cp: x.rn || '', cpc: x.rc || '', d: x.amt > 0 ? this.jeFmt(x.amt) : '', c: x.amt < 0 ? this.jeFmt(-x.amt) : '' });
+        l.pristine = l.gl + '|' + l.d + '|' + l.c + '|' + l.vat;
+        return l;
+      });
+      lines = [...inv, ...copy];
+    }
+    this.jeOpen({
+      origin: mode, ref: { entryNo: r.entryNo, acct, entry: r.entry }, date: r.date < '2026-08-01' ? '2026-08-31' : r.date,
+      ctx: (mode === 'reverse' ? 'Reverses ' : 'Corrects ') + r.entryNo,
+      memo: (mode === 'reverse' ? 'Reversal of ' : 'Correction of ') + r.entryNo + ' · ' + r.desc,
+      purpose: mode === 'reverse' ? 'Reversal' : 'Correction', lines
+    });
+  }
+  jeVals() {
+    const JE = this.JE; if (!JE) return { je: undefined };
+    const M = this.M, ACC = M.ACC, k = this.jeCalc(), panel = this.S.jeLayout === 'panel', narrow = window.innerWidth < 760, wide = !panel && window.innerWidth >= 1100;
+    const self = this;
+    const edit = fn => e => { fn(e); self.jeTouch(); self.up(); };
+    const CELL = { height: '38px', width: '100%', boxSizing: 'border-box', border: '1px solid var(--gray-6)', borderRadius: '10px', background: '#fff',
+      display: 'flex', alignItems: 'center', padding: '0 11px', fontSize: '13.5px', gap: '7px', whiteSpace: 'nowrap', overflow: 'hidden',
+      fontFamily: 'var(--font-text)', color: 'var(--fg-1)', textAlign: 'left' };
+    const SYS = { ...CELL, background: 'var(--gray-2)', borderStyle: 'dashed', color: 'var(--fg-2)' };
+    const OFF = { ...CELL, background: 'var(--gray-4)', borderColor: 'var(--gray-5)', color: 'var(--gray-8)' };
+    const NUM = { ...CELL, justifyContent: 'flex-end', textAlign: 'right', fontVariantNumeric: 'tabular-nums', fontWeight: 500 };
+    const rows = [];
+    k.rows.forEach(x => {
+      const l = x.l, a = ACC[l.gl], isP = this.jeVatOk(a);
+      const lockedStyle = l.locked ? SYS : null;
+      rows.push({
+        key: 'l' + l.id, edit: l.locked ? undefined : true, locked: l.locked || undefined, n: String(x.n),
+        accNr: a ? a.nr : '', accName: a ? a.name : '', hasAcc: a ? true : undefined,
+        accVal: JE.pick === l.id ? JE.pickQ : (a ? a.nr + ' \u00b7 ' + a.name : ''), accExp: JE.pick === l.id ? 'true' : 'false',
+        accStyle: k.errLine === l.id && !a && JE.pick !== l.id ? { borderColor: 'var(--negative-9)' } : {},
+        lockedStyle, lockedNum: l.locked ? { ...SYS, justifyContent: 'flex-end', fontVariantNumeric: 'tabular-nums' } : null,
+        pickOpen: JE.pick === l.id || undefined,
+        onAccQ: e => { if (JE.pick !== l.id) { JE.pickPos = self.jePopPos(e.target); JE.pick = l.id; JE.cpPick = null; } JE.pickQ = e.target.value; JE.pickIdx = 0; self.up(); },
+        onAccFocus: e => { JE.pickPos = self.jePopPos(e.currentTarget); JE.cpPick = null; JE.pick = l.id; JE.pickQ = ''; JE.pickIdx = 0; self.up(); },
+        desc: l.desc, onDesc: edit(e => { l.desc = e.target.value; }),
+        cp: l.cp, cpc: l.cpc || undefined,
+        cpVal: JE.cpPick === l.id ? JE.cpQ : (l.cp ? (l.cpc ? l.cpc + ' \u00b7 ' : '') + l.cp : ''), cpExp: JE.cpPick === l.id ? 'true' : 'false',
+        cpStyle: {},
+        cpOpen: JE.cpPick === l.id || undefined,
+        onCpQ: e => { if (JE.cpPick !== l.id) { JE.pickPos = self.jePopPos(e.target); JE.cpPick = l.id; JE.pick = null; } JE.cpQ = e.target.value; JE.cpIdx = 0; self.up(); },
+        onCpFocus: e => { JE.pickPos = self.jePopPos(e.currentTarget); JE.pick = null; JE.cpPick = l.id; JE.cpQ = ''; JE.cpIdx = 0; self.up(); },
+        vat: isP ? l.vat : '', vatOff: isP ? undefined : true, vatStyle: { ...(isP ? CELL : OFF), paddingRight: '6px', cursor: isP ? 'pointer' : 'default' },
+        vatText: JE_VAT[l.vat] && l.vat ? l.vat : 'No VAT',
+        onVat: edit(e => { l.vat = e.target.value; }),
+        d: l.d, c: l.c, numStyle: { ...NUM, borderColor: k.errLine === l.id && x.bad ? 'var(--negative-9)' : 'var(--gray-6)' },
+        onD: edit(e => { l.d = e.target.value; if (e.target.value) l.c = ''; }),
+        onC: edit(e => { l.c = e.target.value; if (e.target.value) l.d = ''; }),
+        onBlurD: () => { const v = self.jeParse(l.d); if (l.d && !isNaN(v)) { l.d = v ? self.jeFmt(v) : ''; self.up(); } },
+        onBlurC: () => { const v = self.jeParse(l.c); if (l.c && !isNaN(v)) { l.c = v ? self.jeFmt(v) : ''; self.up(); } },
+        lockD: x.amt > 0 ? self.jeFmt(x.amt) : '—', lockC: x.amt < 0 ? self.jeFmt(-x.amt) : '—',
+        lockAcc: a ? a.name : l.gl, lockDesc: l.desc || JE.memo,
+        canRemove: !l.locked && JE.lines.filter(z => !z.locked).length > 1 ? true : undefined,
+        onRemove: edit(() => { JE.lines = JE.lines.filter(z => z !== l); })
+      });
+      if (x.gen) {
+        const g = x.gen, ga = ACC[g.gl];
+        rows.push({
+          key: 'g' + l.id, gen: true, accNr: g.gl, accName: ga ? ga.name : '', from: 'Generated from line ' + x.n + ' · ' + JE_VAT[g.code].r * 100 + '%',
+          code: g.code, genD: g.amt > 0 ? self.jeFmt(g.amt) : '—', genC: g.amt < 0 ? self.jeFmt(-g.amt) : '—'
+        });
+      }
+    });
+    const needle = (JE.pickQ || '').toLowerCase();
+    const hits = JE.pick ? M.COA.filter(a => !needle || a.nr.includes(needle) || a.name.toLowerCase().includes(needle) || a.cls.toLowerCase().includes(needle)).slice(0, 60) : [];
+    const pickLine = JE.lines.find(l => l.id === JE.pick);
+    const pickAcc = (acc, kb) => { if (pickLine) { pickLine.gl = acc; if (!self.jeVatOk(ACC[acc])) pickLine.vat = ''; } JE.pick = null; self.jeTouch(); self.up(); if (!kb && document.activeElement) document.activeElement.blur(); };
+    const [y, m, dd] = JE.date.split('-').map(Number);
+    const MNL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const reported = JE.date < '2026-08-01';
+    const ok = !k.reason;
+    const diffZero = k.diff === 0 && k.D > 0;
+    return {
+      je: {
+        ctx: JE.ctx || undefined,
+        journal: JE.journal, onJournal: edit(e => { JE.journal = e.target.value; }),
+        journals: this.DATA.journals.filter(j => j.code === '90' || j.code === '95').map(j => ({ v: j.code, l: j.code + ' · ' + j.name })),
+        date: JE.date, onDate: edit(e => { if (e.target.value) JE.date = e.target.value; }),
+        period: y + ' · Period ' + m + ' · ' + MNL[m - 1],
+        reported: reported ? MNL[m - 1] + ' ' + y + ' is already reported. Posting here changes figures that went out.' : undefined,
+        memo: JE.memo, onMemo: edit(e => { JE.memo = e.target.value; }),
+        memoPh: JE.memo || 'Uses the memo',
+        purpose: JE.purpose, onPurpose: edit(e => { JE.purpose = e.target.value; }),
+        purposes: [{ v: '', l: 'Pick a purpose' }, ...JE_PURPOSES.map(p => ({ v: p, l: p }))],
+        purposeStyle: { color: JE.purpose ? 'var(--fg-1)' : 'var(--fg-3)' },
+        doc: JE.doc || undefined, noDoc: JE.doc ? undefined : true,
+        onDoc: edit(e => { const f = e.target.files && e.target.files[0]; if (f) JE.doc = { name: f.name, size: f.size < 1024 * 1024 ? Math.max(1, Math.round(f.size / 1024)) + ' KB' : (f.size / 1048576).toFixed(1) + ' MB' }; }),
+        onDocRemove: edit(e => { e.preventDefault(); JE.doc = null; }),
+        rows, vatOpts: Object.entries(JE_VAT).map(([v, o]) => ({ v, l: o.l })),
+        ...(() => {
+          const sup = this.jeSuppliers(), cq = (JE.cpQ || '').toLowerCase();
+          const hits = JE.cpPick ? sup.filter(r => !cq || r.code.includes(cq) || r.name.toLowerCase().includes(cq)).slice(0, 80) : [];
+          const cpLine = JE.lines.find(z => z.id === JE.cpPick);
+          const pickCp = (r, kb) => { if (cpLine) { cpLine.cp = r ? r.name : ''; cpLine.cpc = r ? r.code : ''; } JE.cpPick = null; self.jeTouch(); self.up(); if (!kb && document.activeElement) document.activeElement.blur(); };
+          return {
+            cpQ: JE.cpQ, cpCount: String(sup.length),
+            onCpQ: e => { JE.cpQ = e.target.value; JE.cpIdx = 0; self.up(); },
+            onCpKey: e => self.jeComboKey(e, hits, 'cpIdx', r => pickCp(r, true), () => { JE.cpPick = null; }),
+            onCpBlur: () => { if (JE.cpPick) { JE.cpPick = null; self.up(); } },
+            onCpClear: e => { e.stopPropagation(); pickCp(null); },
+            cpHits: hits.map((r, i) => ({ code: r.code, name: r.name, n: (r.cus ? 'Customer' : 'Supplier') + ' \u00b7 ' + r.n,
+              onClick: e => { e.stopPropagation(); pickCp(r); },
+              style: self.jeOptStyle(i === (JE.cpIdx || 0), cpLine && cpLine.cpc === r.code) })),
+            cpEmpty: JE.cpPick && !hits.length ? true : undefined
+          };
+        })(),
+        pickQ: JE.pickQ, onPickQ: e => { JE.pickQ = e.target.value; JE.pickIdx = 0; self.up(); },
+        onPickKey: e => self.jeComboKey(e, hits, 'pickIdx', a => pickAcc(a.nr, true), () => { JE.pick = null; }),
+        onPickBlur: () => { if (JE.pick) { JE.pick = null; self.up(); } },
+        keepFocus: e => e.preventDefault(),
+        pickHits: hits.map((a, i) => ({ nr: a.nr, name: a.name, cls: a.cls, onClick: e => { e.stopPropagation(); pickAcc(a.nr); },
+          style: self.jeOptStyle(i === (JE.pickIdx || 0), pickLine && pickLine.gl === a.nr) })),
+        pickEmpty: JE.pick && !hits.length ? true : undefined,
+        pickStyle: JE.pickPos ? { position: 'fixed', zIndex: 65, left: JE.pickPos.left + 'px', top: JE.pickPos.top != null ? JE.pickPos.top + 'px' : 'auto',
+          bottom: JE.pickPos.bottom != null ? JE.pickPos.bottom + 'px' : 'auto', width: '400px', maxWidth: 'calc(100vw - 32px)', background: '#fff',
+          border: '1px solid var(--gray-6)', borderRadius: '12px', boxShadow: 'var(--shadow-modal)', padding: '8px', boxSizing: 'border-box' } : {},
+        onBodyScroll: () => { if (JE.pick || JE.cpPick) { JE.pick = null; JE.cpPick = null; self.up(); } },
+        onAddLine: edit(() => { const l = self.jeLine(); JE.lines.push(l); }),
+        totD: this.jeFmt(k.D), totC: this.jeFmt(k.C), diff: this.jeFmt(Math.abs(k.diff)),
+        diffOk: diffZero || undefined, diffBad: diffZero ? undefined : true,
+        diffStyle: { fontSize: '17px', fontWeight: 600, fontVariantNumeric: 'tabular-nums', color: diffZero ? 'var(--positive-10)' : (k.diff ? 'var(--negative-11)' : 'var(--fg-1)') },
+        diffLblStyle: { fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '.06em', color: diffZero ? 'var(--positive-10)' : 'var(--fg-2)' },
+        reason: k.reason || undefined, postOff: ok ? undefined : true,
+        confirm: JE.confirm || undefined, noConfirm: JE.confirm ? undefined : true,
+        onPost: e => { e.stopPropagation(); self.jePost(); },
+        onDraft: e => { e.stopPropagation(); if (JE.memo.trim() || JE.lines.some(l => !l.locked && (l.gl || l.d || l.c))) self.jeSaveDraft(); },
+        draftOff: JE.memo.trim() || JE.lines.some(l => !l.locked && (l.gl || l.d || l.c)) ? undefined : true,
+        onCancel: e => { e.stopPropagation(); self.jeClose(); },
+        onKeep: e => { e.stopPropagation(); JE.confirm = false; self.up(); },
+        onDiscard: e => { e.stopPropagation(); self.jeClose(true); },
+        onBackdrop: () => self.jeClose(),
+        modal: undefined, ariaModal: panel ? 'false' : 'true',
+        title: JE.origin === 'draft' ? 'Draft journal entry' : JE.origin === 'reverse' ? 'Reverse journal entry' : JE.origin === 'correct' ? 'Correct journal entry' : 'New journal entry',
+        layoutLabel: panel ? 'Expand to full screen' : 'Back to side panel',
+        layoutIcon: panel ? 'M1.5 5V1.5H5M9 1.5h3.5V5M1.5 9v3.5H5M12.5 9v3.5H9' : 'M5.5 1.5v4h-4M8.5 1.5v4h4M5.5 12.5v-4h-4M8.5 12.5v-4h4',
+        onLayout: e => { e.stopPropagation(); self.S.jeLayout = panel ? 'full' : 'panel'; self.jeApplyLayout(); self.up(); },
+        wrapStyle: { position: 'fixed', top: 0, right: 0, bottom: 0, width: panel ? JE_PANEL_W + 'px' : '100vw', maxWidth: '100vw', zIndex: 61, display: 'flex',
+          transition: 'width .3s cubic-bezier(.2,.8,.2,1)' },
+        panelStyle: { position: 'relative', background: '#fff', width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
+          borderLeft: panel ? '1px solid var(--gray-6)' : 'none', boxShadow: panel ? '-24px 0 48px -28px rgb(0 6 46 / .35)' : 'none', animation: 'pnIn .28s cubic-bezier(.2,.8,.2,1)', transition: 'box-shadow .3s' },
+        headTitle: '',
+        bodyStyle: { flex: 1, overflow: 'auto', minHeight: 0, padding: panel ? '0 0 16px' : '0 max(12px, calc((100% - 1240px) / 2)) 24px' },
+        headStyle: { display: 'flex', alignItems: 'center', gap: '8px 10px', padding: panel ? '14px 20px' : '16px max(20px, calc((100% - 1216px) / 2))', background: '#fff', borderBottom: '1px solid var(--gray-5)', borderBottom: '1px solid var(--gray-6)', flex: 'none', flexWrap: 'wrap', cursor: panel ? 'default' : 'move', userSelect: 'none' },
+        gripStyle: { display: 'none' },
+        dragStyle: { width: '100%', height: '100%', display: 'flex' },
+        onDragStart: undefined,
+        onPanel: e => { e.stopPropagation(); if (JE.pick || JE.cpPick) { JE.pick = null; JE.cpPick = null; self.up(); } },
+        fieldsGrid: { display: 'grid', gridTemplateColumns: narrow ? 'minmax(0,1fr)' : 'repeat(3, minmax(0, 1fr))', gap: '16px' },
+        memoGrid: { display: 'grid', gridTemplateColumns: narrow ? 'minmax(0,1fr)' : 'minmax(0, 2fr) minmax(0, 1fr)', gap: '16px' },
+        tableWrap: { overflowX: wide ? 'visible' : 'auto', padding: '0 14px' },
+        tableStyle: { width: '100%', minWidth: panel ? '760px' : '880px', tableLayout: 'fixed', borderCollapse: 'collapse' },
+        footStyle: { borderTop: '1px solid var(--gray-6)', padding: panel ? '12px 20px' : '14px max(20px, calc((100% - 1216px) / 2))', transition: 'padding .3s', display: 'flex', alignItems: 'center', gap: '28px', flexWrap: 'wrap', flex: 'none', background: '#fff', borderRadius: '0 0 16px 16px' }
+      }
+    };
+  }
+
+  mapItems(items, mode) {
+    return items.map(it => ({
+      ...it,
+      style: mode === 'any' ? this.togStyle(it.on) : this.pill(it.on, it.off),
+      nTxt: it.n === undefined ? undefined : String(it.n),
+      nStyle: { marginLeft: '2px', fontSize: '12px', color: it.on ? 'rgba(255,255,255,.78)' : (it.off ? '#c6c6cf' : '#8f8e91') },
+      onClick: e => { e.stopPropagation(); it.onClick(); this.up(); }
+    }));
+  }
+
+  mjVals() {
+    const S = this.S, M = this.M;
+    const navStyle = on => ({ display: 'inline-flex', alignItems: 'center', gap: '7px', border: 'none', fontSize: '14px', padding: '6px 12px', borderRadius: '9px', cursor: 'pointer', whiteSpace: 'nowrap', flex: 'none',
+      background: on ? 'var(--indigo-3)' : 'none', fontWeight: on ? 600 : 400, color: on ? 'var(--indigo-11)' : 'var(--fg-2)', fontFamily: 'var(--font-text)' });
+    const nav = {
+      pageMj: S.page === 'mj' || undefined, pageRep: S.page === 'mj' ? undefined : true,
+      navRepStyle: navStyle(S.page !== 'mj'), navMjStyle: navStyle(S.page === 'mj'),
+      navRepCur: S.page !== 'mj' ? 'true' : 'false', navMjCur: S.page === 'mj' ? 'true' : 'false',
+      onNavRep: () => { if (this.PANEL) this.pnClose(); S.page = 'rep'; this.up(); }, onNavMj: () => { if (this.PANEL) this.pnClose(); S.page = 'mj'; this.TX = null; this.up(); }
+    };
+    if (S.page !== 'mj') return { ...nav, mjChips: [], mjRows: [] };
+    const MNS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const nice = d => MNS[Number(d.slice(5, 7)) - 1] + ' ' + Number(d.slice(8, 10)) + ', ' + d.slice(0, 4);
+    const fmt = v => '\u20ac' + this.jeFmt(v);
+    const posted = M.manual();
+    const byE = Object.fromEntries(posted.map(x => [x.e, x]));
+    const drafts = this.DRAFTS.map(d => { const [dr, cr] = this.jeDraftTotals(d.lines); return { draft: d, d: d.date, no: '\u2014', memo: d.memo || 'Untitled journal', purpose: d.purpose || '', author: JE_USER, status: 'Draft', dr, cr, sub: 'Saved ' + d.saved + (dr !== cr ? ' \u00b7 not balanced yet' : '') }; });
+    const all = [...drafts, ...posted.map(x => ({ ...x, sub: x.revOf && byE[x.revOf] ? 'Reverses ' + byE[x.revOf].no : (x.status === 'Reversed' ? 'Reversed by ' + (posted.find(y => y.revOf === x.e) || {}).no : '') }))]
+      .sort((a, b) => b.d.localeCompare(a.d) || (a.status === 'Draft' ? -1 : 0) || String(b.no).localeCompare(String(a.no)));
+    const count = f => all.filter(x => f === 'all' || x.status.toLowerCase() === f).length;
+    const q = (S.mjQ || '').toLowerCase();
+    const list = all.filter(x => (S.mjF === 'all' || x.status.toLowerCase() === S.mjF) && (!q || (x.memo + ' ' + x.no + ' ' + x.author + ' ' + x.purpose).toLowerCase().includes(q)));
+    const BADGE = {
+      Posted: { background: 'var(--positive-3)', color: 'var(--positive-11)' },
+      Reversed: { background: 'var(--gray-3)', color: 'var(--fg-2)' },
+      Draft: { background: 'var(--blue-2)', color: 'var(--blue-info)' }
+    };
+    return {
+      ...nav,
+      mjChips: [['all', 'All'], ['posted', 'Posted'], ['reversed', 'Reversed'], ['draft', 'Draft']].map(([id, l]) => ({
+        l, nTxt: String(count(id)), cur: String(S.mjF === id),
+        style: { border: 'none', background: 'none', fontSize: '15px', padding: '0 0 11px', cursor: 'pointer', marginBottom: '-1px', fontFamily: 'var(--font-text)',
+          color: S.mjF === id ? '#030a22' : '#5e637b', fontWeight: S.mjF === id ? 600 : 400, borderBottom: '2px solid ' + (S.mjF === id ? 'var(--brand-accent,#4c5fcb)' : 'transparent') },
+        nStyle: { marginLeft: '7px', fontSize: '13px', fontWeight: 400, color: '#8f8e91' },
+        onClick: e => { e.stopPropagation(); S.mjF = id; this.up(); }
+      })),
+      mjQ: S.mjQ, onMjQ: e => { S.mjQ = e.target.value; this.up(); },
+      onMjNew: e => { e.stopPropagation(); this.jeOpen({ origin: 'header' }); },
+      mjRows: list.map(x => ({
+        date: nice(x.d), no: x.no, memo: x.memo, sub: x.sub || undefined, purpose: x.purpose || '\u2014', author: x.author, status: x.status,
+        dr: fmt(x.dr), cr: fmt(x.cr),
+        badge: { ...BADGE[x.status], display: 'inline-block', borderRadius: '8px', padding: '2px 9px', fontSize: '13px', fontWeight: 500 },
+        rowStyle: { cursor: 'pointer', ...(S.hl && S.hl.entry === x.e ? { background: '#eef2fe', boxShadow: 'inset 3px 0 0 #4c5fcb' } : {}) },
+        onClick: () => {
+          if (x.draft) { this.jeOpenDraft(x.draft); return; }
+          const rows = M.entryItems(x.e); if (rows.length) { this.TX = { rows, i: 0, acct: null, zoom: 150, openPay: true }; this.up(); }
+        }
+      })),
+      mjEmpty: list.length ? undefined : (q ? 'No journal matches that search.' : 'No journals here yet.')
+    };
+  }
+  /* ---------- side panel: report drilldown and transaction (Mercury-style) ---------- */
+  paperOf(t) {
+    const paper = t.paper;
+    const totalStyle = { padding: '9px 0', textAlign: 'right', border: 'none' };
+    const lastTotal = { ...totalStyle, borderTop: '1px solid #030a22', fontWeight: 700 };
+    const totals = [];
+    if (paper.kind !== 'none') {
+      if (paper.net) totals.push({ l: 'Subtotaal', lU: 'SUBTOTAAL', a: paper.net, s: totalStyle });
+      paper.taxes.forEach(x => totals.push({ l: x.l, lU: x.lU, a: x.a, s: totalStyle }));
+      totals.push({ l: 'Totaal ' + (paper.cur || ''), lU: 'TOTAAL', a: paper.total, s: lastTotal });
+      totals.forEach((x, i) => { x.rs = i === totals.length - 1 ? { display: 'flex', justifyContent: 'space-between', gap: '16px', fontSize: '15px', fontWeight: 700 } : { display: 'flex', justifyContent: 'space-between', gap: '16px' }; });
+    }
+    return {
+      isInvoice: paper.kind === 'invoice' || undefined, isReceipt: paper.kind === 'receipt' || undefined, noDoc: paper.kind === 'none' || undefined,
+      paper: { ...paper,
+        addrLines: paper.kind === 'none' ? [] : [...paper.addr, ...(paper.vatNo ? ['BTW ' + paper.vatNo] : []), ...(paper.iban ? ['IBAN ' + paper.iban] : [])],
+        items: paper.kind === 'none' ? [] : paper.items.map(i => ({ ...i, qd: i.q + '  ' + String(i.d).toUpperCase() })), totals }
+    };
+  }
+  pnWidth() { return Math.round(Math.min(680, Math.max(520, window.innerWidth * 0.4))); }
+  pnApply() {
+    const b = document.body.style, open = !!this.PANEL, full = open && this.S.panelFull, wide = window.innerWidth >= 1100;
+    b.transition = 'padding-right .3s cubic-bezier(.2,.8,.2,1)';
+    b.paddingRight = open && !full && wide ? this.pnWidth() + 'px' : '';
+    if (!this.JE) b.overflow = full ? 'hidden' : '';
+  }
+  pnOpen(p) {
+    const first = !this.PANEL;
+    this.PANEL = { ...p, loading: !first };
+    clearTimeout(this._pnT);
+    if (!first) this._pnT = setTimeout(() => { if (this.PANEL) { this.PANEL.loading = false; this.up(); } }, 260);
+    this.pnApply(); this.up();
+  }
+  pnClose() {
+    this.PANEL = null; this.S.sel = null; this.S.selEntry = null; this.S.panelFull = false;
+    this.pnApply(); this.up();
+  }
+  pnDrill(d) {
+    this.S.sel = { view: d.view, key: d.key, col: d.col }; this.S.selEntry = null;
+    this.pnOpen({ type: 'drill', d, tab: 'all' });
+  }
+  pnTx(rows, i, acct, parent) {
+    const t = rows[i]; this.S.selEntry = t ? t.entry : null;
+    this.pnOpen({ type: 'tx', rows, i, acct, tab: 'main', parent: parent || null });
+  }
+  pnStep(dir) {
+    const P = this.PANEL; if (!P) return;
+    if (P.type === 'tx') { const j = P.i + dir; if (j >= 0 && j < P.rows.length) this.pnTx(P.rows, j, P.acct, P.parent); return; }
+    const rep = this._rep; if (!rep || !rep.drillList) return;
+    const list = rep.drillList, k = list.findIndex(x => x.key === P.d.key), n = list[k + dir];
+    if (!n) return;
+    const c = rep.hcols[P.d.col];
+    this.pnDrill({ view: P.d.view, key: n.key, nrs: n.nrs, label: n.label, col: P.d.col, from: c.from, to: c.to, colLabel: c.label, val: n.vals[P.d.col] });
+  }
+  pnVals() {
+    const P = this.PANEL, S = this.S, M = this.M;
+    if (!P) return { pn: undefined };
+    const full = !!S.panelFull, W = this.pnWidth(), self = this;
+    const fmtE = v => { const a = Math.abs(v), s = new Intl.NumberFormat('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(a).split(','); return { amt: (v < 0 ? '−' : '') + '€' + s[0], cents: ',' + s[1] }; };
+    const icon = { width: '32px', height: '32px', display: 'grid', placeItems: 'center', border: '1px solid var(--gray-6)', background: '#fff', borderRadius: '50%', cursor: 'pointer', color: 'var(--fg-1)', padding: 0, flex: 'none' };
+    const nav = on => ({ ...icon, color: on ? 'var(--fg-1)' : 'var(--gray-7)', cursor: on ? 'pointer' : 'default' });
+    const tabS = on => ({ border: 'none', background: 'none', padding: '0 0 10px', marginBottom: '-1px', fontSize: '13.5px', cursor: 'pointer', fontFamily: 'var(--font-text)',
+      color: on ? 'var(--fg-1)' : 'var(--fg-2)', fontWeight: on ? 600 : 400, borderBottom: '2px solid ' + (on ? 'var(--brand-accent,#4c5fcb)' : 'transparent') });
+    const base = {
+      wrap: { position: 'fixed', top: 0, right: 0, bottom: 0, width: full ? '100vw' : W + 'px', maxWidth: '100vw', zIndex: 55, background: '#f5f6fa',
+        borderLeft: full ? 'none' : '1px solid var(--gray-6)', boxShadow: full ? 'none' : '-24px 0 48px -28px rgb(0 6 46 / .35)', display: 'flex', flexDirection: 'column',
+        transition: 'width .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s', animation: 'pnIn .28s cubic-bezier(.2,.8,.2,1)' },
+      bar: { display: 'flex', alignItems: 'center', gap: '6px', padding: full ? '16px max(20px, calc((100% - ' + (P.type === 'tx' ? 1360 : 1100) + 'px) / 2))' : '14px 18px', flex: 'none' },
+      scroll: { flex: 1, overflow: 'auto', minHeight: 0, padding: full ? '0 max(20px, calc((100% - ' + (P.type === 'tx' ? 1360 : 1100) + 'px) / 2)) 40px' : '0 18px 28px' },
+      split: {},
+      card: { background: '#fff', border: '1px solid var(--gray-6)', borderRadius: '14px', padding: '20px 22px', boxShadow: 'var(--shadow-tile)' },
+      icon, sizeLabel: full ? 'Back to side panel' : 'Expand to full screen',
+      sizeIcon: full ? 'M5.5 1.5v4h-4M8.5 1.5v4h4M5.5 12.5v-4h-4M8.5 12.5v-4h4' : 'M1.5 5V1.5H5M9 1.5h3.5V5M1.5 9v3.5H5M12.5 9v3.5H9',
+      onSize: e => { e.stopPropagation(); S.panelFull = !S.panelFull; self.pnApply(); self.up(); },
+      onClose: e => { e.stopPropagation(); self.pnClose(); },
+      onPrev: e => { e.stopPropagation(); self.pnStep(-1); }, onNext: e => { e.stopPropagation(); self.pnStep(1); },
+      loading: P.loading || undefined, skel: Array.from({ length: 9 }, (_, i) => ({ height: i ? '30px' : '18px', borderRadius: '8px', width: i ? '100%' : '40%' }))
+    };
+    if (P.type === 'drill') {
+      const d = P.d, all = M.drill(d.nrs, d.from, d.to);
+      const missing = all.filter(t => t.needDoc && !t.doc), manual = all.filter(t => t.jrn === 'MEM' || t.jrn === 'ACT');
+      const list = P.tab === 'missing' ? missing : P.tab === 'manual' ? manual : all;
+      const multi = d.nrs.length > 1;
+      const th = (l, right) => ({ l, s: { textAlign: right ? 'right' : 'left', fontWeight: 500, color: 'var(--fg-2)', padding: '9px 10px', background: '#f7f8fb', borderBottom: '1px solid var(--gray-6)', whiteSpace: 'nowrap', position: 'sticky', top: 0 } });
+      const td = (t, right, mute) => ({ t, s: { textAlign: right ? 'right' : 'left', padding: '9px 10px', borderBottom: '1px solid var(--gray-4)', whiteSpace: 'nowrap', color: mute ? 'var(--fg-2)' : 'var(--fg-1)', fontVariantNumeric: right ? 'tabular-nums' : 'normal', maxWidth: '220px', overflow: 'hidden', textOverflow: 'ellipsis' } });
+      const n2 = v => new Intl.NumberFormat('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
+      const e = fmtE(d.val);
+      const rangeLbl = M.shortRange(d.from, d.to);
+      return { pn: { ...base, isDrill: P.loading ? undefined : true, kindLabel: 'REPORT DRILLDOWN', title: d.label, sub: d.colLabel === 'Whole period' ? 'Whole period · ' + rangeLbl : rangeLbl, amt: e.amt, cents: e.cents,
+        navPrev: nav(true), navNext: nav(true),
+        tabs: [['all', 'Line entries', all.length], ['missing', 'Missing documents', missing.length], ['manual', 'Manual journals', manual.length]].map(([id, l, n]) => ({ l, n: String(n), cur: String(P.tab === id), style: tabS(P.tab === id), onClick: ev => { ev.stopPropagation(); P.tab = id; self.up(); } })),
+        chips: [{ l: rangeLbl, aria: 'Show the whole report period', onClick: ev => { ev.stopPropagation(); const h = self._rep.hcols.filter(c => c.from != null); P.d = { ...d, from: h[0].from, to: h[h.length - 1].to, colLabel: 'Whole period' }; self.up(); } },
+          ...(multi ? [{ l: d.nrs.length + ' accounts', aria: 'Accounts', onClick: ev => ev.stopPropagation() }] : [])],
+        onOpenGl: ev => { ev.stopPropagation(); const nr = d.nrs[0]; self.pnClose(); self._on.drillGl(nr, d.from, d.to, d.nrs.length > 1 ? d.nrs[d.nrs.length - 1] : null); self.up(); },
+        onDl: ev => ev.stopPropagation(),
+        cols: [th('#'), th('Date'), th('Jrn'), ...(multi ? [th('Account')] : []), th('Description'), th('Relation'), th('Debit', true), th('Credit', true), th('Doc')],
+        lines: list.map((t, i) => ({
+          style: { cursor: 'pointer' },
+          onClick: ev => { ev.stopPropagation(); self.pnTx(list, i, t.acct, { tab: P.tab, d }); },
+          cells: [td(String(i + 1), false, true), td(t.l.d.split('-').reverse().join('-')), td(t.jrn, false, true), ...(multi ? [td(t.acct.nr + ' · ' + t.acct.name, false, true)] : []),
+            td(t.desc), td(t.rel, false, true), td(t.amt > 0 ? n2(t.amt) : '', true), td(t.amt < 0 ? n2(-t.amt) : '', true),
+            { t: t.doc ? '✓' : t.needDoc ? 'Missing' : '', s: { padding: '9px 10px', borderBottom: '1px solid var(--gray-4)', color: t.doc ? 'var(--positive-10)' : 'var(--negative-11)', fontSize: '12.5px' } }]
+        })),
+        empty: list.length ? undefined : 'Nothing here for this figure and period.' } };
+    }
+    /* transaction */
+    const tx = M.tx({ rows: P.rows, i: P.i, acct: P.acct, zoom: 150, openPay: true });
+    if (!tx) return { pn: undefined };
+    const row = P.rows[P.i], paper = tx.paper, has = paper.kind !== 'none';
+    const n = String(tx.amount).replace(/[^\d,.-]/g, '').split(',');
+    const kv = { padding: '10px 12px', borderBottom: '1px solid var(--gray-4)' };
+    return { pn: { ...base, isTx: true, isTxBody: P.loading ? undefined : true, kindLabel: 'TRANSACTION', title: tx.party, sub: tx.entryLead,
+      amt: '€' + n[0], cents: n[1] ? ',' + n[1] : '', badge: tx.status, badgeS: { display: 'inline-block', marginTop: '4px', background: 'var(--positive-3)', color: 'var(--positive-11)', borderRadius: '8px', padding: '2px 9px', fontSize: '12.5px', fontWeight: 500 },
+      navPrev: nav(P.i > 0), navNext: nav(P.i < P.rows.length - 1),
+      tabs: [['main', 'Transaction'], ['lines', 'Journal entry'], ['pay', 'Payment and details']].map(([id, l]) => ({ l, cur: String(P.tab === id), style: tabS(P.tab === id), onClick: ev => { ev.stopPropagation(); P.tab = id; self.up(); } })),
+      tabMain: P.tab === 'main' || undefined, tabLines: P.tab === 'lines' || undefined, tabPay: P.tab === 'pay' || undefined,
+      showPaper: full && !P.loading ? true : undefined, notDoc: full ? undefined : true, doc: this.paperOf(tx),
+      split: full ? { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(400px, 480px)', gap: '24px', alignItems: 'start' } : {},
+      paperCol: { position: 'sticky', top: 0, background: '#eef0f4', borderRadius: '14px', padding: '28px', display: 'flex', justifyContent: 'center', alignItems: 'flex-start', maxHeight: 'calc(100vh - 96px)', overflow: 'auto', boxSizing: 'border-box', animation: 'pnIn .3s cubic-bezier(.2,.8,.2,1)' },
+      fields: [...tx.book, { k: 'Booked', v: tx.bookedBy.replace(/^Booked by /, '') }, { k: 'Date', v: row.l.d.split('-').reverse().join('-') }, { k: 'What happened', v: tx.story }],
+      entryLead: tx.entryLead, totD: tx.entryTotalD, totC: tx.entryTotalC,
+      entryLines: tx.entryLines.map(l => ({ ...l, d: l.d || '', c: l.c || '', ks: { ...kv, fontWeight: l.self ? 600 : 400 }, vs: { ...kv, textAlign: 'right', fontVariantNumeric: 'tabular-nums', fontWeight: l.self ? 600 : 400 } })),
+      payRows: tx.payRows,
+      hasDoc: has || undefined,
+      docTitle: has ? (paper.kind === 'receipt' ? 'Receipt' : 'Invoice') + ' ' + (paper.docNo || '') : (row.needDoc ? 'Document missing' : 'No document'),
+      docSub: has ? [paper.supplier, paper.date, paper.total ? '€' + paper.total + (paper.cur ? ' ' + paper.cur : '') : ''].filter(Boolean).join(' · ') : paper.why,
+      docBox: { display: 'flex', gap: '12px', alignItems: 'flex-start', marginTop: '18px', padding: '14px', borderRadius: '12px',
+        border: '1px solid ' + (has ? 'var(--gray-6)' : row.needDoc ? 'var(--negative-6)' : 'var(--gray-6)'), background: has ? '#fafbfd' : row.needDoc ? 'var(--negative-2)' : '#fafbfd', color: has ? 'var(--fg-1)' : row.needDoc ? 'var(--negative-11)' : 'var(--fg-2)' },
+      onDoc: ev => { ev.stopPropagation(); if (P.tab === 'doc') P.tab = 'main'; S.panelFull = true; self.pnApply(); self.up(); },
+      onCorrect: ev => { ev.stopPropagation(); self.TX = { rows: P.rows, i: P.i, acct: P.acct, zoom: 150, openPay: true }; self.pnClose(); self.jeFromTx('correct'); },
+      onReverse: ev => { ev.stopPropagation(); self.TX = { rows: P.rows, i: P.i, acct: P.acct, zoom: 150, openPay: true }; self.pnClose(); self.jeFromTx('reverse'); }
+    } };
+  }
+  chartVals(rep) {
+    if (!rep.chart || !rep.chart.length) return { chart: undefined };
+    const S = this.S, data = rep.chart, n = data.length, pl = rep.chartKind === 'pl';
+    const max = Math.max(1, ...data.map(d => Math.max(Math.abs(d.a), Math.abs(d.b), Math.abs(d.r || 0))));
+    const base = pl ? 72 : 96, scale = (pl ? 66 : 90) / max, gw = 1000 / n, bw = Math.min(26, gw * 0.22);
+    const bars = [];
+    data.forEach((d, i) => {
+      const cx = gw * i + gw / 2;
+      const up = (v, x, fill, top) => { const h = Math.max(1, Math.abs(v) * scale); bars.push({ x: x.toFixed(1), y: (base - h).toFixed(1), w: bw.toFixed(1), h: h.toFixed(1), fill, top }); };
+      up(d.a, cx - bw - 1, 'url(#gA)', '#6a80e0');
+      up(d.b, cx + 1, 'url(#gB)', '#e58aa6');
+      if (pl && d.r) { const h = Math.max(1, Math.abs(d.r) * scale); bars.push({ x: (cx + bw + 6).toFixed(1), y: (d.r >= 0 ? base - h : base).toFixed(1), w: (bw * 0.8).toFixed(1), h: h.toFixed(1), fill: 'url(#gC)', top: '#9ea3b5' }); }
+    });
+    const mini = !!S.chartMini;
+    return { chart: {
+      bars: bars.map(b => ({ ...b, ty: b.y, th: '1.5' })), base: String(base),
+      labels: data.map(d => d.label), legend: pl ? [['Revenue', '#6a80e0'], ['Costs', '#e58aa6'], ['Result', '#9ea3b5']] : [['Assets', '#6a80e0'], ['Liabilities', '#e58aa6']],
+      box: { height: mini ? '46px' : '132px', transition: 'height .28s cubic-bezier(.2,.8,.2,1)', overflow: 'hidden' },
+      lblS: { display: 'grid', gridTemplateColumns: 'repeat(' + n + ', 1fr)', fontSize: '11.5px', color: 'var(--fg-3)', textAlign: 'center', marginTop: '4px', opacity: mini ? 0 : 1, transition: 'opacity .2s' }
+    } };
+  }
+
+  renderVals() {
+    const err = this.state.err;
+    if (!this.M) {
+      return {
+        subtitle: err ? 'Could not load the ledger: ' + err : 'Reading the ledger\u2026',
+        tabs: [], controls: [], headRows: [], rows: [], footRows: [],
+        reportName: 'Trial balance', reportAsAt: '', showFooter: false, footerMeta: []
+      };
+    }
+    const S = this.S, M = this.M;
+    const on = {
+      period: (v, id) => { S.period[v] = id; if (v === 'jr' && S.jrSel) S.jrSel = { ...S.jrSel, mi: null }; },
+      compare: (v, id) => {
+        const sel = S.compare[v], i = sel.indexOf(id);
+        if (i >= 0) sel.splice(i, 1); else if (sel.length < 3) sel.push(id);
+      },
+      cols: (v, id) => { S.cols[v] = id; },
+      date: (v, key, value) => {
+        const c = S.custom[v]; c[key] = value;
+        const mi = d => { const [y, m] = d.split('-').map(Number); return (y - 2025) * 12 + (m - 1); };
+        if (mi(c.from) > mi(c.to)) { if (key === 'from') c.to = value; else c.from = value; }
+      },
+      group: (v, g) => { const k = v + ':' + g; S.collapsed[k] = !S.collapsed[k]; },
+      account: nr => { if (this.PANEL) this.pnClose(); S.glAcct = nr; S.glTo = null; S.glJrn = 'all'; S.glSort = null; S.view = 'gl'; },
+      glJrn: id => { S.glJrn = id; },
+      flag: id => { S[id] = !S[id]; },
+      sort: k => { S.glSort = S.glSort === k ? null : k; },
+      tx: (rows, i, acct) => { this.pnTx(rows, i, acct); },
+      jrSel: sel => { S.jrSel = sel; S.jrQ = ''; },
+      drill: d => { this.pnDrill(d); },
+      drillGl: (nr, from, to, toNr) => {
+        const iso = (mi, end) => { const y = 2025 + Math.floor(mi / 12), m = mi % 12 + 1; return y + '-' + String(m).padStart(2, '0') + '-' + (end ? String(new Date(y, m, 0).getDate()).padStart(2, '0') : '01'); };
+        S.view = 'gl'; S.glAcct = nr; S.glTo = toNr || null; S.glJrn = 'all'; S.glQ = ''; S.period.gl = 'cr'; S.custom.gl = { from: iso(from), to: iso(to, true) };
+      }
+    };
+
+    const rep = M[S.view](S, on);
+    this._rep = rep; this._on = on;
+    const foldKeys = rep => rep.treeKeys || M.groupNames(S.view);
+    const allFolded = (S.view === 'bs' || S.view === 'pl' || rep.tree) && foldKeys(rep).every(g => S.collapsed[S.view + ':' + g]);
+
+    const tabs = [
+      { id: 'tb', l: 'Trial balance' }, { id: 'bs', l: 'Balance sheet' },
+      { id: 'pl', l: 'P&L' }, { id: 'gl', l: 'GL detail' }
+    ].map(t => ({
+      ...t,
+      style: {
+        border: 'none', background: 'none', fontSize: '16px', padding: '0 0 11px', cursor: 'pointer',
+        marginBottom: '-1px', fontFamily: 'var(--font-text)',
+        color: S.view === t.id ? '#030a22' : '#5e637b',
+        fontWeight: S.view === t.id ? 600 : 400,
+        borderBottom: '2px solid ' + (S.view === t.id ? 'var(--brand-accent,#4c5fcb)' : 'transparent')
+      },
+      onClick: () => { if (this.PANEL) this.pnClose(); S.view = t.id; this.up(); }
+    }));
+
+    const controls = M.controls(S, S.view, on).map(row => ({
+      label: row.kind === 'any' ? 'Compare to' : (row.label || ''),
+      hint: row.kind === 'any' ? undefined : (row.hint || undefined),
+      isSel: row.kind === 'one' || row.kind === 'any' || undefined,
+      selOpts: row.items ? [...(row.kind === 'any' ? [{ v: '', l: 'Nothing' }] : []), ...row.items.map(i => ({ v: i.id, l: i.l }))] : [],
+      selVal: row.items ? ((row.items.find(i => i.on) || {}).id || '') : '',
+      onSel: e => {
+        const id = e.target.value;
+        if (row.kind === 'any') row.items.filter(i => i.on && i.id !== id).forEach(i => i.onClick());
+        const it = row.items.find(i => i.id === id);
+        if (it && !(row.kind === 'any' && it.on)) it.onClick();
+        this.up();
+      },
+      isOne: row.kind === 'one' || undefined,
+      isAny: row.kind === 'any' || undefined,
+      isDates: row.kind === 'dates' || undefined,
+      isAccount: row.kind === 'account' || undefined,
+      isSearch: row.kind === 'search' || undefined,
+      items: row.items ? this.mapItems(row.items, row.kind) : [],
+      fields: row.fields ? row.fields.map(f => ({ ...f, onChange: e => { f.onChange(e); this.up(); } })) : []
+    }));
+
+    /* account picker */
+    const hits = S.view === 'gl' ? M.accountHits(S) : [];
+    const pickHits = hits.map(h => h.head
+      ? { head: true, item: false, t: h.t }
+      : {
+        head: false, item: true, nr: h.nr, name: h.name,
+        style: {
+          display: 'flex', width: '100%', gap: '10px', border: 'none', fontSize: '13px',
+          padding: '7px 10px', borderRadius: '8px', cursor: 'pointer', textAlign: 'left',
+          background: h.on ? '#eef2fe' : 'none', color: h.on ? '#3a4aa8' : '#030a22',
+          fontWeight: h.on ? 600 : 400, fontFamily: 'var(--font-text)'
+        },
+        onClick: e => { e.stopPropagation(); if (S.glOpen === 'to') S.glTo = h.nr; else S.glAcct = h.nr; if (S.glTo && S.glTo < S.glAcct) { const x = S.glTo; S.glTo = S.glAcct; S.glAcct = x; } S.glOpen = false; S.glJrn = 'all'; this.up(); }
+      });
+
+    /* transaction view */
+    let tx = null;
+    if (this.TX) {
+      const t = M.tx(this.TX);
+      if (t) {
+        const paper = t.paper;
+        const kv = { padding: '11px 0', borderTop: '1px solid #f0f0f3' };
+        const totalStyle = { padding: '9px 0', textAlign: 'right', border: 'none' };
+        const lastTotal = { ...totalStyle, borderTop: '1px solid #030a22', fontWeight: 700 };
+        const totals = [];
+        if (paper.kind !== 'none') {
+          if (paper.net) totals.push({ l: 'Subtotaal', lU: 'SUBTOTAAL', a: paper.net, s: totalStyle });
+          paper.taxes.forEach(x => totals.push({ l: x.l, lU: x.lU, a: x.a, s: totalStyle }));
+          totals.push({ l: 'Totaal ' + (paper.cur || ''), lU: 'TOTAAL', a: paper.total, s: lastTotal });
+          totals.forEach((x, i) => {
+            x.rs = i === totals.length - 1
+              ? { display: 'flex', justifyContent: 'space-between', gap: '16px', fontSize: '15px', fontWeight: 700 }
+              : { display: 'flex', justifyContent: 'space-between', gap: '16px' };
+          });
+        }
+        tx = {
+          ...t,
+          zoomLabel: t.zoom + '%',
+          zoomStyle: { transform: 'scale(' + (t.zoom / 150) + ')', transformOrigin: 'top center' },
+          isInvoice: paper.kind === 'invoice' || undefined,
+          isReceipt: paper.kind === 'receipt' || undefined,
+          noDoc: paper.kind === 'none' || undefined,
+          payOpen: this.TX.openPay,
+          payCaret: this.TX.openPay ? '\u2304' : '\u203a',
+          paper: {
+            ...paper,
+            addrLines: paper.kind === 'none' ? [] : [
+              ...paper.addr,
+              ...(paper.vatNo ? ['BTW ' + paper.vatNo] : []),
+              ...(paper.iban ? ['IBAN ' + paper.iban] : [])
+            ],
+            items: paper.kind === 'none' ? [] : paper.items.map(i => ({ ...i, qd: i.q + '  ' + String(i.d).toUpperCase() })),
+            totals
+          },
+          entryLines: t.entryLines.map(l => ({
+            ...l,
+            d: l.d || '\u00a0', c: l.c || '\u00a0',
+            ks: { ...kv, color: l.self ? '#030a22' : '#5e637b', fontWeight: l.self ? 600 : 400, verticalAlign: 'top', overflowWrap: 'anywhere', whiteSpace: 'normal' },
+            vs: { ...kv, textAlign: 'right', fontWeight: l.self ? 600 : 400, verticalAlign: 'top' }
+          })),
+          payRows: t.payRows.map(p => ({ ...p, plain: p.href ? undefined : true }))
+        };
+      }
+    }
+    const stepBtn = live => ({
+      width: '34px', height: '34px', borderRadius: '50%', border: '1px solid #d7d9e2', background: '#fff',
+      color: live ? '#5e637b' : '#d7d9e2', cursor: live ? 'pointer' : 'default', display: 'grid',
+      placeItems: 'center', fontSize: '12px'
+    });
+
+    const icon = d => React.createElement('svg', { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
+      strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }, React.createElement('path', { d }));
+    const glA = S.view === 'gl' ? M.ACC[S.glAcct] : null;
+    const company = (M.meta && M.meta.company) || '';
+    const glColsCur = S.glCols || ['jrn', 'contra', 'rel', 'vat', 'doc'];
+    return {
+      ...this.pnVals(), ...this.chartVals(rep),
+      onGridScroll: e => { const m = e.target.scrollTop > 30; if (m !== !!S.chartMini) { S.chartMini = m; this.up(); } },
+      foldIcon: allFolded ? 'M3.5 5.5 7 2 10.5 5.5M3.5 8.5 7 12 10.5 8.5' : 'M3.5 2 7 5.5 10.5 2M3.5 12 7 8.5 10.5 12',
+      foldTip: allFolded ? 'Expand all' : 'Collapse all',
+      company, companyInitials: company.split(/\s+/).filter(w => /^[A-Z]/.test(w) && !/^B\.?V\.?$/.test(w)).slice(0, 2).map(w => w[0]).join(''),
+      glSum: rep.glSum ? rep.glSum.map(g => ({ ...g, style: { background: g.strong ? 'var(--indigo-2)' : 'var(--gray-2)', border: '1px solid ' + (g.strong ? 'var(--indigo-4)' : 'var(--gray-5)'), borderRadius: '12px', padding: '10px 14px' } })) : undefined,
+      glTools: rep.glTools || undefined,
+      colsOpen: S.glColsOpen || undefined, colsExp: S.glColsOpen ? 'true' : 'false',
+      onColsToggle: e => { e.stopPropagation(); S.glColsOpen = !S.glColsOpen; this.up(); },
+      colOpts: (rep.colOpts || []).map(c => ({ ...c, onChange: () => { const cur = new Set(glColsCur); if (cur.has(c.id)) cur.delete(c.id); else cur.add(c.id); S.glCols = [...cur]; this.up(); } })),
+      ...this.jeVals(),
+      ...this.mjVals(),
+      plusIcon: icon('M12 5v14M5 12h14'),
+      glAdd: undefined,  /* journals are created from the Journals page */
+      glAddLabel: 'New journal entry',
+      onGlAdd: e => { e.stopPropagation(); this.jeOpen({ origin: 'header' }); },
+      onTxReverse: e => { e.stopPropagation(); this.jeFromTx('reverse'); },
+      onTxCorrect: e => { e.stopPropagation(); this.jeFromTx('correct'); },
+      toast: this.TOAST || undefined,
+      onToastAct: () => { const a = this.TOAST && this.TOAST.act; if (a) { S.page = 'rep'; S.view = 'gl'; S.glAcct = a.acct; S.glTo = null; S.glJrn = 'all'; } this.TOAST = null; this.up(); },
+      onToastClose: () => { this.TOAST = null; this.up(); },
+      ready: true,
+      subtitle: rep.subtitle,
+      crumb: undefined,
+      onCrumbHome: () => { if (this.PANEL) this.pnClose(); S.view = 'tb'; this.up(); },
+      tabs, controls,
+      reportName: rep.reportName, reportAsAt: rep.asAt + (rep.grid ? ' \u00b7 amounts in \u20ac' : ''),
+      tblHead: rep.grid || rep.gridLike ? true : undefined,
+      hasFold: (S.view === 'bs' || S.view === 'pl' || rep.tree) || undefined,
+      hasFoldRow: (S.view === 'bs' || S.view === 'pl') && !rep.tree || undefined,
+      isTree: rep.tree || undefined, notTree: rep.tree ? undefined : true,
+      sectionStyle: rep.tree || rep.gridLike ? { marginTop: '18px' } : { background: '#fff', border: '1px solid var(--gray-6)', borderRadius: '14px', boxShadow: 'var(--shadow-tile)', marginTop: '18px', overflow: 'visible' },
+      repHeadStyle: rep.grid || rep.gridLike ? { display: 'none' } : rep.tree ? { display: 'flex', alignItems: 'flex-end', gap: '16px', flexWrap: 'wrap', padding: '0 0 14px' } : { position: 'relative', padding: '30px 26px 22px', textAlign: 'center' },
+      repNameStyle: rep.tree ? { fontFamily: 'var(--font-heading)', fontSize: '20px', fontWeight: 600, letterSpacing: '-.01em' } : { fontSize: '15px', color: 'var(--fg-2)', marginTop: '2px' },
+      repAsAtStyle: rep.tree ? { fontSize: '14px', color: 'var(--fg-2)', marginTop: '2px' } : { fontSize: '15px', color: 'var(--fg-3)', marginTop: '2px' },
+      foldLabel: allFolded ? 'Expand all' : 'Collapse all',
+      foldStyle: this.togStyle(false),
+      onFoldAll: e => {
+        e.stopPropagation();
+        const gs = foldKeys(rep);
+        gs.forEach(g => { S.collapsed[S.view + ':' + g] = !allFolded; });
+        this.up();
+      },
+      ...(() => {
+        if (!rep.grid) return { notGridBar: true };
+        const seg = on => ({ border: 'none', borderRadius: '9px', height: '34px', padding: '0 16px', fontSize: '14px', cursor: 'pointer', fontFamily: 'var(--font-text)',
+          background: on ? 'var(--brand-accent,#4c5fcb)' : 'transparent', color: on ? '#fff' : 'var(--fg-1)', fontWeight: on ? 600 : 400, boxShadow: on ? '0 1px 2px rgb(0 6 46 / .28)' : 'none' });
+        const v = S.view, cm = S.cols[v] || 'months';
+        return {
+          gridBar: true,
+          gridPeriod: S.period[v] === 'cr' ? 'ytd' : S.period[v],
+          gridPeriods: M.periods(S, v).filter(p => p.id !== 'cr').map(p => ({ v: p.id, l: v === 'bs' ? (p.id === 'tm' ? 'This month end' : p.l) : p.l })),
+          onGridPeriod: e => { S.period[v] = e.target.value; this.up(); },
+          gridColModes: v === 'tb' ? undefined : [['months', 'Month'], ['quarters', 'Quarter'], ['total', 'Total']].map(([id, l]) => ({ l, cur: String(cm === id), style: seg(cm === id), onClick: e => { e.stopPropagation(); S.cols[v] = id; this.up(); } })),
+          gridCompare: [{ v: '', l: 'Nothing' }, ...M.CMP.filter(c => c.id !== 'cc').map(c => ({ v: c.id, l: c.l }))],
+          gridCompareVal: S.compare[v][0] || '',
+          onGridCompare: e => { S.compare[v] = e.target.value ? [e.target.value] : []; if (this.PANEL) this.pnClose(); this.up(); },
+        };
+      })(),
+      tableWrapStyle: rep.grid || rep.gridLike ? { background: '#fff', border: '1px solid var(--gray-6)', borderRadius: '12px', overflow: 'auto', maxHeight: 'calc(100vh - 230px)', minHeight: '380px', boxShadow: 'var(--shadow-tile)' } : rep.tree ? { background: '#fff', border: '1px solid var(--gray-6)', borderRadius: '12px', overflow: 'clip', boxShadow: 'var(--shadow-tile)' } : { overflowX: 'auto', padding: S.view === 'tb' ? '0' : '0 44px 0 26px' },
+      headRows: (rep.head || []).map(r => r.map(c => { const x = this.wireCell(c); return rep.gridLike ? { ...x, s: { ...x.s, position: 'sticky', top: 0, zIndex: 2, background: '#fff', color: '#030a22', fontWeight: 500, fontSize: '13.5px', boxShadow: 'inset 0 -1px 0 #e6e8ef', borderBottom: 'none' } } : x; })),
+      rows: rep.rows.map(r => ({
+        ...r,
+        cells: r.cells.map(c => this.wireCell(c)),
+        onClick: r.onClick ? () => { r.onClick(); this.up(); } : undefined
+      })),
+      footRows: (rep.foot || []).map(r => r.map(c => this.wireCell(c))),
+      note: undefined,  /* explanatory footnotes removed from the reports */
+      rollup: rep.rollup || undefined,
+      hasChips: rep.jchips && !rep.gridLike ? true : undefined,
+      glDocVal: S.glDoc ? 'with' : S.glNoDoc ? 'without' : 'all',
+      glDocOpts: rep.flags && rep.flags.length === 2 ? [{ v: 'all', l: 'All entries' }, { v: 'with', l: rep.flags[0].l }, { v: 'without', l: rep.flags[1].l }] : [],
+      onGlDocSel: e => { const v = e.target.value; S.glDoc = v === 'with'; S.glNoDoc = v === 'without'; this.up(); },
+      chipRowStyle: { display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', padding: rep.gridLike ? '0 0 14px' : '0 26px 18px' },
+      jchips: rep.jchips ? this.mapItems(rep.jchips, 'one') : [],
+      flags: rep.flags ? this.mapItems(rep.flags, 'any') : [],
+      hasFlags: rep.flags && rep.flags.length ? true : undefined,
+      hasJchips: rep.jchips && rep.jchips.length ? true : undefined,
+      hasSep: rep.jchips && rep.jchips.length && rep.flags && rep.flags.length ? true : undefined,
+      check: rep.check ? true : undefined,
+      checkText: rep.check ? (rep.check.ok ? '\u2713 ' + rep.check.t : rep.check.t) : '',
+      checkStyle: rep.check ? {
+        display: 'inline-flex', alignItems: 'center', gap: '8px', fontWeight: 600,
+        color: rep.check.ok ? '#1b6e55' : '#ce2c31'
+      } : undefined,
+      showFooter: this.props.showTraceability === false ? undefined : true,
+      footerMeta: rep.footer,
+      accountLabel: rep.account ? (S.glTo ? 'From ' : '') + rep.account.nr + ' \u00b7 ' + rep.account.name : '',
+      pickOpenFrom: S.glOpen === 'from' || undefined,
+      pickOpenTo: S.glOpen === 'to' || undefined,
+      glRange: S.glTo ? true : undefined,
+      accountToLabel: rep.accountTo ? rep.accountTo.nr + ' \u00b7 ' + rep.accountTo.name : '',
+      rangeToggleLabel: S.glTo ? 'Show one account' : 'Select a range of accounts',
+      onRangeToggle: e => {
+        e.stopPropagation(); S.glOpen = false;
+        if (S.glTo) S.glTo = null;
+        else { const i = M.COA.findIndex(x => x.nr === S.glAcct); S.glTo = M.COA[Math.min(M.COA.length - 1, i + 5)].nr; }
+        this.up();
+      },
+      onPickToggleTo: e => { e.stopPropagation(); S.glOpen = S.glOpen === 'to' ? false : 'to'; S.glQuery = ''; this.up(); },
+      pickQuery: S.glQuery,
+      pickHits, pickEmpty: (S.view === 'gl' && !pickHits.length) || undefined,
+      onPickToggle: e => { e.stopPropagation(); S.glOpen = S.glOpen === 'from' ? false : 'from'; S.glQuery = ''; this.up(); },
+      onPickQuery: e => { S.glQuery = e.target.value; this.up(); },
+      glQuery: S.view === 'jr' ? S.jrQ : S.glQ,
+      searchPh: S.view === 'jr' ? 'Description, relation or account' : 'Vendor or client name',
+      onGlQuery: e => { if (S.view === 'jr') S.jrQ = e.target.value; else S.glQ = e.target.value; this.up(); },
+      back: rep.back ? { ...rep.back, onClick: e => { e.stopPropagation(); rep.back.onClick(); this.up(); } } : undefined,
+      stop: e => e.stopPropagation(),
+      dlIcon: React.createElement('svg', {
+        width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round',
+        style: { transform: S.dl ? 'rotate(180deg)' : 'none', transition: 'transform .15s ease' }
+      }, React.createElement('path', { d: 'm6 9 6 6 6-6' })),
+      dlOpen: S.dl || undefined,
+      onDlToggle: e => { e.stopPropagation(); S.dl = !S.dl; this.up(); },
+      onDlXlsx: e => { e.stopPropagation(); S.dl = false; this.up(); },
+      onDlPdf: e => { e.stopPropagation(); S.dl = false; this.up(); },
+      tx,
+      onTxClose: () => { this.TX = null; this.up(); },
+      onTxPrev: () => this.step(-1),
+      onTxNext: () => this.step(1),
+      txPrevStyle: stepBtn(tx ? tx.hasPrev : false),
+      txNextStyle: stepBtn(tx ? tx.hasNext : false),
+      onZoomIn: () => { this.TX = { ...this.TX, zoom: Math.min(250, this.TX.zoom + 25) }; this.up(); },
+      onZoomOut: () => { this.TX = { ...this.TX, zoom: Math.max(75, this.TX.zoom - 25) }; this.up(); },
+      onTogglePay: () => { this.TX = { ...this.TX, openPay: !this.TX.openPay }; this.up(); },
+      cardActsStyle: rep.grid || rep.gridLike ? { display: 'none' } : rep.tree ? { display: 'flex', gap: '9px', alignItems: 'center', marginLeft: 'auto' } : this._narrow
+        ? { display: 'flex', gap: '9px', alignItems: 'center', justifyContent: 'center', marginTop: '14px' }
+        : { position: 'absolute', top: '24px', right: '22px', display: 'flex', gap: '9px', alignItems: 'center' },
+      txGridStyle: {
+        flex: 1, display: 'grid', minHeight: 0,
+        gridTemplateColumns: this._narrow ? 'minmax(0,1fr)' : 'minmax(0,1fr) 540px'
+      },
+      docPaneStyle: this._narrow ? { display: 'none' } : {
+        display: 'flex', flexDirection: 'column', minWidth: 0,
+        borderRight: '1px solid var(--gray-6)', background: 'var(--gray-4)'
+      }
+    };
+  }
+}
+</script>
+
+
+</body></html>

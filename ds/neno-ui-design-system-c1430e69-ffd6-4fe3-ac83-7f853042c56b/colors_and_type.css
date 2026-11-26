@@ -1,0 +1,248 @@
+/* =============================================================================
+   Neno UI — Colors & Type
+   Source: @neno-pkg/ui (tailwind.config.ts + styles.css)
+   ============================================================================= */
+
+/* ---------- Fonts ---------- */
+@font-face {
+	font-family: 'Uncut Sans';
+	src: url('fonts/UncutSans-Variable.woff2') format('woff2-variations');
+	font-weight: 300 700;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Inter';
+	src: url('fonts/InterVariable.woff2') format('woff2-variations');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Inter';
+	src: url('fonts/InterVariable-Italic.woff2') format('woff2-variations');
+	font-weight: 100 900;
+	font-style: italic;
+	font-display: swap;
+}
+
+:root {
+	/* ============================================================
+	   COLOR — Brand indigo (full 12-step Radix-style scale)
+	   ============================================================ */
+	--indigo-1:  #fdfdfe;
+	--indigo-2:  #f7f9ff;
+	--indigo-3:  #eef2fe;
+	--indigo-4:  #d0d9ff;
+	--indigo-5:  #bfcbff;
+	--indigo-6:  #c2d0ff;
+	--indigo-7:  #8fa3ee;
+	--indigo-8:  #6a80e0;
+	--indigo-9:  #4c5fcb;  /* brand primary */
+	--indigo-10: #4050bb;
+	--indigo-11: #3a4aa8;
+	--indigo-12: #312c85;
+
+	/* Neutral gray (12-step) */
+	--gray-1:  #fcfcfd;
+	--gray-2:  #f9f9fc;
+	--gray-3:  #eff0f5;
+	--gray-4:  #f0f0f3;
+	--gray-5:  #e8e8ec;
+	--gray-6:  #d7d9e2;
+	--gray-7:  #d9d9e0;
+	--gray-8:  #b9b9c0;
+	--gray-9:  #8f8e91;
+	--gray-10: #737276;
+	--gray-11: #62646f;
+	--gray-12: #1c2024;
+
+	/* Positive / success */
+	--positive-1:  #fbfefd;
+	--positive-2:  #f3fbf8;
+	--positive-3:  #e3f7ef;
+	--positive-4:  #d3f1e5;
+	--positive-5:  #c0ead9;
+	--positive-6:  #a9deca;
+	--positive-7:  #88cfb6;
+	--positive-8:  #21a582;
+	--positive-9:  #179877;
+	--positive-10: #008160;
+	--positive-11: #1b6e55;
+	--positive-12: #1b3b31;
+
+	/* Negative / error */
+	--negative-1:  #fffcfc;
+	--negative-2:  #fff7f7;
+	--negative-3:  #feebec;
+	--negative-4:  #ffdbdc;
+	--negative-5:  #ffcdce;
+	--negative-6:  #fdbdbe;
+	--negative-7:  #f4a9aa;
+	--negative-8:  #eb8e90;
+	--negative-9:  #e5484d;
+	--negative-10: #dc3e42;
+	--negative-11: #ce2c31;
+	--negative-12: #641723;
+
+	/* Red (Figma error/red — sparse) */
+	--red-2:  #fef8f7;
+	--red-6:  #fcbdb1;
+	--red-11: #cd3924;
+
+	/* Warning */
+	--warning-1:  #fefdfb;
+	--warning-2:  #fefbe9;
+	--warning-3:  #fff7c2;
+	--warning-4:  #ffee9c;
+	--warning-5:  #fbe577;
+	--warning-6:  #f3d673;
+	--warning-7:  #e9c162;
+	--warning-8:  #e2a336;
+	--warning-9:  #ffba18;
+	--warning-10: #ab6400;
+	--warning-11: #4f3422;
+	--warning-12: #4f3422;
+
+	/* Secondary — orange */
+	--orange-1:  #fdf7f6;
+	--orange-2:  #fefcfb;
+	--orange-3:  #ffece1;
+	--orange-4:  #ffdac2;
+	--orange-5:  #ffc09e;
+	--orange-6:  #e4976d;
+	--orange-7:  #ed7c35;
+	--orange-8:  #e16f22;
+	--orange-9:  #c45800;
+	--orange-10: #53301d;
+
+	/* Info — blue */
+	--blue-2:      #eff6ff;
+	--blue-border: #bedbff;
+	--blue-info:   #155dfc;
+
+	/* Neutral (Figma neutral scale) */
+	--neutral-1:   #fbfcff;
+	--neutral-12:  #1c1f30;
+	--neutral-300: #d4d4d4;
+	--neutral-600: #525252;
+	--neutral-700: #404040;
+
+	/* Neutral alpha base — used in opacity utilities (e.g. neutral-alpha/20) */
+	--neutral-alpha: 0 6 46;  /* @kind color */ /* rgb triplet — use as rgb(var(--neutral-alpha) / 0.2) */
+
+	/* Status badge alphas */
+	--pink-3:           rgba(244, 0, 140, 0.09);
+	--pink-11:          rgba(182, 0, 116, 0.84);
+	--success-alpha-3:  rgba(0, 164, 51, 0.10);
+	--success-alpha-11: rgba(0, 113, 63, 0.87);
+
+	/* ============================================================
+	   SEMANTIC COLOR — text, surface, border, focus
+	   ============================================================ */
+	--fg-1:        #030a22;            /* text.DEFAULT — primary text */
+	--fg-2:        #5e637b;            /* text.muted */
+	--fg-3:        var(--gray-10);     /* tertiary text */
+	--fg-on-dark:  var(--gray-1);
+
+	--bg-1:        #ffffff;            /* background.light-accented (surfaces) */
+	--bg-2:        #eff0f5;            /* background.light (page) */
+	--bg-dark:     #1c1f30;            /* background.dark */
+	--bg-dark-2:   #35313f;            /* background.dark-accented */
+
+	--border-1:    var(--gray-6);
+	--border-2:    var(--gray-5);
+	--ring:        rgb(0 6 46 / 0.20); /* default ring on secondary buttons */
+	--ring-strong: rgb(0 6 46 / 0.27);
+	--focus:       #0588f0;
+
+	--brand:       var(--indigo-9);
+	--brand-hover: var(--indigo-10);
+
+	/* ============================================================
+	   RADIUS
+	   ============================================================ */
+	--radius-sm: 4px;
+	--radius-md: 8px;
+	--radius-lg: 12px;   /* button default */
+	--radius-xl: 14px;   /* alert card */
+
+	/* ============================================================
+	   SHADOW
+	   ============================================================ */
+	--shadow-tile:       0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+	--shadow-tile-hover: 0 4px 6px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
+	--shadow-modal:      0 10px 25px rgba(0,0,0,0.15), 0 6px 10px rgba(0,0,0,0.10);
+	/* Used by NAlert */
+	--shadow-alert: 0 12px 16px -4px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.03), 0 2px 2px -1px rgba(0,0,0,0.04);
+
+	/* ============================================================
+	   FONT FAMILY
+	   ============================================================ */
+	--font-heading: 'Uncut Sans', 'Inter', -apple-system, system-ui, sans-serif;
+	--font-text:    'Inter', -apple-system, system-ui, sans-serif;
+	--font-mono:    SFMono-Regular, Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+
+	/* ============================================================
+	   TYPE SCALE — base values
+	   line-height: 1.28 for headings, 1.5 for body
+	   ============================================================ */
+	/* Headings */
+	--h1-size: 28px; --h1-weight: 400; --h1-lh: 1.28; /* @kind font */
+	--h2-size: 28px; --h2-weight: 300; --h2-lh: 1.28; /* @kind font */
+	--h3-size: 20px; --h3-weight: 500; --h3-lh: 1.28; /* @kind font */
+	--h4-size: 20px; --h4-weight: 600; --h4-lh: 1.28; /* @kind font */
+	--h5-size: 16px; --h5-weight: 500; --h5-lh: 1.28; /* @kind font */
+	--h6-size: 16px; --h6-weight: 400; --h6-lh: 1.28; /* @kind font */
+
+	/* Display headings */
+	--headline-xxl-size: 72px; --headline-xxl-weight: 700; --headline-xxl-lh: 1; /* @kind font */
+	--headline-xl-size:  60px; --headline-xl-weight:  400; --headline-xl-lh:  1; /* @kind font */
+
+	/* Body — 16px */
+	--body-size: 16px; --body-lh: 1.5; /* @kind font */
+	/* Small — 14px */
+	--small-size: 14px; --small-lh: 1.5; /* @kind font */
+}
+
+/* =============================================================================
+   SEMANTIC TYPE CLASSES — apply directly without a utility framework
+   ============================================================================= */
+
+html {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+}
+
+body {
+	font-family: var(--font-text);
+	color: var(--fg-1);
+	background: var(--bg-2);
+}
+
+/* Headings — Uncut Sans */
+.h1, h1 { font-family: var(--font-heading); font-size: var(--h1-size); font-weight: var(--h1-weight); line-height: var(--h1-lh); margin: 0; }
+.h2, h2 { font-family: var(--font-heading); font-size: var(--h2-size); font-weight: var(--h2-weight); line-height: var(--h2-lh); margin: 0; }
+.h3, h3 { font-family: var(--font-heading); font-size: var(--h3-size); font-weight: var(--h3-weight); line-height: var(--h3-lh); margin: 0; }
+.h4, h4 { font-family: var(--font-heading); font-size: var(--h4-size); font-weight: var(--h4-weight); line-height: var(--h4-lh); margin: 0; }
+.h5, h5 { font-family: var(--font-heading); font-size: var(--h5-size); font-weight: var(--h5-weight); line-height: var(--h5-lh); margin: 0; }
+.h6, h6 { font-family: var(--font-heading); font-size: var(--h6-size); font-weight: var(--h6-weight); line-height: var(--h6-lh); margin: 0; }
+
+.headline-xxl { font-family: var(--font-heading); font-size: var(--headline-xxl-size); font-weight: var(--headline-xxl-weight); line-height: var(--headline-xxl-lh); letter-spacing: -0.02em; }
+.headline-xl  { font-family: var(--font-heading); font-size: var(--headline-xl-size);  font-weight: var(--headline-xl-weight);  line-height: var(--headline-xl-lh);  letter-spacing: -0.01em; }
+
+/* Body — Inter, 16px */
+.body-semibold { font-family: var(--font-text); font-size: var(--body-size); line-height: var(--body-lh); font-weight: 600; }
+.body-medium   { font-family: var(--font-text); font-size: var(--body-size); line-height: var(--body-lh); font-weight: 500; }
+.body-regular, p { font-family: var(--font-text); font-size: var(--body-size); line-height: var(--body-lh); font-weight: 400; margin: 0; }
+.body-light    { font-family: var(--font-text); font-size: var(--body-size); line-height: var(--body-lh); font-weight: 300; }
+
+/* Small — Inter, 14px */
+.small-semibold { font-family: var(--font-text); font-size: var(--small-size); line-height: var(--small-lh); font-weight: 500; }
+.small-medium   { font-family: var(--font-text); font-size: var(--small-size); line-height: var(--small-lh); font-weight: 500; }
+.small-regular  { font-family: var(--font-text); font-size: var(--small-size); line-height: var(--small-lh); font-weight: 400; }
+.small-light    { font-family: var(--font-text); font-size: var(--small-size); line-height: var(--small-lh); font-weight: 300; }
+
+/* Mono */
+.mono, code, pre { font-family: var(--font-mono); }
