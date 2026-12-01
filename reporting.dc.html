@@ -121,11 +121,6 @@
         <button type="button" sc-camel-on-click="{{ t.onClick }}" style="{{ t.style }}">{{ t.l }}</button>
       </sc-for>
     </nav>
-    <sc-if value="{{ vatOn }}" hint-placeholder-val="{{ false }}">
-      <iframe data-vat="1" title="VAT Report" src="vat/neno-reporting.html?embed=1" style="display:block;width:100%;height:calc(100vh - 150px);min-height:560px;border:0;margin-top:8px;background:transparent"></iframe>
-    </sc-if>
-    <sc-if value="{{ repOn }}" hint-placeholder-val="{{ true }}">
-    <div>
 
     <sc-if value="{{ gridBar }}" hint-placeholder-val="{{ false }}">
       <div style="margin-top:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
@@ -473,8 +468,6 @@
         </div>
       </sc-if>
     </section>
-    </div>
-    </sc-if>
   </div>
   </sc-if>
   </main>
@@ -1874,18 +1867,17 @@ class Component extends DCLogic {
 
     const tabs = [
       { id: 'tb', l: 'Trial balance' }, { id: 'bs', l: 'Balance sheet' },
-      { id: 'pl', l: 'P&L' }, { id: 'gl', l: 'GL detail' }, { id: 'vat', l: 'VAT Report' }
-    ].map(t => ({ cur: S.vat ? t.id === 'vat' : S.view === t.id, t }))
-    .map(({ cur, t }) => ({
+      { id: 'pl', l: 'P&L' }, { id: 'gl', l: 'GL detail' }
+    ].map(t => ({
       ...t,
       style: {
         border: 'none', background: 'none', fontSize: '16px', padding: '0 0 11px', cursor: 'pointer',
         marginBottom: '-1px', fontFamily: 'var(--font-text)',
-        color: cur ? '#030a22' : '#5e637b',
-        fontWeight: cur ? 600 : 400,
-        borderBottom: '2px solid ' + (cur ? 'var(--brand-accent,#4c5fcb)' : 'transparent')
+        color: S.view === t.id ? '#030a22' : '#5e637b',
+        fontWeight: S.view === t.id ? 600 : 400,
+        borderBottom: '2px solid ' + (S.view === t.id ? 'var(--brand-accent,#4c5fcb)' : 'transparent')
       },
-      onClick: () => { if (this.PANEL) this.pnClose(); if (t.id === 'vat') { S.vat = true; } else { S.vat = false; S.view = t.id; } this.up(); }
+      onClick: () => { if (this.PANEL) this.pnClose(); S.view = t.id; this.up(); }
     }));
 
     const controls = M.controls(S, S.view, on).map(row => ({
@@ -2008,10 +2000,9 @@ class Component extends DCLogic {
       onToastAct: () => { const a = this.TOAST && this.TOAST.act; if (a) { S.page = 'rep'; S.view = 'gl'; S.glAcct = a.acct; S.glTo = null; S.glJrn = 'all'; } this.TOAST = null; this.up(); },
       onToastClose: () => { this.TOAST = null; this.up(); },
       ready: true,
-      subtitle: S.vat ? 'VAT returns and ICP declarations' : rep.subtitle,
+      subtitle: rep.subtitle,
       crumb: undefined,
-      onCrumbHome: () => { if (this.PANEL) this.pnClose(); S.vat = false; S.view = 'tb'; this.up(); },
-      vatOn: S.vat || undefined, repOn: S.vat ? undefined : true,
+      onCrumbHome: () => { if (this.PANEL) this.pnClose(); S.view = 'tb'; this.up(); },
       tabs, controls,
       reportName: rep.reportName, reportAsAt: rep.asAt + (rep.grid ? ' \u00b7 amounts in \u20ac' : ''),
       tblHead: rep.grid || rep.gridLike ? true : undefined,
