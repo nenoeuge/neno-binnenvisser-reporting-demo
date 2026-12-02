@@ -256,6 +256,8 @@ export function buildModel(DATA) {
       const c = CMP.find(x => x.id === id);
       if (c.d === null) { const cc = customWin(S, 'cmp'); return { from: cc.from, to: cc.to, id, l: c.l }; }
       /* the open month has only a few days: the prior year stops at the last full month (1 Jan – 30 Nov 2025 vs YTD to 2 Dec 2026) */
+      /* Balance sheet · Year to date vs Prior year = position at the end of the prior financial year (31 Dec 2025) */
+      if (id === 'py' && v === 'bs' && S.period.bs === 'ytd') return { from: fyStart(w.from) - 12, to: fyStart(w.to) - 1, id, l: c.l };
       return { from: w.from - c.d, to: w.to - c.d - (id === 'py' && w.to === TODAY.mi && w.from < w.to ? 1 : 0), id, l: c.l };
     });
   }

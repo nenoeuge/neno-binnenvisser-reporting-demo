@@ -1144,8 +1144,8 @@ class Component extends DCLogic {
     if (this.props.defaultView) this.S.view = this.props.defaultView;
     try {
       const R = window.__resources || {};
-      const mod = await import(R.ledgerJs || './ledger.js?v=dec2');
-      const res = await fetch(R.reportData || 'report-data.json?v=dec2');
+      const mod = await import(R.ledgerJs || './ledger.js?v=dec4');
+      const res = await fetch(R.reportData || 'report-data.json?v=dec4');
       if (R.bgImg) { const bg = document.querySelector('[data-bg-canvas]'); if (bg) bg.style.backgroundImage = 'url(' + R.bgImg + ')'; }
       this.mod = mod;
       this.DATA = await res.json();
@@ -2030,9 +2030,9 @@ class Component extends DCLogic {
           gridBar: true,
           gridPeriod: S.period[v] === 'cr' ? 'ytd' : S.period[v],
           gridPeriods: M.periods(S, v).filter(p => p.id !== 'cr').map(p => ({ v: p.id, l: v === 'bs' ? (p.id === 'tm' ? 'This month end' : p.l) : p.l })),
-          onGridPeriod: e => { S.period[v] = e.target.value; if (v === 'pl' && S.period.pl === 'ytd') S.compare.pl = S.compare.pl.filter(c => c === 'py'); this.up(); },
+          onGridPeriod: e => { S.period[v] = e.target.value; if ((v === 'pl' || v === 'bs') && S.period[v] === 'ytd') S.compare[v] = S.compare[v].filter(c => c === 'py'); this.up(); },
           gridColModes: v === 'tb' ? undefined : [['months', 'Month'], ['quarters', 'Quarter'], ['total', 'Total']].map(([id, l]) => ({ l, cur: String(cm === id), style: seg(cm === id), onClick: e => { e.stopPropagation(); S.cols[v] = id; this.up(); } })),
-          gridCompare: [{ v: '', l: 'Nothing' }, ...M.CMP.filter(c => c.id !== 'cc' && !(v === 'pl' && S.period.pl === 'ytd' && c.id !== 'py')).map(c => ({ v: c.id, l: c.l }))],
+          gridCompare: [{ v: '', l: 'Nothing' }, ...M.CMP.filter(c => c.id !== 'cc' && !((v === 'pl' || v === 'bs') && S.period[v] === 'ytd' && c.id !== 'py')).map(c => ({ v: c.id, l: c.l }))],
           gridCompareVal: S.compare[v][0] || '',
           onGridCompare: e => { S.compare[v] = e.target.value ? [e.target.value] : []; if (this.PANEL) this.pnClose(); this.up(); },
         };
