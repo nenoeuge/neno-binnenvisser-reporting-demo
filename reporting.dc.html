@@ -1128,8 +1128,8 @@ class Component extends DCLogic {
     glAcct: '1600', glTo: null, glJrn: 'all', glNoDoc: false, glDoc: false, glCols: null, glColsOpen: false, glOpen: false, glQuery: '', glQ: '', glSort: null,
     dl: false,
     custom: {
-      tb: { from: '2026-01-01', to: '2026-08-31' }, bs: { from: '2026-01-01', to: '2026-08-31' },
-      pl: { from: '2026-01-01', to: '2026-08-31' }, gl: { from: '2026-01-01', to: '2026-08-31' }, jr: { from: '2026-01-01', to: '2026-08-31' },
+      tb: { from: '2026-01-01', to: '2026-11-30' }, bs: { from: '2026-01-01', to: '2026-11-30' },
+      pl: { from: '2026-01-01', to: '2026-11-30' }, gl: { from: '2026-01-01', to: '2026-11-30' }, jr: { from: '2026-01-01', to: '2026-11-30' },
       cmp: { from: '2025-01-01', to: '2025-08-31' }
     }
   };
@@ -1144,8 +1144,8 @@ class Component extends DCLogic {
     if (this.props.defaultView) this.S.view = this.props.defaultView;
     try {
       const R = window.__resources || {};
-      const mod = await import(R.ledgerJs || './ledger.js');
-      const res = await fetch(R.reportData || 'report-data.json');
+      const mod = await import(R.ledgerJs || './ledger.js?v=dec2');
+      const res = await fetch(R.reportData || 'report-data.json?v=dec2');
       if (R.bgImg) { const bg = document.querySelector('[data-bg-canvas]'); if (bg) bg.style.backgroundImage = 'url(' + R.bgImg + ')'; }
       this.mod = mod;
       this.DATA = await res.json();
@@ -1270,9 +1270,9 @@ class Component extends DCLogic {
       L('seed-mj-2', e2, '2026-08-31', '4150', 3250, a), L('seed-mj-2', e2, '2026-08-31', '1810', -3250, a),
       L('seed-mj-3', e3, '2026-08-31', '1810', 3250, r), L('seed-mj-3', e3, '2026-08-31', '4150', -3250, r));
     this.DRAFTS = [
-      { id: 'd1', date: '2026-09-30', memo: 'Formitable covers September 2026 \u00b7 invoice not received yet', purpose: 'Month-end accrual', journal: '90', saved: '29 September 2026',
+      { id: 'd1', date: '2026-11-30', memo: 'Formitable covers November 2026 \u00b7 invoice not received yet', purpose: 'Month-end accrual', journal: '90', saved: '1 December 2026',
         lines: [{ gl: '4540', d: '412,00' }, { gl: '1810', c: '412,00' }] },
-      { id: 'd2', date: '2026-09-30', memo: 'Interest current account holding Q3 2026', purpose: 'Interest', journal: '90', saved: '29 September 2026',
+      { id: 'd2', date: '2026-11-30', memo: 'Interest current account holding Oct–Nov 2026', purpose: 'Interest', journal: '90', saved: '1 December 2026',
         lines: [{ gl: '9110', d: '187,50' }, {}] }
     ];
   }
@@ -1457,7 +1457,7 @@ class Component extends DCLogic {
       lines = [...inv, ...copy];
     }
     this.jeOpen({
-      origin: mode, ref: { entryNo: r.entryNo, acct, entry: r.entry }, date: r.date < '2026-08-01' ? '2026-08-31' : r.date,
+      origin: mode, ref: { entryNo: r.entryNo, acct, entry: r.entry }, date: r.date < '2026-11-01' ? '2026-11-30' : r.date,
       ctx: (mode === 'reverse' ? 'Reverses ' : 'Corrects ') + r.entryNo,
       memo: (mode === 'reverse' ? 'Reversal of ' : 'Correction of ') + r.entryNo + ' · ' + r.desc,
       purpose: mode === 'reverse' ? 'Reversal' : 'Correction', lines
@@ -1521,7 +1521,7 @@ class Component extends DCLogic {
     const pickAcc = (acc, kb) => { if (pickLine) { pickLine.gl = acc; if (!self.jeVatOk(ACC[acc])) pickLine.vat = ''; } JE.pick = null; self.jeTouch(); self.up(); if (!kb && document.activeElement) document.activeElement.blur(); };
     const [y, m, dd] = JE.date.split('-').map(Number);
     const MNL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    const reported = JE.date < '2026-08-01';
+    const reported = JE.date < '2026-11-01';
     const ok = !k.reason;
     const diffZero = k.diff === 0 && k.D > 0;
     return {
@@ -2030,9 +2030,9 @@ class Component extends DCLogic {
           gridBar: true,
           gridPeriod: S.period[v] === 'cr' ? 'ytd' : S.period[v],
           gridPeriods: M.periods(S, v).filter(p => p.id !== 'cr').map(p => ({ v: p.id, l: v === 'bs' ? (p.id === 'tm' ? 'This month end' : p.l) : p.l })),
-          onGridPeriod: e => { S.period[v] = e.target.value; this.up(); },
+          onGridPeriod: e => { S.period[v] = e.target.value; if (v === 'pl' && S.period.pl === 'ytd') S.compare.pl = S.compare.pl.filter(c => c === 'py'); this.up(); },
           gridColModes: v === 'tb' ? undefined : [['months', 'Month'], ['quarters', 'Quarter'], ['total', 'Total']].map(([id, l]) => ({ l, cur: String(cm === id), style: seg(cm === id), onClick: e => { e.stopPropagation(); S.cols[v] = id; this.up(); } })),
-          gridCompare: [{ v: '', l: 'Nothing' }, ...M.CMP.filter(c => c.id !== 'cc').map(c => ({ v: c.id, l: c.l }))],
+          gridCompare: [{ v: '', l: 'Nothing' }, ...M.CMP.filter(c => c.id !== 'cc' && !(v === 'pl' && S.period.pl === 'ytd' && c.id !== 'py')).map(c => ({ v: c.id, l: c.l }))],
           gridCompareVal: S.compare[v][0] || '',
           onGridCompare: e => { S.compare[v] = e.target.value ? [e.target.value] : []; if (this.PANEL) this.pnClose(); this.up(); },
         };
@@ -2095,7 +2095,7 @@ class Component extends DCLogic {
       dlOpen: S.dl || undefined,
       onDlToggle: e => { e.stopPropagation(); S.dl = !S.dl; this.up(); },
       onDlXlsx: e => { e.stopPropagation(); S.dl = false; this.up(); },
-      onDlPdf: e => { e.stopPropagation(); S.dl = false; const f = {"bs": "balance-sheet-club-binnenvisser-b-v-2026-09.pdf", "pl": "p-l-club-binnenvisser-b-v-2026-01-2026-09.pdf"}[S.view]; if (f) { const a = document.createElement('a'); a.href = 'assets/pdf/' + f; a.download = f; document.body.appendChild(a); a.click(); a.remove(); } this.up(); },
+      onDlPdf: e => { e.stopPropagation(); S.dl = false; const f = {"bs": "balance-sheet-club-binnenvisser-b-v-2026-12.pdf", "pl": "p-l-club-binnenvisser-b-v-2026-01-2026-12.pdf"}[S.view]; if (f) { const a = document.createElement('a'); a.href = 'assets/pdf/' + f; a.download = f; document.body.appendChild(a); a.click(); a.remove(); } this.up(); },
       tx,
       onTxClose: () => { this.TX = null; this.up(); },
       onTxPrev: () => this.step(-1),

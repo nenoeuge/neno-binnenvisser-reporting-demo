@@ -16,8 +16,8 @@ const r2 = v => Math.round(v * 100) / 100;
 
 const MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MNL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-const AUG = 19;   // Aug 2026 — last closed month
-const TODAY = { mi: 20, day: 30 };   // 30 Sep 2026 — the open month ends today, not on the 30th
+const AUG = 22;   // Nov 2026 — last closed month
+const TODAY = { mi: 23, day: 2 };   // 2 Dec 2026 — the open month ends today, not on the 31st
 const N = 24;     // Jan 2025 .. Dec 2026
 
 /* ---------- cell / row styling (inline objects, memoised by key) ---------- */
@@ -143,7 +143,9 @@ export function buildModel(DATA) {
   });
 
   const closeAt = () => 0;
-  const rawAsAt = (nr, to) => { let v = OPEN[nr]; for (let i = 0; i <= to; i++) v += MOV[nr][i]; return r2(v); };
+  const priorRes = to => { const e = fyStart(to) - 1; if (e < 0) return 0; let v = 0; COA.forEach(a => { if (a.type === 'P') for (let i = 0; i <= e; i++) v += MOV[a.nr][i]; }); return v; };
+  /* 0710 Other reserves carries the results of earlier years (the 2025 comparatives are offset there) */
+  const rawAsAt = (nr, to) => { let v = OPEN[nr] + (nr === '0710' ? priorRes(to) : 0); for (let i = 0; i <= to; i++) v += MOV[nr][i]; return r2(v); };
   const movement = (nr, from, to) => { let v = 0; for (let i = Math.max(0, from); i <= to; i++) v += MOV[nr][i]; return r2(v); };
   const asAt = (nr, to) => to < 0 ? OPEN[nr] : rawAsAt(nr, to);
   const beginbalans = (nr, from) => ACC[nr].type === 'B' ? r2(asAt(nr, from - 1) + closeAt()) : movement(nr, fyStart(from), from - 1);
@@ -225,7 +227,7 @@ export function buildModel(DATA) {
   const toMi = d => { const [y, m] = d.split('-').map(Number); return (y - 2025) * 12 + (m - 1); };
   const clampMi = v => Math.max(0, Math.min(N - 1, v));
   function customWin(S, view) {
-    const c = (S.custom && S.custom[view]) || { from: '2026-01-01', to: '2026-08-31' };
+    const c = (S.custom && S.custom[view]) || { from: '2026-01-01', to: '2026-11-30' };
     let from = clampMi(toMi(c.from)), to = clampMi(toMi(c.to)), clipped = false;
     if (view === 'tb' && fyStart(from) !== fyStart(to)) { from = fyStart(to); clipped = true; }
     return { from, to, raw: c, clipped };
@@ -253,7 +255,8 @@ export function buildModel(DATA) {
     return S.compare[v].map(id => {
       const c = CMP.find(x => x.id === id);
       if (c.d === null) { const cc = customWin(S, 'cmp'); return { from: cc.from, to: cc.to, id, l: c.l }; }
-      return { from: w.from - c.d, to: w.to - c.d, id, l: c.l };
+      /* the open month has only a few days: the prior year stops at the last full month (1 Jan – 30 Nov 2025 vs YTD to 2 Dec 2026) */
+      return { from: w.from - c.d, to: w.to - c.d - (id === 'py' && w.to === TODAY.mi && w.from < w.to ? 1 : 0), id, l: c.l };
     });
   }
   function colSet(S, view, w) {
