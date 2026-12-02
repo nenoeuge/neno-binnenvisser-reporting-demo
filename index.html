@@ -51,52 +51,29 @@ svg.i{width:15px;height:15px;flex:0 0 auto;vertical-align:-3px}
 .mock{position:fixed;right:16px;bottom:16px;z-index:10;display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:6px;background:#efeafd;border:1px solid #ddd3fb;color:#5b3fc4;font-size:12px;font-weight:600;letter-spacing:.01em;box-shadow:0 4px 14px rgba(40,20,110,.12);pointer-events:none}
 .mock::before{content:'';width:6px;height:6px;border-radius:50%;background:#8b6ff0}
 @media (max-width:720px){.sb{display:none}}
-/* sidebar = same as the VAT and reports demo (neno client shell) */
-.n-rail{position:relative;flex:0 0 auto;height:100%;width:240px;background:#fff;border-right:1px solid #e8e8ec;display:flex;flex-direction:column;overflow:hidden;transition:width .2s cubic-bezier(.16,1,.3,1);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#030a22}
-.n-rail *{box-sizing:border-box}
-.n-rail svg{width:18px;height:18px;flex:0 0 auto;color:#5e637b;display:block}
-.n-top{flex:0 0 auto;display:flex;align-items:center;gap:4px;padding:12px 10px 8px}
-.n-ws{flex:1 1 0%;min-width:0;display:flex;align-items:center;gap:8px;height:34px;padding:0 8px 0 6px;cursor:default;border:0;border-radius:9px;background:transparent;font:inherit;text-align:left;color:#030a22}
-.n-ws:hover{background:#eff0f5}
-.n-av{display:flex;flex:0 0 auto}
-.n-avt{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;font-weight:600;line-height:1;letter-spacing:-.01em;font-family:Inter,-apple-system,sans-serif}
-.n-wsn{min-width:0;font-weight:600;font-size:13.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.n-ws .n-sel{color:#8f8e91;width:12px!important;height:12px!important}
-.n-nav{flex:1 1 auto;min-height:0;overflow:hidden auto;padding:6px 10px 14px;display:flex;flex-direction:column;gap:2px}
-.n-i{flex:0 0 34px;height:34px;display:flex;align-items:center;gap:11px;padding:0 10px;width:100%;border:0;background:transparent;border-radius:9px;text-decoration:none;cursor:default;position:relative;font-family:inherit;font-weight:500;font-size:13.5px;line-height:1;color:#030a22;white-space:nowrap;text-align:left}
-.n-i:hover{background:#eff0f5;color:#030a22}
-.n-parent{cursor:pointer}
-.n-l{min-width:0;overflow:hidden;text-overflow:ellipsis}
-.n-i.n-on,.n-i.n-on:hover{background:#4c5fcb;color:#fff}
-.n-i.n-on svg{color:#fff}
-.n-chev{margin-left:auto;transition:transform .18s;width:14px!important;height:14px!important}
-.n-parent.n-open .n-chev{transform:rotate(180deg)}
-.n-c{margin-left:auto;font-weight:600;font-size:11.5px;line-height:1;color:#2f3140;background:#e6e7ef;border-radius:999px;padding:3px 7px;font-variant-numeric:tabular-nums}
-.n-earn{margin-left:auto;flex:0 0 auto;font-weight:600;font-size:11px;line-height:1;color:#387f62;background:#e6f2ec;border-radius:999px;padding:3px 7px;white-space:nowrap}
-.n-div{flex:0 0 1px;height:1px;background:#e8e8ec;margin:7px 6px}
-.n-sub{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;margin:2px 0 4px 19px;padding-left:12px;border-left:1px solid #e8e8ec}
-.n-parent:not(.n-open)+.n-sub{display:none}
-.n-s{flex:0 0 34px;height:34px;display:flex;align-items:center;padding:0 10px;border-radius:8px;font-weight:500;font-size:13.5px;line-height:1;color:#62646f;text-decoration:none;white-space:nowrap;cursor:default}
-.n-s:hover{background:#eff0f5;color:#030a22}
-.n-foot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 12px 20px}
-.n-foot .n-mark{font-size:16px;display:block}
-.n-fold:hover{color:#030a22}
-.app.rail .n-rail{width:64px}
-.app.rail .n-top{flex-direction:column;gap:6px;padding:12px 10px 6px}
-.app.rail .n-ws{flex:0 0 auto;width:40px;height:40px;padding:0;justify-content:center}
-.app.rail .n-wsn,.app.rail .n-ws .n-sel,.app.rail .n-l,.app.rail .n-c,.app.rail .n-chev,.app.rail .n-earn,.app.rail .n-sub{display:none!important}
-.app.rail .n-nav{padding:4px 10px 14px;align-items:center}
-.app.rail .n-i{width:42px;flex:0 0 36px;height:36px;padding:0;justify-content:center;gap:0}
-.app.rail .n-div{width:28px;margin:7px auto}
-.app.rail .n-foot{flex-direction:column;justify-content:center;gap:8px;padding:8px 0 14px}
-.app.rail .n-foot .n-mark{font-size:12px}
-.app.rail .n-fold{order:-1}
-@media (max-width:720px){.n-rail{display:none}}
 </style>
 </head>
 <body>
 <div class="app" id="app">
-<aside class="n-rail" aria-label="Sidebar"><div class="n-top"><button class="n-ws" type="button" data-tip="Club Binnenvisser B.V."><span class="n-av"><span class="n-avt" style="width:24px;height:24px;border-radius:6px;background:#e6f2ec;color:#2c6a50;font-size:10px" aria-hidden="true">CB</span></span><span class="n-wsn">Club Binnenvisser B.V.</span><svg class="n-sel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div><nav class="n-nav" aria-label="Main"><a class="n-i" aria-disabled="true" data-tip="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg><span class="n-l">Home</span></a><a class="n-i" aria-disabled="true" data-tip="Tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg><span class="n-l">Tasks</span><span class="n-c">3</span></a><div class="n-div" role="separator"></div><button class="n-i n-parent" type="button" data-tip="Money management" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"></path><path d="M17.5 13.5h.01"></path></svg><span class="n-l">Money management</span><svg class="n-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="n-sub"><a class="n-s" aria-disabled="true"><span class="n-l">Accounts</span></a><a class="n-s" aria-disabled="true"><span class="n-l">Transactions</span></a><a class="n-s" aria-disabled="true"><span class="n-l">Transfer</span></a><a class="n-s" aria-disabled="true"><span class="n-l">Cards</span></a></div><a class="n-i" aria-disabled="true" data-tip="Invoicing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg><span class="n-l">Invoicing</span></a><a class="n-i" aria-disabled="true" data-tip="Bills &amp; expenses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path><path d="M12 17.5v-11"></path></svg><span class="n-l">Bills &amp; expenses</span></a><a class="n-i n-on" aria-current="page" data-tip="Reporting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M7 16v-5"></path><path d="M12 16V8"></path><path d="M17 16v-3"></path></svg><span class="n-l">Reporting</span></a><div class="n-div" role="separator"></div><a class="n-i" aria-disabled="true" data-tip="Integrations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg><span class="n-l">Integrations</span></a><a class="n-i" aria-disabled="true" data-tip="Team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span class="n-l">Team</span></a><a class="n-i" aria-disabled="true" data-tip="Referrals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path></svg><span class="n-l">Referrals</span><span class="n-earn">Earn €800</span></a></nav><div class="n-foot"><span class="n-mark" aria-hidden="true">neno</span><button class="n-fold" id="fold" type="button" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17-5-5 5-5"></path><path d="m18 17-5-5 5-5"></path></svg></button></div></aside>
+<aside class="sb" aria-label="Client workspace">
+  <div class="ws" aria-label="Workspace: Club Binnenvisser"><span class="av" style="background:#0f766e">CB</span><span class="wsst"><b>Club Binnenvisser</b><small>Binnenvisser Group</small></span><span class="cv"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg></span></div>
+  <nav class="nav">
+    <a aria-disabled="true" title="Home"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Home</a>
+    <a aria-disabled="true" title="Tasks"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Tasks<span class="n">4</span></a>
+    <hr>
+    <a aria-disabled="true" title="Transactions"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path><path d="M3 21v-5h5"></path></svg>Transactions<span class="n">12</span></a>
+    <a aria-disabled="true" title="Bills"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path></svg>Bills</a>
+    <a aria-disabled="true" title="Invoices"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M8 9h8M8 13h6"></path></svg>Invoices</a>
+    <a aria-disabled="true" title="Payroll"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"></circle><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"></path></svg>Payroll</a>
+    <a aria-disabled="true" title="Asset register"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path></svg>Asset register</a>
+    <hr>
+    <a aria-disabled="true" title="Agents"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"></path></svg>Agents</a>
+    <a aria-disabled="true" title="Journal import"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.4 3.6a2 2 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>Journal import</a>
+    <a aria-disabled="true" title="Manual journal"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>Manual journal</a>
+    <a class="on" aria-current="page" title="Reporting"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 16V9M12 16V5M17 16v-4"></path></svg>Reporting</a>
+  </nav>
+  <div class="sbfoot"><span class="n-mark" aria-hidden="true">neno</span><button class="n-fold" id="fold" type="button" aria-label="Collapse sidebar" title="Collapse sidebar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17-5-5 5-5"></path><path d="m18 17-5-5 5-5"></path></svg></button></div>
+</aside>
 <main class="main"><iframe src="reporting.dc.html" title="Reporting"></iframe></main>
 </div>
 <div class="mock" role="note">Mock data</div>
@@ -107,7 +84,6 @@ svg.i{width:15px;height:15px;flex:0 0 auto;vertical-align:-3px}
     b.querySelector('svg').innerHTML=r?'<path d="m13 17 5-5-5-5"></path><path d="m6 17 5-5-5-5"></path>':'<path d="m11 17-5-5 5-5"></path><path d="m18 17-5-5 5-5"></path>';}
   var r=false; try{r=localStorage.getItem('bv-rail')==='1'}catch(e){} set(r);
   b.addEventListener('click',function(){r=!r;set(r);try{localStorage.setItem('bv-rail',r?'1':'0')}catch(e){}});
-  var mp=document.querySelector('.n-parent');mp.addEventListener('click',function(){var o=mp.classList.toggle('n-open');mp.setAttribute('aria-expanded',String(o));});
 })();
 </script>
 </body>
