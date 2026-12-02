@@ -8,6 +8,7 @@
 :root{--bg:#fff}html,body{margin:0;height:100%;background:var(--bg);font-family:Inter,-apple-system,sans-serif}
 .frame{position:fixed;top:0;bottom:0;right:0;left:var(--n-w,240px);transition:left .2s cubic-bezier(.16,1,.3,1)}
 html[data-n-mode="drawer"] .frame{left:0;top:56px}
+html.n-panel-open:not([data-n-mode="drawer"]) .n-tr{opacity:0;visibility:hidden;pointer-events:none}
 .frame iframe{display:block;width:100%;height:100%;border:0}
 .mock{position:fixed;right:16px;bottom:16px;z-index:9500;display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:6px;background:#efeafd;border:1px solid #ddd3fb;color:#5b3fc4;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 4px 14px rgba(40,20,110,.12);pointer-events:none}.mock::before{content:'';width:6px;height:6px;border-radius:50%;background:#8b6ff0}</style>
 <script>window.__NENO_PAGE__ = { active: 'reporting' };</script>
@@ -936,6 +937,10 @@ html[data-n-mode="drawer"] .frame{left:0;top:56px}
 </script>
 <script>(function(){function lock(){document.querySelectorAll('.n-rail a.n-i,.n-rail a.n-s,.n-bar a').forEach(function(l){if(l.classList.contains('n-on'))return;l.setAttribute('aria-disabled','true');l.style.cursor='default';});}
 document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[href]');if(l&&!l.classList.contains('n-on')&&/\.html/.test(l.getAttribute('href')||'')){e.preventDefault();}},true);
-lock();document.addEventListener('DOMContentLoaded',lock);setInterval(lock,1000);})();</script>
+lock();document.addEventListener('DOMContentLoaded',lock);setInterval(lock,1000);})();</script><script>(function(){var f=document.querySelector('.frame iframe');
+function open(){try{var d=f.contentDocument,w=f.contentWindow;if(!d||!d.body)return false;var x=w.innerWidth-28,y=28,e=d.elementFromPoint(x,y);
+for(;e&&e!==d.body&&e!==d.documentElement;e=e.parentElement){if(w.getComputedStyle(e).position==='fixed')return true;}}catch(_){}return false;}
+function tick(){document.documentElement.classList.toggle('n-panel-open',open());}
+setInterval(tick,150);})();</script>
 </body>
 </html>
