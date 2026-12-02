@@ -2095,7 +2095,7 @@ class Component extends DCLogic {
       dlOpen: S.dl || undefined,
       onDlToggle: e => { e.stopPropagation(); S.dl = !S.dl; this.up(); },
       onDlXlsx: e => { e.stopPropagation(); S.dl = false; this.up(); },
-      onDlPdf: e => { e.stopPropagation(); S.dl = false; this.up(); },
+      onDlPdf: e => { e.stopPropagation(); S.dl = false; const f = {"bs": "balance-sheet-club-binnenvisser-b-v-2026-09.pdf", "pl": "p-l-club-binnenvisser-b-v-2026-01-2026-09.pdf"}[S.view]; if (f) { const a = document.createElement('a'); a.href = 'assets/pdf/' + f; a.download = f; document.body.appendChild(a); a.click(); a.remove(); } this.up(); },
       tx,
       onTxClose: () => { this.TX = null; this.up(); },
       onTxPrev: () => this.step(-1),
